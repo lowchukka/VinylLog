@@ -1,9 +1,9 @@
 {
-  "version": "0.1.0-alpha.28",
+  "version": "0.1.0-alpha.30",
   "files": {
-    "index.html": "fc2724fb875803072635ca1606b27fc3236675d82c3113c1a34ae9d00dd0a9e9",
-    "app.js": "b4f907df88209c48dd300b8a2f89f453470d3881a7e700e9739e117fdfd3d221",
-    "sw.js": "1c80c76f5b45c6edf200694d74e3ef0da46871e7c2cdae5859236d73fad9f9eb",
+    "index.html": "97abf48b9c43d6bc569ff44695fa675449bd1ac6b06ac7fe9d747b9480017220",
+    "app.js": "3dad4f06c8a01c484bcc02ea18fe164ccd7fb5913638449ea10374c261099d3f",
+    "sw.js": "d4fcaff182002150ca170313b30feb3b2ef83538fa9b61f4c9ec9b080bfa6c45",
     "manifest.webmanifest": "39a6ed1c3fb8af27d3b93a1dd91224e70849a0b1947ff5bda34f299d044685ce",
     "icon-192.png": "be43697a7260cb442e6db48749b5dbab11a0c50bf2f6e81149a72437de14b768",
     "icon-512.png": "3e249a88359f87329f86e8f3b491e096054eae96b4d25c77925b4f2e0bf83357",
