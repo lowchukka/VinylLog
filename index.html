@@ -1,4 +1,4 @@
-<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-alpha.9"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
+<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-alpha.10"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
 :root[data-theme="light"] {
   --log-background: #F2F2F7;
   --log-card: #FFFFFF;
@@ -309,4 +309,31 @@ html:not([data-keyboard-focus=true]) #shell .swipe-switch:focus{outline:none!imp
 #shell .swipe-settings:not(.splash-settings)>.appearance-divider:first-child{display:none}
 
 .pressing-section{border-top:1px solid var(--log-border,#555);padding-top:16px}.pressing-art,.pressing-picture{width:76px;height:76px;flex:none}.pressing-picture{position:relative;overflow:hidden;border-radius:10px}.pressing-picture .pressing-art{position:absolute;inset:0}.pressing-photo{width:100%;height:100%;object-fit:contain;position:relative;background:var(--log-card)}.pressing-row small{display:block;margin-top:3px;overflow-wrap:anywhere}.pressing-preview{width:76px}.price-triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.price-triple .stat{min-width:0;padding:9px 5px;text-align:center}.price-triple .stat strong{font-size:clamp(12px,3.8vw,18px);overflow-wrap:anywhere}.price-triple .stat small{font-size:11px}.price-triple .stat:nth-child(2) strong{color:var(--accent)}.pressing-image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:50vh;overflow:auto}.pressing-choice{padding:4px;min-width:0}.pressing-choice img{width:100%;aspect-ratio:1;object-fit:contain}.pressing-section h3{margin-top:8px}#collection-value-output small{display:block;margin-top:6px}
+
+/* Alpha 10: shared card spacing, aligned with KitchenLog (stack 9 px, grid 8 px, module grid 6 px). */
+:root{--vl-stack-gap:9px;--vl-grid-gap:8px;--vl-module-gap:6px}
+#shell .stack{gap:var(--vl-stack-gap)}
+#shell .grid,#shell .cover-grid{gap:var(--vl-grid-gap)}
+#shell .grid[data-layout-region],#shell #home-modules,#shell .tool-grid{gap:var(--vl-module-gap)}
+/* Adjacent top-level content blocks have a consistent gap, regardless of optional section-gap class. */
+#main > :is(.panel,.grid,.stack,.cover-grid,.setting-group,.collection-cards) + :is(.panel,.grid,.stack,.cover-grid,.setting-group,.collection-cards,button.section-gap),
+#main > label + :is(.panel,.grid,.stack,.cover-grid,#results),
+#main > :is(.panel,.grid,.stack,.cover-grid,.setting-group) + label{margin-top:var(--vl-stack-gap)}
+#main > #global-results:empty{display:none}
+#main > .searchbar{margin-bottom:var(--vl-stack-gap)}
+#main > label:has(+#results){margin-bottom:0}
+#main > .section-gap:first-child{margin-top:0}
+#main > header + .section-gap{margin-top:0}
+#main .price-triple .stat strong{color:var(--log-text)}
+#collection-value-output a,.pressing-section a{color:var(--log-text)}
+#collection-value-status[hidden],#pressing-batch-status[hidden],[data-act="pressing-pause"][hidden],[data-act="pressing-resume"][hidden]{display:none!important}
+/* Touch focus stays neutral; retain visible keyboard focus for accessibility. */
+html:not([data-keyboard-focus=true]) :is(.modal button,.pressing-choice,.context-menu button):focus{outline:none!important;box-shadow:none;-webkit-tap-highlight-color:transparent}
+html[data-keyboard-focus=true] .modal button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.modal{touch-action:pan-y pinch-zoom}
+.modal .pressing-image-grid{margin-top:var(--vl-stack-gap);gap:var(--vl-grid-gap)}
+
+#main > #global-results + .panel{margin-top:var(--vl-stack-gap)}
+#shell .collection-filters,#shell .collection-tabs{margin-bottom:var(--vl-stack-gap)}
+#main > p.muted + :is(.panel,.setting-group,.grid,.stack){margin-top:var(--vl-stack-gap)}
 </style><script>try{if(JSON.parse(localStorage.getItem('vinyllog.splash.v1'))?.enabled===false)document.documentElement.setAttribute('data-splash-disabled','');}catch(e){}</script></head><body><div id="startup-splash" role="status" aria-label="VinylLog wird geladen"><div class="startup-brand"><svg class="startup-logo" width="144" height="144" viewBox="0 0 192 192" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle cx="95.5" cy="95.5" r="57.5" fill="none" stroke="#e8e8ea" stroke-width="5.5"/><g stroke="#e8e8ea" stroke-width="5" stroke-linecap="round" fill="none"><path d="M60.50 85.5 V105.5"/><path d="M72.17 76 V115"/><path d="M83.84 64.5 V126.5"/><path d="M95.51 74 V117"/><path d="M107.18 82 V109"/><path d="M118.85 71.5 V119.5"/><path d="M130.52 85.5 V105.5"/></g></svg><div class="startup-name">VinylLog</div></div></div><div id="shell"><main id="main" aria-label="Inhalt"></main></div><nav id="nav" aria-label="Hauptnavigation"></nav><div class="toast" role="status" id="toast" hidden></div><dialog class="modal" id="modal"></dialog><script src="./app.js" defer onerror="document.getElementById('startup-splash')?.remove();document.getElementById('main').textContent='Programmdateien konnten nicht geladen werden. Bitte App erneut öffnen.'"></script><noscript><style>#startup-splash{display:none}</style>JavaScript erforderlich.</noscript></body></html>
