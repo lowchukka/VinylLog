@@ -1,4 +1,4 @@
-<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-alpha.22"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
+<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-alpha.24"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
 :root[data-theme="light"] {
   --log-background: #F2F2F7;
   --log-card: #FFFFFF;
@@ -272,7 +272,7 @@ html.kl-stable-scroll #shell>main[data-page]{flex:1 1 0;min-height:0;height:auto
 html.kl-stable-scroll #shell>main[data-page]:has(>.collection-board-viewport){height:auto;overflow:hidden;padding-bottom:0;scroll-padding-bottom:0}
 
 /* Alpha 5: KitchenLog focus, typography, and marker. Hold preview does not enter the top layer until finger release. */
-#shell [data-layout-region="homeModules"]>[data-layout-id]{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#shell [data-layout-region="homeModules"]>[data-layout-id]{touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .context-hold-shade{position:fixed;inset:0;background:rgba(0,0,0,.30);z-index:99;pointer-events:none}
 .context-menu.context-hold-preview{pointer-events:none;z-index:100}
 .context-menu,.context-menu .context-row{font-family:var(--ui-font);-webkit-tap-highlight-color:transparent}
@@ -340,7 +340,7 @@ html:not([data-keyboard-focus=true]) #shell .module-switch:focus{outline:none!im
 html[data-keyboard-focus=true] #shell .module-switch:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 
 /* Alpha 22: shared tile hold targets. Nested interactive panels drag only by heading. */
-#shell [data-layout-region]>[data-layout-id]:not([data-layout-header-only]),#shell [data-layout-handle]{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#shell [data-layout-region]>[data-layout-id]:not([data-layout-header-only]),#shell [data-layout-handle]{touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #shell [data-layout-header-only]{touch-action:pan-y pinch-zoom}
 #shell [data-layout-id]:focus:not(:focus-visible){outline:none;box-shadow:none}
 #shell .home-layout-grid[data-layout-region]{gap:var(--vl-grid-gap);align-items:stretch}
