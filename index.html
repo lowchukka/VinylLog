@@ -1,4 +1,4 @@
-<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-alpha.14"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
+<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-alpha.17"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
 :root[data-theme="light"] {
   --log-background: #F2F2F7;
   --log-card: #FFFFFF;
@@ -310,6 +310,9 @@ html:not([data-keyboard-focus=true]) #shell .swipe-switch:focus{outline:none!imp
 
 .pressing-section{border-top:1px solid var(--log-border,#555);padding-top:16px}.pressing-art,.pressing-picture{width:76px;height:76px;flex:none}.pressing-picture{position:relative;overflow:hidden;border-radius:10px}.pressing-picture .pressing-art{position:absolute;inset:0}.pressing-photo{width:100%;height:100%;object-fit:contain;position:relative;background:var(--log-card)}.pressing-row small{display:block;margin-top:3px;overflow-wrap:anywhere}.pressing-preview{width:76px}.price-triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.price-triple .stat{min-width:0;padding:9px 5px;text-align:center}.price-triple .stat strong{font-size:clamp(12px,3.8vw,18px);overflow-wrap:anywhere}.price-triple .stat small{font-size:11px}.price-triple .stat:nth-child(2) strong{color:var(--accent)}.pressing-image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:50vh;overflow:auto}.pressing-choice{padding:4px;min-width:0}.pressing-choice img{width:100%;aspect-ratio:1;object-fit:contain}.pressing-section h3{margin-top:8px}#collection-value-output small{display:block;margin-top:6px}
 
+/* Alpha 15: compact separate attribution; no duplicate source in timestamp. */
+.value-attribution{display:block;font-size:11px;color:var(--muted);margin-top:3px;}
+
 /* Alpha 10: shared card spacing, aligned with KitchenLog (stack 9 px, grid 8 px, module grid 6 px). */
 :root{--vl-stack-gap:9px;--vl-grid-gap:8px;--vl-module-gap:6px}
 #shell .stack{gap:var(--vl-stack-gap)}
@@ -350,6 +353,40 @@ html[data-keyboard-focus=true] .modal button:focus-visible{outline:2px solid cur
 .genre-number{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px;color:var(--log-text-secondary)}
 .listen-copy{min-width:0;display:grid;gap:3px;text-align:left;overflow-wrap:anywhere}.listen-copy small{display:block}.listen-copy+svg{flex:none}
 @media(prefers-reduced-motion:reduce){.genre-slice{transition:none}}
+
+/* Alpha 16: same ring geometry, typography and compact legend in both Data views. */
+.distribution-chart{position:relative;width:min(100%,248px);margin:7px auto 9px;aspect-ratio:1}
+.distribution-ring{display:block;width:100%;height:100%;overflow:visible;touch-action:pan-y pinch-zoom}
+.distribution-slice{stroke:var(--log-card);stroke-width:1.2;stroke-linejoin:round;cursor:pointer;transition:opacity .15s ease}
+.distribution-ring.has-selection .distribution-slice:not(.is-selected){opacity:.34}
+.distribution-slice.is-selected{stroke:var(--log-card);stroke-width:1.2;opacity:1}
+.distribution-center{position:absolute;inset:23%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:3px;pointer-events:none;min-width:0}
+.distribution-center span{font-size:12px;line-height:1.2;color:var(--log-text-secondary);max-width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.distribution-center strong{font-size:clamp(23px,7vw,32px);line-height:1.1;letter-spacing:-.7px;font-variant-numeric:tabular-nums;color:var(--log-text)}
+.distribution-center small{font-size:12px;color:var(--log-text-secondary);line-height:1.2}
+.distribution-legend{display:grid;gap:2px}
+.distribution-legend-row{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;background:transparent;color:var(--log-text);border-radius:8px;padding:5px 8px;text-align:left;font-size:14px;border:0}
+.distribution-legend-row[aria-pressed=true]{background:var(--log-button-neutral)}
+.distribution-label{min-width:0;overflow-wrap:anywhere;font-weight:500;line-height:1.25}
+.distribution-value{flex:none;display:grid;grid-template-columns:minmax(24px,auto) 55px;gap:8px;align-items:center;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.distribution-value strong{font-size:14px;font-weight:600}.distribution-value small{font-size:12px;color:var(--log-text-secondary)}
+.distribution-chevron{display:inline-block;margin-left:6px;vertical-align:baseline;font-size:15px;color:var(--log-text-secondary)}
+.distribution-nested{display:grid;gap:2px;margin:2px 0 3px 13px;padding-left:7px;border-left:1px solid var(--log-divider)}
+.distribution-nested .genre-dot{width:8px;height:8px}.distribution-nested .distribution-label{font-size:13px}
+.distribution-selection{display:grid;gap:6px;min-height:22px;text-align:center;padding:2px 0}
+.distribution-note{color:var(--log-text-secondary);font-size:12px;line-height:1.4}
+#inventory-chart-panel{min-width:0}
+@media(prefers-reduced-motion:reduce){.distribution-slice{transition:none}}
+
+/* Alpha 17: radial expansion is 14 of 310 viewBox units, no selection outline. */
+.distribution-chart{width:min(100%,320px)}
+.distribution-slice,.distribution-slice.is-selected{stroke:none;stroke-width:0}
+.distribution-ring.has-selection .distribution-slice:not(.is-selected){opacity:.32}
+button.distribution-center{inset:25%;width:50%;height:50%;min-height:0;padding:5px;border:0;border-radius:50%;background:transparent;color:var(--log-text);pointer-events:auto;cursor:pointer;box-shadow:none}
+button.distribution-center:focus-visible{outline:1px solid var(--log-text-secondary);outline-offset:-3px}
+.distribution-center span{font-size:clamp(10px,3vw,13px)}
+.distribution-center strong{font-size:clamp(23px,8vw,34px)}
+.distribution-center small{font-size:clamp(10px,3vw,12px)}
 
 .primary{color:var(--accent-on,#fff)}.tile svg:first-child{color:var(--module-color,var(--accent))}.palette-style-row,.scan-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.palette-choice{display:flex;align-items:center;text-align:left;gap:8px;min-height:48px}.palette-choice[aria-pressed=true],.palette-style-row button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--log-text-secondary)}.palette-swatches{display:flex;gap:3px}.palette-swatches i{width:16px;height:16px;border-radius:4px;display:block}.palette-choice>span:last-child{width:14px}.scan-action{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;padding:8px 12px;font-weight:600;position:relative}.scan-action svg{width:22px;height:22px;flex:none}.scan-photo{background:var(--log-button-neutral);color:var(--log-text);cursor:pointer}.scan-photo input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;min-height:0;margin:0}.scan-preview{position:relative;border-radius:12px;overflow:hidden;background:#000}.scan-preview #camera{display:block;width:100%;max-height:240px;object-fit:contain;aspect-ratio:16/10}.scan-reticle{position:absolute;inset:30% 10%;border:1px solid rgba(255,255,255,.75);border-radius:8px;pointer-events:none}.scan-reticle i{position:absolute;top:50%;left:0;right:0;border-top:1px solid var(--accent)}.scan-query{display:grid;gap:8px}.scanner-panel #api-results:empty{display:none}.inventory-stat{display:grid;gap:3px;text-align:left;align-content:start;min-height:100px;background:var(--log-card);padding:12px}.inventory-stat>span{font-size:14px}.inventory-stat>small{font-size:12px;font-weight:400}.inventory-stat strong{font-size:25px}.inventory-grid{margin-bottom:var(--vl-stack-gap)}
 
