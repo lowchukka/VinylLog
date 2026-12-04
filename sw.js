@@ -1,7 +1,7 @@
-const VERSION='0.1.0-alpha.3';
+const VERSION='0.1.0-alpha.7';
 const PREFIX='VinylLog:'+self.registration.scope+':';
 const CACHE=PREFIX+VERSION;
-const FILES=['index.html','app.js','sw.js','manifest.webmanifest','icon-192.png','icon-512.png'];
+const FILES=["index.html", "app.js", "sw.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "zxing-worker.js", "zxing_reader.wasm", "zxing-LICENSE.txt"];
 const url=f=>new URL(f,self.registration.scope).href;
 const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
 async function checked(f){const response=await fetch(url(f),{cache:'no-store',redirect:'error'});if(!response.ok)throw Error(f+' HTTP '+response.status);return response;}
