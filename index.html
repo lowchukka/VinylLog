@@ -1,4 +1,4 @@
-<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-alpha.24"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
+<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-alpha.28"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
 :root[data-theme="light"] {
   --log-background: #F2F2F7;
   --log-card: #FFFFFF;
@@ -478,12 +478,6 @@ button.distribution-center:focus-visible{outline:1px solid var(--log-text-second
 #shell .inventory-chevron svg{width:16px;height:16px}
 #shell #inventory-chart-body .distribution-chart{margin-top:0;margin-bottom:0}
 #shell #inventory-chart-mode{margin:0}
-#shell .pressing-weight-summary{border-top:1px solid var(--log-divider);padding-top:12px;display:grid;gap:8px}
-#shell .pressing-weight-link{display:grid;gap:8px;text-align:left;padding:8px 0;background:transparent;min-width:0}
-#shell .pressing-weight-link .row{gap:7px;align-items:center;font-size:14px}
-#shell .pressing-weight-link svg{width:16px;height:16px;flex:none;color:var(--log-text-secondary)}
-#shell .pressing-weight-track{height:8px;border-radius:4px;background:var(--log-progress-track);overflow:hidden}
-#shell .pressing-weight-track i{height:100%;display:block;border-radius:4px}
 #shell .scan-footer{padding:0 12px;gap:4px}
 #shell .scan-footer small,.scan-footer a,.home-value-source,.home-value-source a{font-size:12px;color:var(--log-text-secondary)}
 #shell #api-results:empty{display:none}
@@ -503,4 +497,59 @@ button.distribution-center:focus-visible{outline:1px solid var(--log-text-second
 #shell .global-empty{padding:10px 0}
 #shell .dashboard-search-field input[type=search]{appearance:none;-webkit-appearance:none}
 #shell .dashboard-search-field input[type=search]::-webkit-search-decoration{-webkit-appearance:none}
+
+/* Alpha 25: compact genre screen, daily listening rows, KitchenLog update card. */
+#shell #genre-panel{gap:5px}
+#shell #genre-body{gap:4px}
+#shell #genre-body .distribution-chart{width:min(100%,240px,max(150px,calc(100dvh - 560px)));margin:0 auto}
+#shell #genre-body .distribution-legend{gap:0}
+#shell #genre-body .distribution-legend-row{min-height:34px;padding:4px 5px;gap:7px}
+#shell #genre-body .distribution-label{font-size:13px}
+#shell #genre-body .distribution-value{grid-template-columns:minmax(24px,auto) 51px;gap:5px}
+#shell #genre-body .distribution-selection{min-height:0;padding:0;gap:0}
+#shell #genre-body .distribution-selection button{min-height:34px;padding:5px 8px}
+#shell #genre-body .distribution-center span,#shell #genre-body .distribution-center small{font-size:11px}
+#shell #genre-body .distribution-center strong{font-size:26px}
+#shell .history-summary{gap:8px}
+#shell .history-day h4{font-size:12px;line-height:1.3;color:var(--log-text-secondary);font-weight:600;margin:8px 0 3px}
+#shell .history-row{min-height:60px;padding:7px 0;gap:8px}
+#shell .history-row .record-cover{width:44px;height:44px;min-width:44px;flex:none;border-radius:7px}
+#shell .history-row .listen-copy{gap:2px;overflow:hidden}
+#shell .history-row .listen-copy strong,#shell .history-row .listen-copy small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#shell .history-row .listen-copy strong{font-size:15px}
+#shell .history-row .listen-copy small,#shell .history-time{font-size:12px}
+#shell .history-time{flex:none;color:var(--log-text-secondary);font-variant-numeric:tabular-nums}
+#shell .history-row>svg{width:16px;height:16px;flex:none;color:var(--log-text-secondary)}
+#shell .history-rows .history-row:last-child{border-bottom:0}
+#shell .settings-detail{gap:9px}
+#shell .settings-detail h2{font-size:18px;font-weight:700;line-height:1.25;margin:0 0 2px}
+#shell .settings-detail .report-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:1px 0}
+#shell .settings-detail .report-row strong{font-variant-numeric:tabular-nums;white-space:nowrap;overflow-wrap:normal}
+#shell .settings-detail .sub{font-size:12px;line-height:1.45;margin:0}
+#shell .settings-detail .full{width:100%;margin-top:4px}
+#shell .update-card .update-status{min-height:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#shell .settings-detail .system-update-primary{background:var(--accent);color:var(--accent-on,#fff)}
+#shell .scan-footer{text-align:center}
+#shell .scan-footer .scan-connection[data-status=saved]{color:var(--log-positive)}
+#shell .scan-footer #scan-status:empty{display:none}
+#shell .value-source-line{font-size:clamp(9px,2.7vw,12px);white-space:nowrap;color:var(--log-text-secondary)}
+#shell .value-source-line a{color:inherit;font-size:inherit}
+
+/* Alpha 26 – collection list: identical card geometry, nearly full-height square artwork. */
+#shell .list-card.vinyl-card{height:94px;min-height:94px;padding:6px;overflow:hidden}
+#shell .list-card.vinyl-card .open{height:100%;min-height:0;grid-template-columns:82px minmax(0,1fr);gap:10px;padding:0 45px 0 0;align-items:center;border-radius:12px;min-width:0}
+#shell .vinyl-card .record-cover{width:82px;height:82px;min-width:82px;border-radius:12px}
+#shell .vinyl-card .copy{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;align-self:center;align-content:center;min-width:0;overflow:hidden}
+#shell .vinyl-card .copy>strong,#shell .vinyl-card .copy>small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;line-height:1.3}
+#shell .vinyl-card .copy>strong{font-size:16px;font-weight:700}
+#shell .vinyl-card .copy>small{font-size:13px;font-weight:400}
+#shell .vinyl-card .copy>small:last-child{font-size:12px}
+#shell .vinyl-card .heart{right:5px}
+
+/* Alpha 27: compact symmetric scanner action pairs. */
+#shell .scan-submit-actions>.scan-submit{width:100%;min-width:0;min-height:44px;padding:8px 6px;font-size:clamp(12px,3.55vw,16px);line-height:1.2;white-space:normal;overflow-wrap:normal;text-align:center;border-radius:12px}
+
+.group-favorite-tile{width:100%;display:flex;align-items:center;text-align:left;gap:12px;min-height:94px;padding:14px;background:var(--log-card);border-radius:16px;color:var(--log-text)}
+.group-favorite-tile .module-wide-icon{color:var(--log-negative);flex:none}.group-favorite-tile .module-copy{flex:1;min-width:0}.group-favorite-tile .module-wide-trailing{flex:none}.fixed-favorite-group{padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--log-divider)}.fixed-favorite-group .group-favorite-tile{box-shadow:inset 0 0 0 1px var(--log-divider)}
+.group-card .group-cover{width:82px;height:82px;object-fit:cover;border-radius:12px;flex:none}.group-detail-note{margin:0 0 9px;white-space:pre-wrap}.group-assign-list{max-height:45vh;overflow:auto}.group-assign-row{min-height:44px;padding:6px;border-bottom:1px solid var(--log-divider)}.group-assign-row input{width:24px;min-height:24px;flex:none;accent-color:var(--accent)}
 </style><script>try{if(JSON.parse(localStorage.getItem('vinyllog.splash.v1'))?.enabled===false)document.documentElement.setAttribute('data-splash-disabled','');}catch(e){}</script></head><body><div id="startup-splash" role="status" aria-label="VinylLog wird geladen"><div class="startup-brand"><svg class="startup-logo" width="144" height="144" viewBox="0 0 192 192" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle cx="95.5" cy="95.5" r="57.5" fill="none" stroke="#e8e8ea" stroke-width="5.5"/><g stroke="#e8e8ea" stroke-width="5" stroke-linecap="round" fill="none"><path d="M60.50 85.5 V105.5"/><path d="M72.17 76 V115"/><path d="M83.84 64.5 V126.5"/><path d="M95.51 74 V117"/><path d="M107.18 82 V109"/><path d="M118.85 71.5 V119.5"/><path d="M130.52 85.5 V105.5"/></g></svg><div class="startup-name">VinylLog</div></div></div><div id="shell"><main id="main" aria-label="Inhalt"></main></div><nav id="nav" aria-label="Hauptnavigation"></nav><div class="toast" role="status" id="toast" hidden></div><dialog class="modal" id="modal"></dialog><script src="./app.js" defer onerror="document.getElementById('startup-splash')?.remove();document.getElementById('main').textContent='Programmdateien konnten nicht geladen werden. Bitte App erneut öffnen.'"></script><noscript><style>#startup-splash{display:none}</style>JavaScript erforderlich.</noscript></body></html>
