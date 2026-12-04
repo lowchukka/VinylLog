@@ -1,4 +1,4 @@
-<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-alpha.17"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
+<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-alpha.20"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
 :root[data-theme="light"] {
   --log-background: #F2F2F7;
   --log-card: #FFFFFF;
@@ -290,8 +290,8 @@ html[data-theme=light]{--input-focus-border:#56565C}
 #photo-crop select:focus{border-color:var(--input-focus-border);outline:none;box-shadow:none;-webkit-tap-highlight-color:transparent}
 .home-switch-track{display:block;position:relative;width:51px;height:31px;flex:0 0 51px;border-radius:20px;background:#74747c;border:0;transition:background .16s ease}
 .home-switch-track i{position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .16s ease}
-:is(.home-visibility-row,.swipe-switch)[aria-checked=true] .home-switch-track{background:#30b653}
-:is(.home-visibility-row,.swipe-switch)[aria-checked=true] .home-switch-track i{transform:translateX(20px)}
+:is(.module-switch,.swipe-switch)[aria-checked=true] .home-switch-track{background:#30b653}
+:is(.module-switch,.swipe-switch)[aria-checked=true] .home-switch-track i{transform:translateX(20px)}
 html[data-theme=light] .home-switch-track{background:#767680}
 @media(prefers-reduced-motion:reduce){.home-switch-track,.home-switch-track i{transition:none}}
 #shell .swipe-switch-row{width:100%;display:flex;justify-content:space-between;text-align:left;align-items:center;min-height:48px;gap:0;padding:9px 10px;background:var(--button);border-radius:var(--ui-button-radius);font-weight:600;cursor:pointer;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent}
@@ -307,6 +307,37 @@ html:not([data-keyboard-focus=true]) #shell .swipe-switch:focus{outline:none!imp
 #shell .swipe-settings>select:focus{border-color:var(--input-focus-border);outline:none;box-shadow:none}
 #shell .swipe-settings>[data-act="swipe-reset"]{min-height:44px;background:var(--button);border:0;border-radius:var(--ui-button-radius);color:var(--fg);font-weight:600}
 #shell .swipe-settings:not(.splash-settings)>.appearance-divider:first-child{display:none}
+
+/* Alpha 18: KitchenLog 1.0.0 settings layout; separate from generic list rows. */
+#shell .settings-groups{display:grid;gap:10px}
+#shell .settings-group{display:grid;gap:6px;min-width:0}
+#shell .settings-group>h3{font-size:12px;letter-spacing:1px;line-height:1.2;font-weight:700;text-transform:uppercase;color:var(--muted);padding:0 4px;margin:0}
+#shell .settings-list{background:var(--card);border:0;border-radius:var(--ui-card-radius);padding:12px var(--ui-card-padding);overflow:hidden;min-width:0}
+#shell .settings-list .settings-row{display:flex;align-items:center;text-align:left;width:100%;padding:12px 0;margin:0;min-height:56px;border:0;border-radius:0;font-weight:400;background:transparent;gap:8px;touch-action:pan-y pinch-zoom}
+#shell .settings-list .settings-row strong{display:block;font-size:15px;font-weight:400;line-height:1.25}
+#shell .settings-list .settings-row small{display:block;font-size:12px;margin-top:3px;line-height:1.35}
+#shell .settings-list .settings-row+.settings-row{border-top:1px solid var(--border)}
+#shell .settings-chevron{font-size:23px;line-height:1;color:var(--muted);flex-shrink:0}
+#shell .settings-footer{margin:12px 0 0;text-align:center;font-size:12px;line-height:1.4}
+.settings-storage[data-status=saved]{color:var(--log-positive)}.settings-storage[data-status=error]{color:var(--log-negative)}
+#shell .home-visibility-list .home-visibility-row{min-height:54px;padding:8px 0;font-size:16px;touch-action:manipulation;transform:none}
+html:not([data-keyboard-focus=true]) #shell .settings-list .settings-row:focus{outline:none!important;box-shadow:none;-webkit-tap-highlight-color:transparent}
+#shell .logapp-appearance>h2{font-size:18px;font-weight:700;line-height:1.25;margin:0 0 2px}
+#shell .logapp-appearance .theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#shell .logapp-appearance .theme-choice{background:var(--log-button-neutral);border:1px solid var(--border);color:var(--fg);min-height:44px}
+#shell .logapp-appearance .theme-choice[aria-pressed=true]{border:2px solid var(--primary)}
+
+/* Alpha 19: keep module labels and rows stationary; animate only switch track and knob. */
+#shell .home-visibility-list .home-visibility-row,#shell .home-visibility-list .home-visibility-row:active{transform:none!important;scale:none!important;animation:none!important;transition:none!important;opacity:1;color:var(--fg);background:transparent;-webkit-tap-highlight-color:transparent}
+#shell .home-visibility-row>.grow{color:inherit;font-weight:400;transform:none!important;scale:none!important;animation:none!important;transition:none!important;opacity:1;user-select:none;-webkit-user-select:none}
+
+/* Alpha 20: static non-button label, independent hit target and compositing. */
+#shell .home-visibility-list .home-visibility-row{display:grid;grid-template-columns:minmax(0,1fr) 51px;align-items:center;gap:8px;min-height:54px;padding:4px 0;cursor:default;touch-action:pan-y pinch-zoom;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#shell .home-visibility-list .module-switch-label{display:block;min-width:0;margin:0;padding:9px 0;color:var(--fg);font:400 16px/1.35 var(--ui-font);letter-spacing:normal;text-align:left;overflow-wrap:anywhere;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;transform:none!important;translate:none!important;scale:none!important;opacity:1!important;transition:none!important;animation:none!important;-webkit-tap-highlight-color:transparent}
+#shell .home-visibility-list .module-switch{display:grid;place-items:center;align-self:center;flex:none;width:51px;height:44px;min-height:44px;padding:0;margin:0;border:0;border-radius:20px;background:transparent;appearance:none;-webkit-appearance:none;touch-action:manipulation;contain:layout;transform:none!important;translate:none!important;scale:none!important;opacity:1!important;transition:none!important;animation:none!important;-webkit-tap-highlight-color:transparent}
+#shell .home-visibility-list .module-switch .home-switch-track{isolation:isolate;pointer-events:none}
+html:not([data-keyboard-focus=true]) #shell .module-switch:focus{outline:none!important;box-shadow:none!important}
+html[data-keyboard-focus=true] #shell .module-switch:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 
 .pressing-section{border-top:1px solid var(--log-border,#555);padding-top:16px}.pressing-art,.pressing-picture{width:76px;height:76px;flex:none}.pressing-picture{position:relative;overflow:hidden;border-radius:10px}.pressing-picture .pressing-art{position:absolute;inset:0}.pressing-photo{width:100%;height:100%;object-fit:contain;position:relative;background:var(--log-card)}.pressing-row small{display:block;margin-top:3px;overflow-wrap:anywhere}.pressing-preview{width:76px}.price-triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.price-triple .stat{min-width:0;padding:9px 5px;text-align:center}.price-triple .stat strong{font-size:clamp(12px,3.8vw,18px);overflow-wrap:anywhere}.price-triple .stat small{font-size:11px}.price-triple .stat:nth-child(2) strong{color:var(--accent)}.pressing-image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:50vh;overflow:auto}.pressing-choice{padding:4px;min-width:0}.pressing-choice img{width:100%;aspect-ratio:1;object-fit:contain}.pressing-section h3{margin-top:8px}#collection-value-output small{display:block;margin-top:6px}
 

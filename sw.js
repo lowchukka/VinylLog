@@ -1,4 +1,4 @@
-const VERSION='0.1.0-alpha.17';
+const VERSION='0.1.0-alpha.20';
 const PREFIX='VinylLog:'+self.registration.scope+':';
 const CACHE=PREFIX+VERSION;
 const FILES=["index.html", "app.js", "sw.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "zxing-worker.js", "zxing_reader.wasm", "zxing-LICENSE.txt"];
