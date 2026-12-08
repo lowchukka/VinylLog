@@ -62,8 +62,8 @@ document.addEventListener('input',e=>{if(e.target.id==='search'){search=e.target
 document.addEventListener('change',async e=>{const el=e.target;if(el.id==='filter'){filter=el.value;results();}if(el.id==='theme'){state.theme=el.value;save();theme();}if(el.id==='accent'){state.accent=el.value;save();theme();}if(el.id==='import'&&el.files[0]){try{if(el.files[0].size>15e6)throw Error('Größe');const d=safeImport(await el.files[0].text());if(confirm('Lokalen VinylLog-Datenstand ersetzen?')){const previous=state;state=d;if(save()){render();toast('Importiert');}else state=previous;}}catch{toast('Import abgelehnt: ungültiges Format');}}});
 matchMedia('(prefers-color-scheme:light)').addEventListener('change',theme);
 // VinylLog domain layer. User data remains local; API credential stored separately from app data, scoped by installation path.
-const APP_VERSION='0.1.0-alpha.40';
-const VERSION='0.1.0-alpha.40';
+const APP_VERSION='0.1.0-alpha.41';
+const VERSION='0.1.0-alpha.41';
 paths.disc='<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/><path d="M5 10a7 7 0 0 1 5-5m9 9a7 7 0 0 1-5 5"/>';
 paths.barcode='<path d="M3 5v14M6 5v14M10 5v14M12 5v14M16 5v14M19 5v14M21 5v14"/>';
 paths['chevron-right']='<path d="m9 18 6-6-6-6"/>';paths['chevron-left']='<path d="m15 18-6-6 6-6"/>';paths.image='<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 4 4 3-3 6 6"/>';
@@ -1376,6 +1376,61 @@ const mSettingBefore40=settingPage;settingPage=function(p){if(p.id==='excelMigra
 const mCollectionReadyBefore40=collectionReady36;collectionReady36=function(){return !mActive40()&&mCollectionReadyBefore40();};const mBatchBefore40=batchCanWork;batchCanWork=function(){return !mActive40()&&mBatchBefore40();};const mTickBefore40=syncTick;syncTick=function(){if(mActive40()){scheduleSync(5000);return;}mTickBefore40();};
 const mActBefore40=act;act=async function(a){if(!a.startsWith('migration40-'))return mActBefore40(a);const m=migration40;if(!mActive40()||!m)return;try{if(a==='migration40-refresh'){mBuild40(m.d);render();return;}if(a==='migration40-prev'||a==='migration40-next'){m.page+=a.endsWith('next')?1:-1;render();return;}if(a.startsWith('migration40-row:'))return mOpenRow40(a.slice(16));if(a.startsWith('migration40-row-save:')){const p=m.plan.find(x=>x.r.id===a.slice(21));if(!p)return;const id=$('#migration-target40').value,approve=$('#migration-approve40').checked;if(approve&&(!id||!mAvailable40(m,p,id)))throw Error('Exemplar nicht verfügbar oder bereits zugeordnet.');p.target=id;p.approved=approve&&!!id;p.replacePrice=!!$('#migration-replace-price40')?.checked;p.replaceWeight=!!$('#migration-replace-weight40')?.checked;modal.close();render();return;}if(a==='migration40-backup'){if(mBusy40()||m.snapshot!==mSnapshot40()||!mStorageCurrent40())throw Error('Abgleich zuerst neu berechnen.');downloadJSON();m.backup=m.snapshot;m.storage=localStorage.getItem(key);render();return;}if(a==='migration40-commit'){if(!$('#migration-confirm40')?.checked)throw Error('Bitte zuerst die Sicherung speichern und bestätigen.');if(!confirm('Freigegebene Einträge jetzt übernehmen?'))return;mCommit40(m);render();toast('Datenmigration gespeichert');return;}}catch(e){toast(e.message);}};
 document.addEventListener('change',async e=>{if(e.target.id==='migration-filter40'&&migration40){migration40.filter=e.target.value;migration40.page=0;render();}if(e.target.id!=='migration-file40'||!e.target.files?.[0])return;try{const file=e.target.files[0];if(file.size>15e6)throw Error('Datei zu groß.');const d=readMigration40(await file.text());if(!mActive40())return;mBuild40(d);render();}catch(e){toast('Migration: '+e.message);}});
+
+// Alpha 41 – relaxed identity matching, Discogs remains authoritative.
+// Keep Alpha 40 source IDs, markers, ledger, transaction and backup protocol.
+function mAlbumKey41(artist,title){const a=mNorm40(cleanDiscogsArtist(artist)),t=mNorm40(title);return a&&t?a+'\u0000'+t:'';}
+function mAlbumKeyCompact41(artist,title){return mAlbumKey41(artist,title).replace(/ /g,'');}
+function mPunctuation41(v){return mNorm40(String(v??'').replace(/(?<=[\p{L}\p{N}])[.'’/·‐‑–—-](?=[\p{L}\p{N}])/gu,''));}
+function mNameMatch41(a,b){const x=mNorm40(a),y=mNorm40(b);return !!x&&!!y&&(x===y||mPunctuation41(a)===mPunctuation41(b));}
+function mGroup41(rows,keyFn){const groups=new Map();for(const row of rows){const key=keyFn(row);if(!key)continue;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(row);}return groups;}
+function mColorWords41(s){const words=mNorm40(s).split(' ');const synonyms={rot:'red',blau:'blue',grun:'green',gelb:'yellow',weiss:'white',schwarz:'black',violet:'purple',violett:'purple',grau:'grey',gray:'grey',transparent:'clear'};return new Set(words.map(w=>synonyms[w]||w).filter(w=>['red','blue','green','yellow','white','black','purple','grey','orange','pink','brown','gold','silver','clear'].includes(w)));}
+const mIdentityBefore41=mIdentity40;
+mIdentity40=function(r,x){const prior=mIdentityBefore41(r,x),match=mNameMatch41(cleanDiscogsArtist(r.artist),recordArtist(x))&&mNameMatch41(r.title,x.name);if(!match)return {...prior,eligible:false,hard:[],match:false};
+ const cat=!!mCat40(r.catalog)&&mCat40(r.catalog)===mCat40(x.catalog),differentCat=!!mCat40(r.catalog)&&!!mCat40(x.catalog)&&!cat;
+ const xc=classifyPressing(x,recordMedia(x).filter(isVinyl)),rc=colorClass39(mColor40(r)),hard=[];
+ const actualColor=String(x.pressingColor||'')+' '+String(x.pressingFormatText||'');
+ const a=mColorWords41(r.color),b=mColorWords41(actualColor);
+ // Blank=black is an Excel convention, not strong proof of a different physical pressing.
+ const explicitColorConflict=!!r.color&&rc!=='pUnknown'&&xc&&xc!=='pUnknown'&&rc!==xc;
+ const specificColorConflict=!!r.color&&rc==='pColor'&&xc==='pColor'&&a.size&&b.size&&![...a].some(c=>b.has(c))&&!randomMix39(r.color)&&!randomMix39(actualColor);
+ if(explicitColorConflict||specificColorConflict)hard.push('Unterschiedliche Vinylfarbe');
+ if(differentCat&&r.year&&mYear40(x.year)&&r.year!==mYear40(x.year))hard.push('Katalognummer und Pressungsjahr abweichend');
+ if(differentCat&&prior.disagreements.some(v=>/″-Anzahl/.test(v)))hard.push('Katalognummer und Plattenanzahl abweichend');
+ if(differentCat&&rc==='pBlack'&&xc==='pColor'&&r.blackBlank&&!r.color)hard.push('Katalognummer und Farbklasse abweichend');
+ const discogs=/^[1-9]\d*$/.test(String(x.releaseId||''));
+ return {...prior,match,cat,hard,score:Math.max(prior.score,80)+(cat?50:0),eligible:discogs&&!hard.length,disagreements:[...new Set([...prior.disagreements,...hard])]};
+};
+migrationPlan40=function(d,entries=state.entries){
+ const items=entries.items||[],equipment=entries.inventory||[],sourceItems=d.rows.filter(r=>r.kind==='items');
+ const sourceGroups=mGroup41(sourceItems,r=>mAlbumKeyCompact41(r.artist,r.title)),targetGroups=mGroup41(items,x=>mAlbumKeyCompact41(recordArtist(x),x.name)),targetTitles=mGroup41(items,x=>mNorm40(x.name)),targetCats=mGroup41(items,x=>mCat40(x.catalog));
+ const rows=d.rows.map(r=>{
+  const base={r,status:'done',candidates:[],target:'',approved:false,replacePrice:false,replaceWeight:false};
+  if(mDone40(d,r,entries))return base;
+  let candidates=[],target='';
+  if(r.kind==='inventory'){
+   const group=equipment.filter(x=>mNorm40(x.name)===mNorm40(r.title));candidates=group.filter(x=>!x.excelMigration40).map(x=>({id:x.id,score:100,eligible:true,disagreements:[]}));
+   if(group.length===1&&candidates.length===1&&d.rows.filter(s=>s.kind==='inventory'&&mNorm40(s.title)===mNorm40(r.title)).length===1)target=candidates[0].id;
+  }else{
+   const groupKey=mAlbumKeyCompact41(r.artist,r.title),sg=sourceGroups.get(groupKey)||[],tg=targetGroups.get(groupKey)||[],pool=[...new Set([...tg,...(targetTitles.get(mNorm40(r.title))||[]),...(targetCats.get(mCat40(r.catalog))||[])])];
+   candidates=pool.filter(x=>!x.excelMigration40).map(x=>mIdentity40(r,x)).filter(c=>c.match||c.cat||c.score>=45).sort((a,b)=>Number(b.match)-Number(a.match)||Number(b.cat)-Number(a.cat)||b.score-a.score);
+   const matching=candidates.filter(c=>c.match&&c.eligible);
+   if(sg.length===1&&tg.length===1&&matching.length===1)target=matching[0].id;
+   else if(mCat40(r.catalog)){
+    // In a multi-pressing group, require a catalog that identifies exactly one source row and one target, including previously migrated copies.
+    const cat=mCat40(r.catalog),cs=sg.filter(s=>mCat40(s.catalog)===cat),ct=tg.filter(x=>mCat40(x.catalog)===cat),mc=matching.filter(c=>c.cat);
+    if(cs.length===1&&ct.length===1&&mc.length===1)target=mc[0].id;
+   }
+  }
+  return {...base,status:target?'certain':candidates.length?'review':'missing',candidates,target,approved:!!target};
+ });
+ const claims=mGroup41(rows,a=>a.target?a.r.kind+':'+a.target:'');
+ for(const a of rows){if(!a.target)continue;if(claims.get(a.r.kind+':'+a.target).length>1){a.target='';a.approved=false;a.status='review';continue;}const x=entries[a.r.kind].find(x=>x.id===a.target);if(mConflicts40(a.r,x).length){a.status='review';a.approved=false;}}
+ return rows;
+};
+function mCoverage41(m){const rows=m.plan.filter(p=>p.r.kind==='items'),done=rows.filter(p=>p.status==='done'),selected=rows.filter(p=>p.approved&&p.target),rest=rows.filter(p=>p.status!=='done'&&!(p.approved&&p.target));const calc=ps=>({count:ps.length,prices:ps.filter(p=>p.r.price!==null).length,price:ps.reduce((s,p)=>s+(p.r.price!==null?Math.round(Number(p.r.price)*100):0),0),weights:ps.filter(p=>p.r.weight!==null).length,weight:ps.reduce((s,p)=>s+(p.r.weight||0),0)});return {total:calc(rows),done:calc(done),selected:calc(selected),rest:calc(rest)};}
+const mPageBefore41=mPage40;
+mPage40=function(){mPageBefore41();if(!migration40)return;const d=mCoverage41(migration40);const row=(label,x)=>[label,`${x.count} · ${x.prices} Kaufpreise · ${x.weights} Gewichte`];const block=`<section class="panel stack section-gap" id="migration-coverage41"><h3>Migrationskontrolle</h3>${statRows39([row('Excel-Albumzeilen',d.total),row('Bereits verarbeitet',d.done),row('Jetzt freigegeben',d.selected),row('Noch offen',d.rest),['Offene Excel-Kaufpreise',money(d.rest.price/100)],['Offene Excel-Gewichte',kgLabel39(d.rest.weight)]])}<small>Excel-Referenzwerte der jeweiligen Zeilen, keine garantierten Zuwächse. Vorhandene Werte und Konflikte prüfen.</small></section>`;main.querySelector('section')?.insertAdjacentHTML('afterend',block);};
 
 const startup=minimumStartupDisplay();if(document.getElementById('startup-splash'))document.getElementById('shell').setAttribute('inert','');try{render(true);startup.promise.then(()=>finishStartupSplash());}catch(e){startup.cancel();finishStartupSplash(true);throw e;}
 
