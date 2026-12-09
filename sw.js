@@ -22,7 +22,7 @@ function validReleaseVL(release){
 }
 // END SHARED RELEASE POLICY
 
-const VERSION='0.1.0-beta.13';
+const VERSION='0.1.0-beta.14';
 const PREFIX='VinylLog:'+self.registration.scope+':';
 const CACHE=PREFIX+VERSION;
 const FILES=["index.html", "app.js", "sw.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "zxing-worker.js", "zxing_reader.wasm", "zxing-LICENSE.txt"];
