@@ -1,4 +1,4 @@
-<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-beta.9"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
+<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-beta.10"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
 :root[data-theme="light"] {
   --log-background: #F2F2F7;
   --log-card: #FFFFFF;
@@ -816,4 +816,42 @@ html[data-theme="light"] .b9-value-hero,html[data-theme="light"] .b9-value-choic
 /* Manual listening uses existing panel, native date/time and select elements. */
 .b9-listen-capture>summary{list-style:none;cursor:pointer;min-height:44px;align-items:center;gap:12px;font-size:17px}.b9-listen-capture>summary::-webkit-details-marker{display:none}.b9-listen-capture>summary>svg{width:22px;height:22px;flex:none;color:var(--accent)}.b9-listen-capture>summary>svg:last-child{width:18px;height:18px;color:var(--log-text-secondary)}.b9-listen-capture[open]>summary>svg:last-child{transform:rotate(180deg)}.b9-listen-fields{gap:12px;border-top:1px solid var(--log-divider);padding-top:12px;min-width:0}.b9-listen-fields label{display:grid;gap:6px;min-width:0}.b9-listen-fields input,.b9-listen-fields select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}.b9-listen-fields label:has(input[type="hidden"]){overflow-wrap:anywhere}
 #shell #main .b9-value-control:has(.b9-value-choice[data-mode="0"][aria-pressed=true]) #b9-value-range::-webkit-slider-thumb{background:#87a99e}#shell #main .b9-value-control:has(.b9-value-choice[data-mode="2"][aria-pressed=true]) #b9-value-range::-webkit-slider-thumb{background:#bf9777}
+
+/* Native WebKit controls: include padding and border in width; do not let intrinsic sizing escape parent. */
+:is(#shell,#modal) input:is([type=date],[type=time],[type=datetime-local]){box-sizing:border-box;min-width:0;max-width:100%;width:100%;display:block;}
+:is(#shell,#modal) input:is([type=date],[type=time],[type=datetime-local])::-webkit-date-and-time-value{min-width:0;text-align:right;}
+#shell #main .b9-listen-capture, #modal .b9-listen-capture{padding:0;gap:0;overflow:hidden;min-width:0;}
+#shell #main .b9-listen-capture>summary,#modal .b9-listen-capture>summary{box-sizing:border-box;display:flex;width:100%;height:60px;min-height:60px;padding:0 14px;gap:12px;font-size:15px;line-height:1.2;}
+#shell #main .b9-listen-capture>summary strong{font-weight:650;min-width:0;}
+:is(#shell #main,#modal) .listen-fields10{box-sizing:border-box;min-width:0;max-width:100%;gap:0;padding:14px;display:grid;grid-template-columns:minmax(0,1fr);}
+ :is(#shell #main,#modal) .listen-dialog10 .listen-fields10{padding:0;border:0;}
+:is(#shell #main,#modal) .listen-search10{min-width:0;position:relative;margin:0 0 6px;}
+:is(#shell #main,#modal) .listen-input10{display:flex;align-items:center;gap:8px;min-width:0;box-sizing:border-box;border:1px solid var(--log-divider);background:var(--log-background);border-radius:10px;padding:0 10px;}
+:is(#shell #main,#modal) .listen-input10>svg{width:18px;height:18px;color:var(--log-text-secondary);flex:none;}
+:is(#shell #main,#modal) .listen-input10 .b9-listen-search{flex:1;min-width:0;max-width:100%;width:0;box-sizing:border-box;border:0;outline:0;background:transparent;padding:10px 0;margin:0;min-height:44px;box-shadow:none;font-size:16px;}
+.listen-input10 input::-webkit-search-cancel-button{display:none;}
+:is(#shell #main,#modal) .listen-clear10{background:transparent;padding:0;width:30px;min-height:44px;flex:none;color:var(--log-text-secondary);}
+.listen-clear10 svg{width:17px;height:17px;}
+:is(#shell #main,#modal) .listen-options10:not([hidden]){display:grid;max-height:220px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--log-divider);border-radius:10px;margin-top:4px;}
+.listen-options10[hidden]{display:none!important;}
+:is(#shell #main,#modal) .listen-option10{display:flex;align-items:center;gap:9px;text-align:left;background:transparent;color:var(--log-text);border-radius:0;padding:8px;min-height:50px;border-bottom:1px solid var(--log-divider);min-width:0;}
+.listen-option10:last-child{border-bottom:0!important;}.listen-option10>span:last-child{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere;}.listen-option10 .record-cover{width:38px;height:38px;flex:none;min-width:38px;}.listen-empty10{padding:10px;}
+:is(#shell #main,#modal) .listen-date10{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,62%);align-items:center;gap:8px;min-height:52px;margin:0;padding:0;border-bottom:1px solid var(--log-divider);font-size:14px;}
+:is(#shell #main,#modal) .listen-date10 input{appearance:none;-webkit-appearance:none;box-sizing:border-box;min-width:0;width:100%;max-width:100%;margin:0;padding:6px 0;border:0;background:transparent;text-align:right;color:var(--log-text);font-size:15px;min-height:44px;}
+:is(#shell #main,#modal) .listen-fields10>button{margin-top:12px;}
+#modal .listen-edit-actions10{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;}
+#modal .listen-edit-actions10 button{min-width:0;}
+#modal .listen-danger10,#shell #main .history-reset-danger{background:var(--log-button-neutral);color:var(--log-negative);}
+#shell #main .history-rows .history-row:last-child,#shell #main .listen-detail10:last-child{border-bottom:0;}
+#shell #main .listen-home10{display:flex;align-items:center;min-width:0;gap:5px;border-bottom:1px solid var(--log-divider);padding:0;background:transparent;}
+#shell #main .listen-home10:last-of-type{border-bottom:0;}
+#shell #main .listen-home-open10{display:flex;align-items:center;gap:10px;background:transparent;color:var(--log-text);text-align:left;min-width:0;flex:1;padding:8px 0;}
+#shell #main .listen-home-open10 .record-cover{width:44px;height:44px;min-width:44px;flex:none;}
+#shell #main .listen-home10 .heart{position:static;inset:auto;flex:none;width:44px;min-height:44px;background:transparent;color:var(--log-text-secondary);padding:0;}
+#shell #main .listen-home10 .heart[aria-pressed=true]{color:var(--log-negative);}
+#shell #main .listen-home10 .heart[aria-pressed=true] svg{fill:currentColor;}
+#shell #main .listen-home10 .listen-copy strong{font-size:15px;}
+#shell #main .listen-detail10{width:100%;background:transparent;text-align:left;color:var(--log-text);min-height:44px;border-radius:0;}
+.listen-event10{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y;}
+#toast{pointer-events:none;}
 </style><script>try{if(JSON.parse(localStorage.getItem('vinyllog.splash.v1'))?.enabled===false)document.documentElement.setAttribute('data-splash-disabled','');}catch(e){}</script></head><body><div id="startup-splash" role="status" aria-label="VinylLog wird geladen"><div class="startup-brand"><svg class="startup-logo" width="144" height="144" viewBox="0 0 192 192" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle cx="95.5" cy="95.5" r="57.5" fill="none" stroke="#e8e8ea" stroke-width="5.5"/><g stroke="#e8e8ea" stroke-width="5" stroke-linecap="round" fill="none"><path d="M60.50 85.5 V105.5"/><path d="M72.17 76 V115"/><path d="M83.84 64.5 V126.5"/><path d="M95.51 74 V117"/><path d="M107.18 82 V109"/><path d="M118.85 71.5 V119.5"/><path d="M130.52 85.5 V105.5"/></g></svg><div class="startup-name">VinylLog</div></div></div><div id="shell"><main id="main" aria-label="Inhalt"></main></div><nav id="nav" aria-label="Hauptnavigation"></nav><div class="toast" role="status" id="toast" hidden></div><dialog class="modal" id="modal"></dialog><script src="./app.js" defer onerror="document.getElementById('startup-splash')?.remove();document.getElementById('main').textContent='Programmdateien konnten nicht geladen werden. Bitte App erneut öffnen.'"></script><noscript><style>#startup-splash{display:none}</style>JavaScript erforderlich.</noscript></body></html>
