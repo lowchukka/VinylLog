@@ -1,4 +1,4 @@
-<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com https://accounts.spotify.com https://api.spotify.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-beta.17"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
+<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com https://accounts.spotify.com https://api.spotify.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-beta.18"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
 :root[data-theme="light"] {
   --log-background: #F2F2F7;
   --log-card: #FFFFFF;
@@ -900,11 +900,11 @@ html[data-theme="light"] .b9-value-hero,html[data-theme="light"] .b9-value-choic
 #shell #main .b12-filter-grid label{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0;font-size:13px;border:0;padding:0;margin:0}
 #shell #main .b12-filter-grid select{width:100%;min-width:0;max-width:100%;box-sizing:border-box;font-size:16px;min-height:40px}
 #shell #main .b12-year{min-width:0;display:grid;gap:5px}
-#shell #main .b12-disc-page .b11-generator{padding:10px 0 0;justify-content:center;min-width:0}
-#shell #main .b12-disc-page .b11-gen-body{gap:8px;flex:1;justify-content:space-between}
-#shell #main .b12-disc-page .b11-random-preview .record-cover,#shell #main .b12-disc-page .b11-random-preview .random-empty49{width:min(100%,var(--b11-cover-size,150px));max-width:100%}
-#shell #main .b12-disc-page .b11-random-preview strong{font-size:clamp(16px,4.7vw,22px);line-height:1.12}
-#shell #main .b12-disc-page .b11-random-preview small{font-size:clamp(12px,3.5vw,14px);line-height:1.2}
+#shell #main :is(.b12-disc-page,.b12-own) .b11-generator{padding:10px 0 0;justify-content:center;min-width:0}
+#shell #main :is(.b12-disc-page,.b12-own) .b11-gen-body{gap:8px;flex:1;justify-content:space-between}
+#shell #main :is(.b12-disc-page,.b12-own) .b11-random-preview .record-cover,#shell #main :is(.b12-disc-page,.b12-own) .b11-random-preview .random-empty49{width:min(100%,var(--b11-cover-size,150px));max-width:100%}
+#shell #main :is(.b12-disc-page,.b12-own) .b11-random-preview strong{font-size:clamp(16px,4.7vw,22px);line-height:1.12}
+#shell #main :is(.b12-disc-page,.b12-own) .b11-random-preview small{font-size:clamp(12px,3.5vw,14px);line-height:1.2}
 #shell #main .b11-gen-body>small:empty,#shell #main .b11-disc-links:empty{display:none}
 #shell #main .b11-generator .b5-random-button:disabled svg{animation:b12-spin 1.4s linear infinite}
 @keyframes b12-spin{to{transform:rotate(360deg)}}
@@ -947,15 +947,23 @@ html[data-theme="light"] .b9-value-hero,html[data-theme="light"] .b9-value-choic
 #modal .b14-spotify-confirm{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:var(--radius,14px);background:var(--log-button-neutral);color:var(--log-text)}
 
 /* Beta 17 – same four-icon row for standalone and dashboard Discogs generator. */
-#shell #main .b11-generator .b17-disc-controls{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:26px 0;min-width:0;gap:0;box-sizing:border-box}
+#shell #main .b11-generator :is(.b17-disc-controls,.b18-own-controls){position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:26px 0;min-width:0;gap:0;box-sizing:border-box}
 #shell #main .b17-disc-controls>.b14-disc-status{position:absolute;top:2px;left:0;right:0;width:100%;margin:0}
-#shell #main .b17-disc-controls .beta-random-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,328px);gap:8px;align-items:center;justify-content:center}
-#shell #main .b17-disc-controls .beta-random-actions>.b5-random-button{width:100%;min-width:0;max-width:76px;height:auto;min-height:0;aspect-ratio:1;box-sizing:border-box;padding:0;display:grid;place-items:center;justify-self:center;flex:none}
-#shell #main .b17-disc-controls .b5-random-button svg{width:50%;height:50%;aspect-ratio:1;display:block;flex:none}
+#shell #main :is(.b17-disc-controls,.b18-own-controls) .beta-random-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,328px);gap:8px;align-items:center;justify-content:center}
+#shell #main :is(.b17-disc-controls,.b18-own-controls) .beta-random-actions>.b5-random-button{width:100%;min-width:0;max-width:76px;height:auto;min-height:0;aspect-ratio:1;box-sizing:border-box;padding:0;display:grid;place-items:center;justify-self:center;flex:none}
+#shell #main :is(.b17-disc-controls,.b18-own-controls) .b5-random-button svg{width:50%;height:50%;aspect-ratio:1;display:block;flex:none}
 #shell #main .b11-generator .b17-discogs-button{color:#fff;background:var(--log-button-neutral);text-decoration:none}
 :root[data-theme="light"] #shell #main .b11-generator .b17-discogs-button{color:#fff;background:#555559}
 #shell #main .b11-generator .b17-discogs-button:disabled svg{animation:none}
 #shell #main .b17-discogs-button::after{content:none!important}
+
+/* Beta 18: three shared action buttons for own collection, no wishlist or text links. */
+#shell #main .b18-own-controls .beta-random-actions{grid-template-columns:repeat(3,minmax(0,1fr));width:min(calc(75% - 2px),244px)}
+#shell #main .b12-own .b11-generator{padding-top:10px}
+/* The own generator has no filter row to provide an intrinsic track width. Stretch
+   the grid track explicitly; centre cover + actions as a single vertical group. */
+#shell #main .b12-own .b11-generator{justify-content:stretch;grid-template-columns:minmax(0,1fr)}
+#shell #main .b12-own .b11-gen-body{width:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:stretch}
 
 /* Inert return snapshots must never paint over a live generator, including after canceled swipes. */
 #shell>.vl-return-preview{display:none!important;visibility:hidden!important}
