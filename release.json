@@ -1,14 +1,11 @@
 {
-  "version": "0.1.0-beta.19",
+  "version": "1.1.0-beta.22",
   "files": {
-    "index.html": "003e4a67eceb32e1c961ca5e9c726259ca7094c569f59192c60a0a51838606df",
-    "app.js": "96c80e61ab0eee37289bb45258e61d974b8f268b814e5feb2e7fc6e517a3222e",
-    "sw.js": "1ea28944bb62e109ae17a11d4853723aa2e384d761ef0bd7ae73794d2f44e56d",
-    "manifest.webmanifest": "39a6ed1c3fb8af27d3b93a1dd91224e70849a0b1947ff5bda34f299d044685ce",
-    "icon-192.png": "be43697a7260cb442e6db48749b5dbab11a0c50bf2f6e81149a72437de14b768",
-    "icon-512.png": "3e249a88359f87329f86e8f3b491e096054eae96b4d25c77925b4f2e0bf83357",
-    "zxing-worker.js": "c9300deee8cfab99eba3eea076dfb2d9a6926cf695300554e18b591c7f31017a",
-    "zxing_reader.wasm": "e8af31edb56d0522f4de74495839385ef019ba8bc90d38e5ecb2f18795d86fb2",
-    "zxing-LICENSE.txt": "b79604bfdce98917cbe1d1b0255f3d76a283f5a9d73256846854554fce54971a"
+    "index.html": "c0c5befaed93acb79b91d40148077b80441217b8f12b1bd38d0ef6ea2e7531b0",
+    "app.js": "55fa9d5b081deafa3eb534b36d4490d14785c4d82ed6d8ec2880060a433339ab",
+    "sw.js": "1c9dc9c94f0d5c33c6b7d2a8d3bd4794a8ad57e433df806b9834553066020020",
+    "manifest.webmanifest": "e3b3394dc8930cd080ed8166fc3d85c39ebd4684f506f2fad3d3f507ffdd0e69",
+    "icon-192.png": "2d8e9c1f28f9e7b8d55bf35122a47906b5c50300cfe3a6249c40daf476f6b72e",
+    "icon-512.png": "7c395b712b6ee95072c28c6455e08b5d3aa495eb578b5e2fb30c78ae590ee30a"
   }
 }
