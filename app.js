@@ -86,9 +86,9 @@ document.addEventListener('input',e=>{if(e.target.id==='search'){search=e.target
 document.addEventListener('change',async e=>{const el=e.target;if(el.id==='filter'){filter=el.value;results();}if(el.id==='theme'){state.theme=el.value;save();theme();}if(el.id==='accent'){state.accent=el.value;save();theme();}if(el.id==='import'&&el.files[0]){try{const file=el.files[0],before=state,revision=saveRevision34;if(file.size>15e6)throw Error('Datei zu groß');const raw=await file.text();if(state!==before||revision!==saveRevision34||current()?.id!=='backup')throw Error('Datenstand geändert. Datei erneut auswählen.');const header=JSON.parse(raw);if(header?.schema==='vinylLog.excelMigration.extract.v1'||header?.schema==='vinylLog.privateReview.v1')throw Error('Excel-Migration abgeschlossen. Vollständiges VinylLog-Backup auswählen.');const d=await verifyBackupBeta(raw);if(state!==before||revision!==saveRevision34)throw Error('Datenstand geändert.');if(syncBusy43()||masterFlight42)throw Error('Laufende Synchronisierung zuerst beenden.');if(confirm('Lokalen VinylLog-Datenstand ersetzen?\n'+state.entries.items.length+' → '+d.entries.items.length+' Sammlungseinträge; Equipment: '+state.entries.inventory.length+' → '+d.entries.inventory.length+'. Vorherige Sicherung empfohlen.')){const previous=state;state=d;if(save()){render();toast('Importiert');}else state=previous;}}catch(e){toast('Import abgelehnt: '+(e.message||'ungültiges Format'));}finally{el.value='';}}});
 matchMedia('(prefers-color-scheme:light)').addEventListener('change',theme);
 // VinylLog domain layer. User data remains local; API credential stored separately from app data, scoped by installation path.
-const APP_VERSION='0.1.0-beta.18';
-const VERSION='0.1.0-beta.18';
-const APP_DISPLAY_VERSION="0.1 Beta · Build 18";
+const APP_VERSION='0.1.0-beta.19';
+const VERSION='0.1.0-beta.19';
+const APP_DISPLAY_VERSION="0.1 Beta · Build 19";
 paths.disc='<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/><path d="M5 10a7 7 0 0 1 5-5m9 9a7 7 0 0 1-5 5"/>';
 paths.barcode='<path d="M3 5v14M6 5v14M10 5v14M12 5v14M16 5v14M19 5v14M21 5v14"/>';
 paths['chevron-right']='<path d="m9 18 6-6-6-6"/>';paths['chevron-left']='<path d="m15 18-6-6 6-6"/>';paths.image='<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 4 4 3-3 6 6"/>';
@@ -627,37 +627,34 @@ const SWIPE_EASING='cubic-bezier(.25,.65,.25,1)';
 function createTabSwipe(api){
  let gesture=null,slide=null,suppressClickUntil=0,snapshotSheet=null;
  const root=document.documentElement,surface=document.querySelector('#shell'),main=surface.querySelector('main'),nav=document.querySelector('#nav');
- const cleanSlide=()=>{const old=slide;slide=null;if(old){old.animations.forEach(a=>{a.onfinish=null;a.cancel();});old.layer.remove();}root.classList.remove('kl-tab-push');};
+ const cleanSlide=()=>{const old=slide;slide=null;if(old){old.animations.forEach(a=>{a.onfinish=null;a.cancel();});old.layer.remove();if(old.liveTransform)surface.style.setProperty('transform',old.liveTransform,old.livePriority);else surface.style.removeProperty('transform');}root.classList.remove('kl-tab-push');};
  const cancel=()=>{if(gesture?.axis||slide?.phase==='drag'||slide?.phase==='settle')suppressClickUntil=performance.now()+500;gesture=null;cleanSlide();};
  const supported=()=>typeof CSSStyleSheet==='function'&&typeof CSSStyleSheet.prototype.replaceSync==='function'&&!!surface.attachShadow&&!!surface.animate&&'adoptedStyleSheets' in ShadowRoot.prototype;
  const interactive=()=>swipeDuration(api.settings().settings.speed)>0&&supported()&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
  const bounds=()=>{const top=window.visualViewport?.offsetTop||0,width=root.clientWidth,height=nav.getBoundingClientRect().top-top;return {top,width,height};};
- function snapshot(top,target=null){
+ // Beta 19: animate the live outgoing shell, not a second scrolling DOM tree.
+ // WebKit can reset a cloned overflow container's painted scroll position during compositing.
+ // Keep the real main scroll container, contents, focus and scroll offsets untouched.
+ function snapshot(top,target){
   const host=document.createElement('div');host.className='tab-push-panel';host.setAttribute('aria-hidden','true');host.inert=true;
   const shadow=host.attachShadow({mode:'closed'});
   if(!snapshotSheet){const sheet=new CSSStyleSheet();sheet.replaceSync([...document.querySelectorAll('head style')].map(n=>n.textContent).join('\n').replace(/:root\b/g,'html'));snapshotSheet=sheet;}
   shadow.adoptedStyleSheets=[snapshotSheet];
-  const rr=root.cloneNode(false),body=document.body.cloneNode(false),copy=surface.cloneNode(true),cm=copy.querySelector('main'),rect=surface.getBoundingClientRect();
-  rr.classList.remove('kl-tab-push');rr.style.cssText+=';position:absolute;inset:0;width:100%;height:100%;min-height:0;overflow:hidden;';body.style.cssText+=';position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;overflow:visible;display:block;';
-  // Match the same document/non-document scroll architecture, width and safe area as the live page.
-  const stable=root.classList.contains('kl-stable-scroll');
-  if(target)api.preview(target,cm);
-  const shellTop=rect.top-top;
-  Object.assign(copy.style,{position:'absolute',top:shellTop+'px',left:rect.left+'px',width:rect.width+'px',margin:'0',minHeight:'0',transform:'none'});
-  copy.style.height=rect.height+'px';
-  // Preserve current form controls and nested scroll positions on the outgoing snapshot.
-  const scrolls=[];
-  if(!target){const live=[main,...main.querySelectorAll('*')],cloned=[cm,...cm.querySelectorAll('*')];for(let i=0;i<live.length;i++){const a=live[i],b=cloned[i];if(!b)continue;if(a.matches('input:not([type=file]),textarea,select')){b.value=a.value;if('checked' in a)b.checked=a.checked;}if(a.scrollTop||a.scrollLeft)scrolls.push([b,a.scrollLeft,a.scrollTop]);}}
+  const rr=root.cloneNode(false),body=document.body.cloneNode(false),copy=surface.cloneNode(false),cm=main.cloneNode(false),rect=surface.getBoundingClientRect();
+  rr.classList.remove('kl-tab-push','vl-returning');rr.style.cssText+=';position:absolute;inset:0;width:100%;height:100%;min-height:0;overflow:hidden;';body.style.cssText+=';position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;overflow:visible;display:block;';
+  cm.dataset.page=target;cm.removeAttribute('style');api.preview(target,cm);copy.append(cm);
+  Object.assign(copy.style,{position:'absolute',top:(rect.top-top)+'px',left:rect.left+'px',width:rect.width+'px',margin:'0',minHeight:'0',transform:'none',height:rect.height+'px'});
   for(const el of [rr,body,copy,...copy.querySelectorAll('*')])for(const attr of [...el.attributes])if(/^on/i.test(attr.name))el.removeAttribute(attr.name);
   copy.inert=true;body.append(copy);rr.append(body);shadow.append(rr);
-  return {host,restore:()=>{for(const [el,x,y] of scrolls){el.scrollLeft=x;el.scrollTop=y;}}};
+  return host;
  }
  function makeLayer(geometry){const layer=document.createElement('div');layer.className='tab-push-layer';layer.setAttribute('aria-hidden','true');layer.inert=true;Object.assign(layer.style,{top:geometry.top+'px',width:geometry.width+'px',height:geometry.height+'px'});return layer;}
- function begin(direction){const next=cyclicSwipeTab(api.tabs(),api.current(),direction),g=bounds();if(!next||g.width<1||g.height<1)return false;const layer=makeLayer(g);try{const outgoing=snapshot(g.top),incoming=snapshot(g.top,next);layer.append(outgoing.host,incoming.host);document.body.append(layer);root.classList.add('kl-tab-push');outgoing.restore();incoming.restore();slide={layer,animations:[],phase:'drag',direction,next,width:g.width,progress:0,outgoing:outgoing.host,incoming:incoming.host};move(0);return true;}catch(err){layer.remove();root.classList.remove('kl-tab-push');return false;}}
+ function begin(direction){const next=cyclicSwipeTab(api.tabs(),api.current(),direction),g=bounds();if(!next||g.width<1||g.height<1)return false;const layer=makeLayer(g);try{const incoming=snapshot(g.top,next);layer.append(incoming);document.body.append(layer);slide={layer,animations:[],phase:'drag',direction,next,width:g.width,progress:0,outgoing:surface,incoming,liveTransform:surface.style.getPropertyValue('transform'),livePriority:surface.style.getPropertyPriority('transform')};root.classList.add('kl-tab-push');move(0);return true;}catch(err){cleanSlide();layer.remove();return false;}}
  const position=(panel,x)=>{panel.style.transform=`translate3d(${x}px,0,0)`;};
  function move(dx){const p=swipePositions(slide.direction,slide.width,dx);slide.progress=p.progress;position(slide.outgoing,p.out);position(slide.incoming,p.incoming);}
  function settle(commit){const s=slide;if(!s)return;const target=commit?1:0,duration=swipeSettleDuration(api.settings().settings.speed,s.progress,commit),finish=()=>{if(slide!==s)return;const next=s.next;cleanSlide();if(commit&&api.allowed())api.go(next);};if(!duration){finish();return;}s.phase='settle';try{const options={duration,easing:SWIPE_EASING,fill:'both'};for(const [panel,end] of [[s.outgoing,-s.direction*s.width*target],[s.incoming,s.direction*s.width*(1-target)]])s.animations.push(panel.animate([{transform:panel.style.transform},{transform:`translate3d(${end}px,0,0)`}],options));s.animations[1].onfinish=finish;}catch{finish();}}
- function fallback(next,direction){if(!next||!api.allowed())return;if(!interactive()){api.go(next);return;}const g=bounds();let outgoing;try{outgoing=snapshot(g.top);}catch{api.go(next);return;}api.go(next);const layer=makeLayer(g);try{const incoming=snapshot(g.top);layer.append(outgoing.host,incoming.host);document.body.append(layer);root.classList.add('kl-tab-push');outgoing.restore();incoming.restore();const options={duration:swipeDuration(api.settings().settings.speed),easing:SWIPE_EASING,fill:'both'};const animations=[outgoing.host.animate([{transform:'translateX(0px)'},{transform:`translateX(${-direction*g.width}px)`}],options),incoming.host.animate([{transform:`translateX(${direction*g.width}px)`},{transform:'translateX(0px)'}],options)];const s={layer,animations,phase:'push'};slide=s;animations[1].onfinish=()=>{if(slide===s)cleanSlide();};}catch{layer.remove();root.classList.remove('kl-tab-push');}}
+ // Late recognition uses the same live transition; no outgoing snapshot even in fallback.
+ function fallback(next,direction){if(!next||!api.allowed())return;if(!interactive()||!begin(direction)){api.go(next);return;}settle(true);}
  const excluded='dialog,#startup-splash,#tool-timer-bar,#photo-crop,#photo-viewer,.recipe-photo-button,.collection-board-viewport,.board-inline-editor,input,textarea,select,[contenteditable],a,[data-swipe-exclude]';
  const same=g=>g&&api.allowed()&&g.route===api.route()&&g.tabList===api.tabs().join('|')&&g.prefs===api.settings();
  document.addEventListener('touchstart',ev=>{cancel();suppressClickUntil=0;if(!api.allowed()||ev.touches.length!==1||ev.target.closest(excluded))return;const t=ev.touches[0],navSurface=!!ev.target.closest('#nav');if(!navSurface&&t.clientX>=0&&t.clientX<=24&&api.backTarget())return;const p=api.settings(),weekSurface=api.weekSurface(ev.target);if(!navSurface&&!ev.target.closest('#shell')&&!(ev.target===document.body||ev.target===root))return;if(!navSurface&&t.clientY>=nav.getBoundingClientRect().top)return;if(!navSurface&&!p.enabled&&!weekSurface)return;const kind=navSurface||p.enabled?'tab':'week';gesture={id:t.identifier,x:t.clientX,y:t.clientY,route:api.route(),tabList:api.tabs().join('|'),prefs:p,kind,thresholds:kind==='week'?SWIPE_SENSITIVITY.high:SWIPE_SENSITIVITY[p.settings.sensitivity],samples:[{x:t.clientX,t:ev.timeStamp}],axis:false,interactive:kind==='tab'&&interactive()};},{capture:true,passive:true});
