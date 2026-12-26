@@ -86,9 +86,9 @@ document.addEventListener('input',e=>{if(e.target.id==='search'){search=e.target
 document.addEventListener('change',async e=>{const el=e.target;if(el.id==='filter'){filter=el.value;results();}if(el.id==='theme'){state.theme=el.value;save();theme();}if(el.id==='accent'){state.accent=el.value;save();theme();}if(el.id==='import'&&el.files[0]){try{const file=el.files[0],before=state,revision=saveRevision34;if(file.size>15e6)throw Error('Datei zu groß');const raw=await file.text();if(state!==before||revision!==saveRevision34||current()?.id!=='backup')throw Error('Datenstand geändert. Datei erneut auswählen.');const header=JSON.parse(raw);if(header?.schema==='vinylLog.excelMigration.extract.v1'||header?.schema==='vinylLog.privateReview.v1')throw Error('Excel-Migration abgeschlossen. Vollständiges VinylLog-Backup auswählen.');const d=await verifyBackupBeta(raw);if(state!==before||revision!==saveRevision34)throw Error('Datenstand geändert.');if(syncBusy43()||masterFlight42)throw Error('Laufende Synchronisierung zuerst beenden.');if(confirm('Lokalen VinylLog-Datenstand ersetzen?\n'+state.entries.items.length+' → '+d.entries.items.length+' Sammlungseinträge; Equipment: '+state.entries.inventory.length+' → '+d.entries.inventory.length+'. Vorherige Sicherung empfohlen.')){const previous=state;state=d;if(save()){render();toast('Importiert');}else state=previous;}}catch(e){toast('Import abgelehnt: '+(e.message||'ungültiges Format'));}finally{el.value='';}}});
 matchMedia('(prefers-color-scheme:light)').addEventListener('change',theme);
 // VinylLog domain layer. User data remains local; API credential stored separately from app data, scoped by installation path.
-const APP_VERSION='0.1.0-beta.22';
-const VERSION='0.1.0-beta.22';
-const APP_DISPLAY_VERSION="0.1 Beta · Build 22";
+const APP_VERSION='0.1.0-beta.23';
+const VERSION='0.1.0-beta.23';
+const APP_DISPLAY_VERSION="0.1 Beta · Build 23";
 paths.disc='<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/><path d="M5 10a7 7 0 0 1 5-5m9 9a7 7 0 0 1-5 5"/>';
 paths.barcode='<path d="M3 5v14M6 5v14M10 5v14M12 5v14M16 5v14M19 5v14M21 5v14"/>';
 paths['chevron-right']='<path d="m9 18 6-6-6-6"/>';paths['chevron-left']='<path d="m15 18-6-6 6-6"/>';paths.image='<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 4 4 3-3 6 6"/>';
@@ -1232,11 +1232,19 @@ const RECORD_DEFAULTS35={purchase20:'open',listening:'open',pressing:'open',edit
 function recordPreferences35(s=state){const o=s.recordPreferences35;return Object.fromEntries(RECORD_SECTIONS35.map(k=>[k,['open','closed','hidden'].includes(o?.[k])?o[k]:RECORD_DEFAULTS35[k]]));}
 function savePreferences35(next){const old=state.recordPreferences35;state.recordPreferences35=next;if(save())return true;state.recordPreferences35=old;return false;}
 function sectionOpen35(p,k){return p.recordOpen35?.[k]??recordPreferences35()[k]==='open';}
-function recordSection35(p,k,body){if(!body||recordPreferences35()[k]==='hidden')return '';const [label,ic]=RECORD_LABELS35[k],open=sectionOpen35(p,k);if(k==='musicRating')return `<section class="panel record-module35 b6-rating-card" ${tileAttrs(k,label,'data-layout-header-only')}><div class="section-head35" data-layout-handle>${icon(ic)}<strong>${label}</strong></div><div class="section-body35 stack">${body}</div></section>`;return `<section class="panel record-module35" ${tileAttrs(k,label,'data-layout-header-only')}><button type="button" class="section-head35" data-layout-handle data-act="record-section:${k}" aria-expanded="${open}" aria-controls="record-body35-${k}">${icon(ic)}<strong>${label}</strong>${icon(open?'chevron-up':'chevron-down')}</button><div class="section-body35 stack" id="record-body35-${k}" ${open?'':'hidden'}>${body}</div></section>`;}
+function recordSection35(p,k,body){
+ if(recordPreferences35()[k]==='hidden')return '';
+ if(k==='weight')return weightCard23(entry('items',p.entry));
+ if(!body&&k!=='edition')return '';
+ const [label,ic]=RECORD_LABELS35[k],open=sectionOpen35(p,k),editable=EDIT_SECTIONS23.includes(k);
+ if(k==='musicRating')return `<section class="panel record-module35 b6-rating-card" ${tileAttrs(k,label,'data-layout-header-only')}><div class="section-head35" data-layout-handle>${icon(ic)}<strong>${label}</strong></div><div class="section-body35 stack">${body}</div></section>`;
+ const all=editable&&p.allFields23?.[k];
+ return `<section class="panel record-module35 ${all?'all-fields23':''}" ${tileAttrs(k,label,'data-layout-header-only')}><div class="header23"><button type="button" class="section-head35" data-layout-handle data-act="record-section:${k}" aria-expanded="${open}" aria-controls="record-body35-${k}">${icon(ic)}<strong>${label}</strong>${icon(open?'chevron-up':'chevron-down')}</button>${editable?sectionEditButton23(k,all):''}</div><div class="section-body35 stack" id="record-body35-${k}" ${open?'':'hidden'}>${body}</div></section>`;
+}
 function recordRows35(pairs){return pairs.filter(([,v])=>v!==undefined&&v!==null&&String(v).trim()&&v!=='0').map(([l,v])=>`<div class="record-meta-row"><span>${esc(l)}</span><strong>${esc(v)}</strong></div>`).join('');}
 function listeningTiles35(x){if(recordPreferences35().listening==='hidden')return '';const last=validPlays43(x).slice().sort((a,b)=>Date.parse(a)-Date.parse(b)).at(-1),label={add:'Jetzt gehört',count:'Gehört',last:'Zuletzt gehört',spotify:'Spotify'},blocks={spotify:b15RecordSpotify(x),add:button(`<span class="record-listen-value35">${icon('plus')}</span><small>${label.add}</small>`,'play:'+x.id,'record-listen-tile35 primary',tileAttrs('add',label.add,'aria-label="Jetzt gehört"')),count:`<div class="record-listen-tile35" ${tileAttrs('count',label.count,'tabindex="0"')}><span class="record-listen-value35">${(x.plays||[]).length}</span><small>${label.count}</small></div>`,last:`<div class="record-listen-tile35" ${tileAttrs('last',label.last,'tabindex="0"')}><span class="record-listen-value35">${esc(last?displayDate33(last):'–')}</span><small>${label.last}</small></div>`};return `<section class="record-listen-module35" ${tileAttrs('listening','Hörbereich','data-layout-header-only')}><div class="record-listen-grid35" data-layout-region="recordListen">${savedTileOrder('recordListen').map(k=>blocks[k]).join('')}</div><button type="button" class="record-listen-grip35" data-layout-handle data-act="record-listen-layout" aria-label="Hörbereich: Layoutoptionen">${icon('grip-horizontal')}</button></section>`;}
 const detailBefore35=detail;
-detail=function(p){if(p.id!=='items')return detailBefore35(p);const x=entry('items',p.entry);if(!x)return pop();const hasRid=/^\d+$/.test(String(x.releaseId||''));const meta=cardFields20(x);const sections={purchase20:meta.purchase,musicRating:ratingMarkupB2(x,true),listening:listeningTiles35(x),pressing:pressingDetail(x),edition:editionDetail34(x),features:meta.pressing+releaseFeaturesDetail34(x),release:meta.release,extras:meta.extras,personal:meta.personal,weight:weightFields20(x),history:(x.plays||[]).slice().sort((a,b)=>Date.parse(b)-Date.parse(a)).map(v=>`<div class="record-meta-row"><span>${esc(dateText(v))}</span></div>`).join('')||'<p class="muted">Noch nicht gehört.</p>',notes:field20(x,'notes','Notizen'),identification:meta.identification};main.innerHTML=title('Schallplatte',button(icon('more-horizontal'),'edit:'+x.id,'iconbtn','aria-label="Alle Angaben bearbeiten"'))+`<section class="panel stack record-head35">${x.photo?button(`<img class="album-cover" src="${esc(x.photo)}" alt="Albumcover">`,'view:'+x.id,'cover-button'):`<div class="album-cover empty-cover">${icon('disc')}</div>`}<div class="row"><div class="grow"><h2 class="safe">${esc(x.name)}</h2><p class="muted">${esc(recordArtist(x)||'Unbekannter Interpret')}</p></div>${button(icon('heart'),'fav:'+x.id,'iconbtn',`aria-label="Favorit" aria-pressed="${!!x.favorite}"`)}</div></section><div class="stack record-modules35" data-layout-region="recordSections">${savedTileOrder('recordSections').map(k=>k==='listening'?sections[k]:recordSection35(p,k,sections[k])).join('')}</div>${hasRid?`<div class="record-source35"><small class="record-attribution">Data provided by <a class="discogs-link" href="https://www.discogs.com/release/${esc(x.releaseId)}" target="_blank" rel="noopener noreferrer">Discogs</a></small></div>`:''}${button('Eintrag löschen','delete-record:'+x.id,'danger section-gap')}`+back();};
+detail=function(p){if(p.id!=='items')return detailBefore35(p);const x=entry('items',p.entry);if(!x)return pop();const hasRid=/^\d+$/.test(String(x.releaseId||''));const meta=cardFields20(x);const sections={purchase20:meta.purchase,musicRating:ratingMarkupB2(x,true),listening:listeningTiles35(x),pressing:pressingDetail(x),edition:editionSummary23(x),features:meta.pressing+releaseFeaturesDetail34(x),release:meta.release,extras:meta.extras,personal:meta.personal,weight:weightFields20(x),history:(x.plays||[]).slice().sort((a,b)=>Date.parse(b)-Date.parse(a)).map(v=>`<div class="record-meta-row"><span>${esc(dateText(v))}</span></div>`).join('')||'<p class="muted">Noch nicht gehört.</p>',notes:field20(x,'notes','Notizen'),identification:meta.identification};main.innerHTML=title('Schallplatte',button(icon('more-horizontal'),'edit:'+x.id,'iconbtn','aria-label="Alle Angaben bearbeiten"'))+`<section class="panel stack record-head35">${x.photo?button(`<img class="album-cover" src="${esc(x.photo)}" alt="Albumcover">`,'view:'+x.id,'cover-button'):`<div class="album-cover empty-cover">${icon('disc')}</div>`}<div class="row"><div class="grow"><h2 class="safe">${esc(x.name)}</h2><p class="muted">${esc(recordArtist(x)||'Unbekannter Interpret')}</p></div>${button(icon('heart'),'fav:'+x.id,'iconbtn',`aria-label="Favorit" aria-pressed="${!!x.favorite}"`)}</div></section><div class="stack record-modules35" data-layout-region="recordSections">${savedTileOrder('recordSections').map(k=>k==='listening'?sections[k]:recordSection35(p,k,sections[k])).join('')}</div>${hasRid?`<div class="record-source35"><small class="record-attribution">Data provided by <a class="discogs-link" href="https://www.discogs.com/release/${esc(x.releaseId)}" target="_blank" rel="noopener noreferrer">Discogs</a></small></div>`:''}${button('Eintrag löschen','delete-record:'+x.id,'danger section-gap')}`+back();};
 function recordLayoutSettings35(){const prefs=recordPreferences35(),options=[['open','Standardmäßig geöffnet'],['closed','Standardmäßig geschlossen'],['hidden','Ausgeblendet']];main.innerHTML=title('Plattenkartei')+`<section class="panel stack record-settings35">${savedTileOrder('recordSections').map(k=>`<label class="record-pref35"><span class="row">${icon(RECORD_LABELS35[k][1])}<strong>${RECORD_LABELS35[k][0]}</strong></span><select data-record-pref="${k}" aria-label="${RECORD_LABELS35[k][0]}">${(k==='listening'?[['open','Sichtbar'],['hidden','Ausgeblendet']]:options).map(([v,l])=>`<option value="${v}" ${(k==='listening'&&prefs[k]==='closed'?'open':prefs[k])===v?'selected':''}>${l}</option>`).join('')}</select></label>`).join('')}${button('Karteilayout zurücksetzen','record-layout-reset','secondary')}</section>`;}
 const settingBefore35=settingPage;settingPage=function(p){if(p.id==='recordLayout')return recordLayoutSettings35();settingBefore35(p);if(p.id==='appearance'){const panel=main.querySelector('.logapp-appearance');if(panel)panel.insertAdjacentHTML('beforeend',`<div class="appearance-divider"></div>${button('<span class="grow">Plattenkartei</span>'+icon('chevron-right'),'settings:recordLayout','setting-row')}`);}};
 document.addEventListener('change',ev=>{const el=ev.target,k=el.dataset.recordPref;if(!RECORD_SECTIONS35.includes(k))return;const prefs=recordPreferences35();if(['open','closed','hidden'].includes(el.value)&&savePreferences35({...prefs,[k]:el.value}))return;el.value=prefs[k];});
@@ -1248,7 +1256,7 @@ function moduleCopy35(m){if(!CAPTURE35[m.id])return `<span class="module-copy"><
 const openBefore35=openModule;openModule=function(id){if(id==='limited')return openBefore35('overview');if(!CAPTURE35[id])return openBefore35(id);if(moduleHiddenForOpen51(id)||!canLeave())return;tab='tools';stack=[{type:'list',id:'items',metric:CAPTURE35[id][1]}];resetList();render(true);};
 function inventoryOpen35(name){return current()?.inventoryOpen35?.[name]??(name==='Sammlung');}
 function inventoryHeader35(s){const ic={'Sammlung':'layers','Vinylformate':'disc','Pressungsmerkmale':'inventory-color','Limited Editions':'award','Vinylgewicht':'weight-scale'}[s.name]||'disc';return `<button type="button" class="section-head35 inventory-head35" data-layout-handle data-act="inventory-section:${esc(s.name)}" aria-expanded="${inventoryOpen35(s.name)}">${icon(ic)}<strong>${esc(s.name)}</strong>${icon(inventoryOpen35(s.name)?'chevron-up':'chevron-down')}</button>`;}
-const actBefore35=act;act=async function(a){const [op,k]=a.split(':'),p=current();if(op==='record-section'&&p?.type==='detail'&&p.id==='items'&&RECORD_SECTIONS35.includes(k)){const body=$('#record-body35-'+k),head=main.querySelector(`[data-act="record-section:${k}"]`);if(!body||!head)return;const open=body.hidden;p.recordOpen35={...p.recordOpen35,[k]:open};body.hidden=!open;head.setAttribute('aria-expanded',String(open));head.lastElementChild.outerHTML=icon(open?'chevron-up':'chevron-down');return;}
+const actBefore35=act;act=async function(a){const [op,k]=a.split(':'),p=current();if(op==='record-section'&&p?.type==='detail'&&p.id==='items'&&RECORD_SECTIONS35.includes(k)){const body=$('#record-body35-'+k),head=main.querySelector(`[data-act="record-section:${k}"]`);if(!body||!head)return;const open=body.hidden;if(!open&&p.allFields23?.[k]){p.allFields23[k]=false;const top=main.scrollTop;p.recordOpen35={...p.recordOpen35,[k]:false};render();main.scrollTop=top;return;}p.recordOpen35={...p.recordOpen35,[k]:open};body.hidden=!open;head.setAttribute('aria-expanded',String(open));head.lastElementChild.outerHTML=icon(open?'chevron-up':'chevron-down');return;}
  if(op==='inventory-section'&&p?.type==='overview'){const section=main.querySelector(`[data-layout-id="${CSS.escape(k)}"]`),body=section?.querySelector('.inventory-grid'),head=section?.querySelector('.inventory-head35');if(!body||!head)return;const open=body.hidden;p.inventoryOpen35={...p.inventoryOpen35,[k]:open};body.hidden=!open;head.setAttribute('aria-expanded',String(open));head.lastElementChild.outerHTML=icon(open?'chevron-up':'chevron-down');return;}
  if(op==='record-hide'&&RECORD_SECTIONS35.includes(k)){if(savePreferences35({...recordPreferences35(),[k]:'hidden'}))render();return;}
  if(a==='record-listen-layout'){const el=main.querySelector('.record-listen-module35');if(el)context(el);return;}
@@ -1778,7 +1786,7 @@ const b2FocusQuick=focusQuick51;focusQuick51=function(t){if(t.scope==='analysisB
 // All normal search fields share a local index. No credentials, photos or API traffic.
 let searchIndexB2=null;
 function textFieldsB2(x){const keys=['name','artist','category','tags','notes','year','originalYear','releaseDate','label','catalog','country','format','barcode','releaseId','media','sleeve','acquired','price','location','collection','acquisitionSource','pressingColor','vinylColor','editionTotal','editionNumber','measuredWeightG','matrixRunout','tracklist','tracks','manufacturer','deviceTypeBeta','serialBeta','purchaseBeta','dealerBeta','specBeta','accessoriesBeta','maintenanceBeta','description','releaseFeaturesManual','releaseFeaturesAuto','pressingFormatText','extrasExpected','extrasPresent','extrasMissing'];return keys.flatMap(k=>{const v=x[k];return typeof v==='string'||typeof v==='number'?[v]:Array.isArray(v)?v.flatMap(t=>typeof t==='string'?[t]:t&&typeof t==='object'?[t.title,t.name,t.position]:[]):[];}).concat(ratingB2(x)?[ratingLabelB2(x),'Bewertung '+(ratingB2(x)/2)+' Sterne']:[]).filter(v=>v!==undefined);}
-function b2SearchIndex(){if(searchIndexB2)return searchIndexB2;const out=[],artists=new Map();for(const x of state.entries.items){const k=clean43(recordArtist(x));if(!artists.has(k))artists.set(k,[]);artists.get(k).push(x.name);}for(const [m,arr] of Object.entries(state.entries)){if(m==='ideas'||!modules[m]||!Array.isArray(arr))continue;for(const x of arr){const member=m==='groups'?groupMembers(x).flatMap(y=>[y.name,recordArtist(y)]):[];out.push({label:x.name,desc:m==='items'?recordArtist(x):x.manufacturer||modules[m].name,group:modules[m].name,m,key:x.id,action:m==='groups'?'b2-search-target:'+encodeURIComponent('collection/'+x.id):'global:'+m+':'+x.id,hay:searchText([...textFieldsB2(x),...member].join(' '))});}}for(const t of quickTargets51()){out.push({label:t.label,desc:t.group,group:t.scope==='artist'?'Diskografien':t.scope==='rule'||t.scope==='saved'?'Intelligente Sammlungen':t.scope==='collection'?'Sammlungen':'Module und Analysen',action:'b2-search-target:'+encodeURIComponent(t.key),hay:searchText(t.label+' '+t.group+(t.scope==='artist'?' '+(artists.get(t.value)||[]).join(' '):''))});}for(const [id,l] of [['appearance','Darstellung'],['modules','Modulverwaltung'],['dashboard51','Dashboard'],['captureBeta','Stapelbearbeitung'],['backup','Datensicherung'],['update','App-Update'],['discogs','Discogs'],['inventoryLayout49','Bestand Darstellung'],['b2-analysis-settings','Analyse Darstellung']])out.push({label:l,desc:'Settings',group:'Einstellungen',hay:searchText(l+' Settings'),action:'settings:'+id});for(const b of state.boards||[])out.push({label:b.name||b.title||'Pinnwand',desc:'Pinnwand',group:'Pinnwände',hay:searchText([b.name,b.title,...(b.items||b.notes||[]).flatMap(n=>[n.text,n.title,n.name,n.url])].join(' ')),action:'b2-board:'+b.id});return searchIndexB2=out;}
+function b2SearchIndex(){if(searchIndexB2)return searchIndexB2;const out=[],artists=new Map();for(const x of state.entries.items){const k=clean43(recordArtist(x));if(!artists.has(k))artists.set(k,[]);artists.get(k).push(x.name);}for(const [m,arr] of Object.entries(state.entries)){if(m==='ideas'||!modules[m]||!Array.isArray(arr))continue;for(const x of arr){const member=m==='groups'?groupMembers(x).flatMap(y=>[y.name,recordArtist(y)]):[];out.push({label:x.name,desc:m==='items'?recordArtist(x):m==='wish'?b11Artist(x)||modules[m].name:x.manufacturer||modules[m].name,group:modules[m].name,m,key:x.id,action:m==='groups'?'b2-search-target:'+encodeURIComponent('collection/'+x.id):'global:'+m+':'+x.id,hay:searchText([...textFieldsB2(x),...member].join(' '))});}}for(const t of quickTargets51()){out.push({label:t.label,desc:t.group,group:t.scope==='artist'?'Diskografien':t.scope==='rule'||t.scope==='saved'?'Intelligente Sammlungen':t.scope==='collection'?'Sammlungen':'Module und Analysen',action:'b2-search-target:'+encodeURIComponent(t.key),hay:searchText(t.label+' '+t.group+(t.scope==='artist'?' '+(artists.get(t.value)||[]).join(' '):''))});}for(const [id,l] of [['appearance','Darstellung'],['modules','Modulverwaltung'],['dashboard51','Dashboard'],['captureBeta','Stapelbearbeitung'],['backup','Datensicherung'],['update','App-Update'],['discogs','Discogs'],['inventoryLayout49','Bestand Darstellung'],['b2-analysis-settings','Analyse Darstellung']])out.push({label:l,desc:'Settings',group:'Einstellungen',hay:searchText(l+' Settings'),action:'settings:'+id});for(const b of state.boards||[])out.push({label:b.name||b.title||'Pinnwand',desc:'Pinnwand',group:'Pinnwände',hay:searchText([b.name,b.title,...(b.items||b.notes||[]).flatMap(n=>[n.text,n.title,n.name,n.url])].join(' ')),action:'b2-board:'+b.id});return searchIndexB2=out;}
 function b2MatchIndex(t,terms){return terms.every(q=>t.hay.includes(q)||(q.length>=4&&(t.words??=t.hay.split(/[^\p{L}\p{N}]+/u)).some(w=>Math.abs(w.length-q.length)<=1&&distanceB2(w,q)<=1)));}
 function distanceB2(a,b){if(a===b)return 0;if(Math.abs(a.length-b.length)>1)return 2;let i=0,j=0,n=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue;}if(++n>1)return n;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++;}}return n+a.length-i+b.length-j;}
 function b2Highlight(s,q){const raw=String(s??'');const tokens=String(q||'').trim().split(/\s+/).filter(Boolean);let result=esc(raw);if(tokens.length===1){const term=tokens[0];const idx=raw.toLocaleLowerCase('de-AT').indexOf(term.toLocaleLowerCase('de-AT'));if(idx>=0)result=esc(raw.slice(0,idx))+'<mark>'+esc(raw.slice(idx,idx+term.length))+'</mark>'+esc(raw.slice(idx+term.length));}return result;}
@@ -1794,7 +1802,7 @@ function b2SearchResults(input,out){
  }
  const groups=new Map(),shown=cached.rows.slice(0,cached.limit),top=out.scrollTop;
  for(const t of shown){if(!groups.has(t.group))groups.set(t.group,[]);groups.get(t.group).push(t);}
- out.hidden=false;out.innerHTML=groups.size?`<small class="b2-search-count">${cached.rows.length} Treffer · Appweit${shown.length<cached.rows.length?' · '+shown.length+' angezeigt':''}</small>`+[...groups.entries()].map(([g,items])=>`<section class="global-result-group"><h3>${esc(g)}</h3>${items.map(t=>button(`<span class="grow"><strong>${b2Highlight(t.label,q)}</strong><small>${b2Highlight(t.desc,q)}</small></span>${icon('chevron-right')}`,t.action,'global-result')).join('')}</section>`).join('')+(shown.length<cached.rows.length?`<button type="button" class="secondary b7-more-results" data-b7-more>Weitere Treffer (${cached.rows.length-shown.length})</button>`:''):'<small>Keine appweiten Treffer.</small>';out.scrollTop=top;input.setAttribute('aria-expanded','true');
+ out.hidden=false;out.innerHTML=groups.size?`<small class="b2-search-count">${cached.rows.length} Treffer · Appweit${shown.length<cached.rows.length?' · '+shown.length+' angezeigt':''}</small>`+[...groups.entries()].map(([g,items])=>`<section class="global-result-group"><h3>${esc(g)}</h3>${items.map(t=>button(`${searchCover23(t)}<span class="grow"><strong>${b2Highlight(t.label,q)}</strong><small>${b2Highlight(t.desc,q)}</small></span>${icon('chevron-right')}`,t.action,'global-result')).join('')}</section>`).join('')+(shown.length<cached.rows.length?`<button type="button" class="secondary b7-more-results" data-b7-more>Weitere Treffer (${cached.rows.length-shown.length})</button>`:''):'<small>Keine appweiten Treffer.</small>';out.scrollTop=top;input.setAttribute('aria-expanded','true');
 }
 function bindSearchB2(){for(const input of main.querySelectorAll('input[type="search"]')){if(input.dataset.b2Bound||['discogs-query','barcode'].includes(input.id)||input.closest('.scanner-panel,.b9-listen-capture'))continue;const local=input.id!=='global'&&input.id!=='b2-module-search';const wrap=input.closest('.vl-search-field')||input;if(!wrap||wrap.closest('[data-b2-search-wrap]'))continue;input.dataset.b2Bound='1';const holder=document.createElement('div');holder.className='b2-search-wrap';holder.dataset.b2SearchWrap='1';wrap.before(holder);holder.append(wrap);const out=input.id==='global'&&$('#global-results')?$('#global-results'):document.createElement('div');out.classList.add('b2-search-results','global-results');out.hidden=true;if(local){const ctl=document.createElement('div');ctl.className='b2-search-scope';ctl.innerHTML='<button type="button" data-b2-scope="local" aria-label="Suchbereich wechseln: derzeit Appweit" title="Suchbereich wechseln">Appweit ↔</button>';holder.append(ctl);ctl.hidden=false;holder.addEventListener('click',ev=>{const b=ev.target.closest('[data-b2-scope]');if(!b)return;input.dataset.b2Scope=b.dataset.b2Scope;b.dataset.b2Scope=input.dataset.b2Scope==='all'?'local':'all';b.textContent=input.dataset.b2Scope==='local'?'Hier ↔':'Appweit ↔';b.setAttribute('aria-label','Suchbereich wechseln: derzeit '+(input.dataset.b2Scope==='local'?'aktueller Bereich':'Appweit'));if(input.dataset.b2Scope==='all')b2SearchResults(input,out);else{out.hidden=true;input.dispatchEvent(new Event('input',{bubbles:true}));}});input.addEventListener('focus',()=>{ctl.hidden=false;if(input.dataset.b2Scope!=='local')b2SearchResults(input,out);});}holder.append(out);input.addEventListener('input',()=>{if(input.dataset.b2Scope!=='local')b2SearchResults(input,out);else out.hidden=true;},true);input.addEventListener('keydown',e=>{if(e.key==='Escape'){out.hidden=true;input.blur();}if(e.key==='Enter'&&input.dataset.b2Scope!=='local'&&!out.hidden){e.preventDefault();e.stopImmediatePropagation();out.querySelector('button')?.click();}},true);if(input.id==='global')input.addEventListener('focus',()=>b2SearchResults(input,out));}}
 // Existing local search handlers still work when scope is explicitly switched.
@@ -2068,7 +2076,7 @@ function b11PaintHits(){const out=$('#b11-wish-hits');if(!out)return;out.innerHT
 async function b11WishSearch(more=false){const input=$('#b11-wish-query'),out=$('#b11-wish-hits'),status=$('#b11-wish-status');if(!input||!out||!status)return;const q=input.value.trim(),run=++b11SearchRun,epoch=credentialEpoch,s=state;if(!more||q!==b11WishQuery){b11Hits=[];b11WishPage=1;b11WishPages=1;b11WishQuery=q;}else b11WishPage++;if(q.length<2){b11SearchBusy=false;out.innerHTML='';status.textContent='';return;}status.textContent='Discogs wird durchsucht …';b11SearchBusy=true;try{const data=await discogsRequest('/database/search?'+new URLSearchParams({type:'release',format:'Vinyl',q,per_page:'50',page:String(b11WishPage)}),{foreground:true});if(!out.isConnected||run!==b11SearchRun||epoch!==credentialEpoch||s!==state)return;b11WishPages=Math.min(100,Number(data.pagination?.pages)||1);for(const r of data.results||[]){const x=b11Album(r);if(x.name&&x.artist&&(x.masterId||x.sourceReleaseId11)&&!b11Hits.some(y=>b11Match(x,y)))b11Hits.push(x);}status.textContent=b11Hits.length?`${b11Hits.length} Alben`:'Keine passenden Alben';b11PaintHits();}catch(e){if(out.isConnected&&run===b11SearchRun)status.textContent=e.message;}finally{if(run===b11SearchRun)b11SearchBusy=false;}}
 const b11List=list;list=function(m){if(m.id!=='wish')return b11List(m);const p=current();main.innerHTML=title('Wunschliste',button(icon('plus'),'new','primary','aria-label="Manueller Eintrag"'))+`<div class="stack"><div class="b11-search-wrap" data-swipe-exclude><div class="dashboard-search-field vl-search-field">${icon('search')}<input id="b11-wish-query" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Discogs durchsuchen …" aria-label="Discogs durchsuchen"></div><small id="b11-wish-status" role="status"></small><div class="stack" id="b11-wish-hits"></div></div><div class="row b11-wish-controls"><select id="b11-wish-filter" aria-label="Wunschliste filtern">${options43([['all','Alle'],['fav','Favoriten'],...[...new Set(state.entries.wish.map(x=>x.category).filter(Boolean))].sort().map(v=>[v,v])],p.wishFilter11||'all')}</select><select id="b11-wish-sort" aria-label="Wunschliste sortieren">${options43([['manual','Manuell'],['name','Albumtitel A–Z'],['za','Albumtitel Z–A'],['artist','Interpret'],['new','Zuletzt hinzugefügt']],p.wishSort11||'manual')}</select></div></div><div class="stack" id="results" data-layout-region="entryCards"></div>`;clearAlphabet();b11SavedList();const inp=$('#b11-wish-query');inp.addEventListener('input',()=>{clearTimeout(b11WishTimer);b11SearchRun++;b11Hits=[];$('#b11-wish-hits').innerHTML='';$('#b11-wish-status').textContent='';b11WishTimer=setTimeout(()=>b11WishSearch(),450);});inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(b11WishTimer);b11WishSearch();}});};
 const b11Results=results;results=function(){if(current()?.type==='list'&&current().id==='wish')return b11SavedList();return b11Results();};
-const b11Detail=detail;detail=function(p){if(p.id!=='wish')return b11Detail(p);const x=entry('wish',p.entry);if(!x)return pop();main.innerHTML=title('Wunschliste')+`<section class="panel stack record-head35" data-b5-wish="${esc(x.id)}">${x.photo?button(`<img class="album-cover" src="${esc(x.photo)}" alt="Albumcover">`,'view:'+x.id,'cover-button'):`<div class="album-cover empty-cover">${icon('disc')}</div>`}<div class="row"><div class="grow"><h2>${esc(x.name)}</h2><p class="muted">${esc(b11Artist(x))}</p></div>${button(icon('heart'),'fav:'+x.id,'iconbtn',`aria-label="Favorit" aria-pressed="${!!x.favorite}"`)}</div></section><section class="panel stack"><h3>Veröffentlichung</h3>${wishFields20(x)}${b11Link(x)}${!x.album11&&b11ID(x.watchReleaseBeta||x.releaseId)?button('Albumdaten aus Discogs übernehmen','b11-wish-migrate:'+x.id,'secondary'):''}${button('Bearbeiten','edit:'+x.id,'secondary')}${button('Pressung auswählen','b11-versions:'+x.id,'primary')}${button('Von Wunschliste entfernen','b11-wish-remove:'+x.id,'secondary danger')}</section>${x.targetPriceBeta||x.watchReleaseBeta||!x.album11?`<section class="panel stack"><h3>Preisbeobachtung</h3>${statRows39([['Zielpreis',validAmount(x.targetPriceBeta)?money(priceNum(x.targetPriceBeta)):'–']])}${button('Zielpreis & Pressung bearbeiten','beta-watch-edit:'+x.id,'secondary')}${b11ID(x.watchReleaseBeta)?`<div id="beta-offer" role="status">${offerBeta(x.watchReleaseBeta,x.targetPriceBeta)}</div>${button('Aktuelles Angebot prüfen','beta-offer:'+x.watchReleaseBeta,'secondary')}`:''}</section>`:''}`;};
+const b11Detail=detail;detail=function(p){if(p.id!=='wish')return b11Detail(p);const x=entry('wish',p.entry);if(!x)return pop();main.innerHTML=title('Wunschliste')+`<section class="panel stack record-head35" data-b5-wish="${esc(x.id)}">${x.photo?button(`<img class="album-cover" src="${esc(x.photo)}" alt="Albumcover">`,'view:'+x.id,'cover-button'):`<div class="album-cover empty-cover">${icon('disc')}</div>`}<div class="row"><div class="grow"><h2>${esc(x.name)}</h2><p class="muted">${esc(b11Artist(x))}</p></div>${button(icon('heart'),'fav:'+x.id,'iconbtn',`aria-label="Favorit" aria-pressed="${!!x.favorite}"`)}</div></section><section class="panel stack wish-fields23 ${p.wishAll23?'all-fields23':''}"><div class="row"><h3 class="grow">Veröffentlichung</h3>${sectionEditButton23('wish',p.wishAll23)}</div>${wishFields20(x)}${b11Link(x)}${!x.album11&&b11ID(x.watchReleaseBeta||x.releaseId)?button('Albumdaten aus Discogs übernehmen','b11-wish-migrate:'+x.id,'secondary'):''}${button('Bearbeiten','edit:'+x.id,'secondary')}${button('Pressung auswählen','b11-versions:'+x.id,'primary')}${button('Von Wunschliste entfernen','b11-wish-remove:'+x.id,'secondary danger')}</section>${x.targetPriceBeta||x.watchReleaseBeta||!x.album11?`<section class="panel stack"><h3>Preisbeobachtung</h3>${statRows39([['Zielpreis',validAmount(x.targetPriceBeta)?money(priceNum(x.targetPriceBeta)):'–']])}${button('Zielpreis & Pressung bearbeiten','beta-watch-edit:'+x.id,'secondary')}${b11ID(x.watchReleaseBeta)?`<div id="beta-offer" role="status">${offerBeta(x.watchReleaseBeta,x.targetPriceBeta)}</div>${button('Aktuelles Angebot prüfen','beta-offer:'+x.watchReleaseBeta,'secondary')}`:''}</section>`:''}`;};
 let b11Versions=[],b11VersionPage=1,b11VersionPages=1,b11VersionWish='';
 async function b11VersionsLoad(id,page=1){const x=entry('wish',id);if(!x)return;const mid=b11ID(x.masterId),rid=b11ID(x.sourceReleaseId11||x.watchReleaseBeta||x.releaseId);const owner=state,route=current(),epoch=credentialEpoch;b11VersionWish=id;b11VersionPage=page;modal.innerHTML='<div class="stack"><h3>Vinyl-Pressungen</h3><div id="b11-versions-out" role="status">Discogs wird geladen …</div>'+button('Schließen','modal-close','secondary')+'</div>';if(!modal.open)modal.showModal();const out=$('#b11-versions-out');try{let data;if(mid)data=await discogsRequest('/masters/'+mid+'/versions?'+new URLSearchParams({format:'Vinyl',per_page:'50',page:String(page)}),{foreground:true});else data=await discogsRequest('/database/search?'+new URLSearchParams({type:'release',format:'Vinyl',artist:b11Artist(x),release_title:x.name,per_page:'50',page:String(page)}),{foreground:true});if(owner!==state||route!==current()||epoch!==credentialEpoch||!out.isConnected||!modal.open)return;b11Versions=(data.versions||data.results||[]).filter(r=>b11ID(r.id));b11VersionPages=Math.min(100,Number(data.pagination?.pages)||1);out.innerHTML=b11Versions.map((r,i)=>button(`<span class="grow"><strong>${esc(r.title||x.name)}</strong><small>${esc([r.released||r.year,r.country,Array.isArray(r.label)?r.label.join(', '):r.label,r.catno,r.major_formats?.join(', ')||(Array.isArray(r.format)?r.format.join(', '):r.format)].filter(Boolean).join(' · '))}</small></span>${icon('chevron-right')}`,'b11-version:'+i,'setting-row')).join('')||'<p>Keine passenden Vinyl-Pressungen gefunden.</p>';if(page>1)out.insertAdjacentHTML('beforeend',button('Vorherige Seite','b11-version-page:'+(page-1),'secondary'));if(page<b11VersionPages)out.insertAdjacentHTML('beforeend',button('Weitere Pressungen','b11-version-page:'+(page+1),'secondary'));}catch(e){if(out.isConnected)out.textContent=e.message;}}
 let b11DiscBusy=false,b11DiscError='',b11DiscGeneration=0,b11OwnBusy=false;
@@ -2176,13 +2184,20 @@ function b15RecordSpotify(x){const payload={name:x.name||'',artist:recordArtist(
 // VL-016/018/027. All collection entries use detail(items); wishes remain master-based.
 paths['more-horizontal']='<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>';
 const shop20='Musikladen Salzburg';
-const autoKeys20=['artist','name','category','style11','label','country','catalog','barcode','format'];
+const autoKeys20=['artist','name','category','style11','label','country','catalog','barcode','format','pressingPlant23','mastering23'];
 function confirmedExtra20(notes,re){
  return String(notes).split(/[\n.;!?]/).some(s=>re.test(s)&&!/\b(no|not|without|kein\w*|ohne|excluding|separately|optional|missing|may|possibly|separat|hype sticker|barcode sticker)\b/i.test(s));
 }
 const import20=fromDiscogs,update20=applyEnrichment;
 fromDiscogs=function(b,rid){
  const n=import20(b,rid);n.acquisitionSource=shop20;
+ const listed=Array.isArray(b.companies)?b.companies:[];
+ const names=role=>[...new Set(listed.filter(c=>c?.entity_type_name===role&&c.name).map(c=>String(c.name)))];
+ const plants=names('Pressed By'),mastering=names('Mastered At');
+ for(const c of Array.isArray(b.extraartists)?b.extraartists:[])if(/\bmastered by\b/i.test(String(c?.role||''))&&c.name)mastering.push(String(c.name));
+ if(plants.length)n.pressingPlant23=plants.join(' · ');
+ if(mastering.length)n.mastering23=[...new Set(mastering)].join(' · ');
+
  if(Array.isArray(b.styles))n.style11=b.styles.join(', ');
  n.auto20=Object.fromEntries(autoKeys20.filter(k=>n[k]).map(k=>[k,n[k]]));
  return n;
@@ -2204,8 +2219,10 @@ function protectForm20(n,x){
  for(const k of autoKeys20)if(String(n[k]??'')!==String(x[k]??''))n.manual20={...n.manual20,[k]:true};
 }
 function field20(x,k,label,v=x[k],cls=''){
- const val=v==null?'':String(v).trim();
- return '<button type="button" class="record-meta-row b20-field '+cls+'" data-field20="'+k+'" data-label20="'+esc(label)+'"><span>'+esc(label)+'</span><strong'+(val?'':' class="muted"')+'>'+esc(val||'Ergänzen')+'</strong></button>';
+ const val=v==null||(['year','originalYear'].includes(k)&&String(v)==='0')?'':String(v).trim();
+ if(['acquired','releaseDate'].includes(k))return dateRow23(x,k,label,val);
+ const empty=!val;
+ return '<button type="button" class="record-meta-row b20-field '+cls+'" data-field20="'+k+'" '+(empty?'data-empty23':'')+' data-label20="'+esc(label)+'"><span>'+esc(label)+'</span><strong'+(val?'':' class="muted"')+'>'+esc(val||'Ergänzen')+'</strong></button>';
 }
 function fields20(x,pairs){return pairs.map(a=>field20(x,...a)).join('')}
 function cardFields20(x){
@@ -2214,7 +2231,7 @@ function cardFields20(x){
  const personal=rows([['acquiredCondition','Erworben als'],['media','Zustand Vinyl'],['sleeve','Zustand Cover'],['acquisitionKind','Anschaffungsart'],['location','Standort'],['collection','Sammlung / Gruppe'],['tags','Tags']]);
  const release=rows([['artist','Interpret',recordArtist(x)],['name','Album'],['originalYear','Originaljahr'],['category','Genre'],['style11','Stilrichtung']]);
  const pack=x.packagingManual||[...new Set([...(Array.isArray(x.packagingAuto)?x.packagingAuto:[]),...additionalMetadata39({formats:recordMedia(x)}).packagingAuto])].join(' · ');
- const pressing=rows([['year','Pressungsjahr'],['releaseDate','Veröffentlichungsdatum',displayDate33(x.releaseDate)],['label','Label'],['country','Land'],['format','Format',x.format||recordFormatDisplay(x)]])+(pack?f('packagingManual','Verpackung',pack):'');
+ const pressing=rows([['year','Pressungsjahr'],['releaseDate','Veröffentlichungsdatum',displayDate33(x.releaseDate)],['label','Label'],['country','Land'],['format','Format',x.format||recordFormatDisplay(x)],['pressingPlant23','Presswerk'],['mastering23','Mastering']])+f('packagingManual','Verpackung',pack);
  const extras=rows([['extrasExpected','Beilagen']]);
  const identification=rows([['catalog','Katalognummer'],['matrixRunout','Matrix / Runout',x.matrixRunout||x.matrixRunoutAuto],['barcode','Barcode']])+recordRows35([['Discogs Release-ID',x.releaseId],['In Discogs hinzugefügt',displayDate33(x.addedAt)],['Metadaten geprüft',x.pressingCheckedAt?dateText(x.pressingCheckedAt):'']]);
  return {purchase,personal,release,pressing,extras,identification};
@@ -2272,10 +2289,10 @@ function edit20(btn){
    const top=main.scrollTop;modal.close();render();main.scrollTop=top;
   }catch(err){form.querySelector('[role=alert]').textContent=err.message}
  };
- modal.showModal();if(!date){input.focus();if(input.select)input.select();}
+ modal.showModal();if(!date&&k!=='acquisitionSource'){input.focus({preventScroll:true});if(input.select)input.select();}
 }
 main.addEventListener('click',ev=>{
- const btn=ev.target.closest('[data-field20]');if(!btn||current()?.type!=='detail')return;
+ const btn=ev.target.closest('[data-field20]');if(!btn||btn.matches('.date-row23')||current()?.type!=='detail')return;
  ev.preventDefault();ev.stopPropagation();edit20(btn);
 },true);
 
@@ -2292,7 +2309,7 @@ function subsetRow21(x,f){
 }
 function compactFeatures21(x){
  const active=releaseFeatures34(x);
- return row21(x.id,'features','Merkmale',RELEASE_FEATURES34.filter(([k])=>active.includes(k)).map(a=>a[1]));
+ return row21(x.id,'features','Merkmale',RELEASE_FEATURES34.filter(([k])=>active.includes(k)).map(a=>a[1])).replace('data-card21=',(active.length?'':'data-empty23 ')+'data-card21=');
 }
 function info21(){return '<button type="button" class="info21" aria-label="Hinweis zum Gewicht" aria-expanded="false">i</button><small hidden>Wiege die gesamte Veröffentlichung inklusive Hülle, Schutzhülle und Beilagen, so wie du sie lagerst.</small>'}
 document.addEventListener('click',e=>{
@@ -2340,13 +2357,22 @@ function places21(){
 }
 function options21(){return places21().map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')}
 function shopEditor21(form,input,x){
- input.parentElement.insertAdjacentHTML('beforebegin','<label>Gespeicherte Kauforte<select id="shops21"><option value="">Neuer Kaufort</option>'+options21()+'</select></label>');
- input.parentElement.insertAdjacentHTML('afterend','<label>Kaufart<select id="mode21"><option value="">Automatisch</option><option value="online">Online</option><option value="local">Vor Ort</option></select></label>');
- const list=form.querySelector('#shops21'),mode=form.querySelector('#mode21');
- list.value=places21().find(s=>key21(s)===key21(input.value))||'';
- mode.value=x.place21===key21(input.value)?x.mode21||'':'';
- list.onchange=()=>{input.value=list.value;mode.value='';input.focus()};
- input.oninput=()=>{mode.value='';list.value=clean21(input.value)};
+ input.parentElement.insertAdjacentHTML('afterend','<label>Gespeicherte Kauforte<select id="shops21"><option value="">Neuer Kaufort</option>'+options21()+'</select></label>');
+ const list=form.querySelector('#shops21');
+ list.parentElement.insertAdjacentHTML('afterend','<label>Kaufart<select id="mode21"><option value="local">Vor Ort</option><option value="online">Online</option><option value="">Automatisch</option></select></label>');
+ const mode=form.querySelector('#mode21');
+ const update=(prefer=true)=>{
+  const k=key21(input.value),auto=channel21({acquisitionSource:input.value});
+  mode.querySelector('[value=""]').textContent='Automatisch · '+({online:'Online',local:'Vor Ort',unknown:'Unbekannt'})[auto];
+  list.value=places21().find(s=>key21(s)===k)||'';
+  if(prefer){const matched=state.entries.items.filter(r=>r.place21===k&&['online','local'].includes(r.mode21));
+   const types=[...new Set(matched.map(r=>r.mode21))];
+   mode.value=x.place21===k?x.mode21||'':types.length===1?types[0]:'';
+  }
+ };
+ list.onchange=()=>{input.value=list.value;update()};
+ input.oninput=()=>update();
+ update();
 }
 function remember21(n,form){
  const places=places21(),k=key21(n.acquisitionSource);
@@ -2408,7 +2434,7 @@ function batchDate22(){
 // VL-089. Normalize before opening, retaining the original controls and event handlers.
 const openDialog22=modal.showModal.bind(modal);
 modal.showModal=function(){
- const buttons=[...modal.querySelectorAll('button')],cancel=buttons.find(b=>b.textContent.trim()==='Abbrechen'),submit=buttons.find(b=>/^(Speichern|Übernehmen|Hörvorgang speichern)$/.test(b.textContent.trim()));
+ const buttons=[...modal.querySelectorAll('button')],cancel=buttons.find(b=>b.textContent.trim()==='Abbrechen'),submit=buttons.find(b=>/^(Speichern|Übernehmen|Zuordnen|Hörvorgang speichern)$/.test(b.textContent.trim()));
  modal.classList.toggle('editing22',!!(cancel&&submit));
  if(cancel&&submit&&!submit.closest('.actions22')){
  const row=document.createElement('div');row.className='actions22';
@@ -2419,6 +2445,123 @@ modal.showModal=function(){
  }
  return openDialog22();
 };
+
+// VL-027, VL-086, VL-029. Separate header controls. All available fields can be revealed without losing the known-only view.
+paths['list-checks']='<path d="m3 6 2 2 3-4m-5 12 2 2 3-4M11 7h10M11 17h10"/>';
+const EDIT_SECTIONS23=['purchase20','release','features','extras','personal','notes','identification','edition'];
+function sectionEditButton23(k,all){
+ return button(icon('list-checks'),'fields23:'+k,'fields23','aria-label="'+esc(k==='edition'?'Limitierung bearbeiten':all?'Nur bekannte Angaben anzeigen':'Alle Angaben zu '+(RECORD_LABELS35[k]?.[0]||'Veröffentlichung')+' anzeigen')+'" aria-pressed="'+!!all+'"');
+}
+function editionSummary23(x){
+ const f=editionFacts34(x);
+ if(!f.limited)return '';
+ const fmt=v=>v?Number(v).toLocaleString('de-AT'):'';
+ const denominator=f.numberedCount||f.total;
+ const summary=f.numbered&&f.number&&denominator?String(f.number)+' / '+fmt(denominator):f.quantity&&f.total?fmt(f.total):'Limited Edition';
+ const pairs=[['Gesamtauflage',fmt(f.total)],['Davon signiert',fmt(f.signedCount)],['Davon nummeriert',fmt(f.numberedCount)],['Exemplarnummer',f.number&&!(f.numbered&&denominator)?String(f.number):''],['Eigenes Exemplar',f.signed?'Signiert':'']];
+ return `<button type="button" class="edition-summary34 summary23" data-act="fields23:edition"><strong>${esc(summary)}</strong><small>${f.numbered?'Nummerierte Limited Edition':f.quantity?'Stückzahllimitiert':f.total?'Limited Edition':''}</small></button>${recordRows35(pairs.filter(([l,v])=>v&&!(l==='Gesamtauflage'&&f.quantity&&!f.numberedCount&&!f.signedCount)))}`;
+}
+function editionEditor23(x){
+ const f=editionFacts34(x),row=(label,k,v)=>`<label>${label}<input name="${k}" inputmode="numeric" pattern="[0-9]*" maxlength="9" value="${esc(v||'')}" placeholder="Unbekannt"></label>`;
+ modal.innerHTML=`<form class="stack" id="edition23"><h3>Limitierung</h3><label>Limitierungsart<select name="kind">${EDITION_TYPES34.map(([v,l])=>`<option value="${v}" ${v===f.kind?'selected':''}>${l}</option>`).join('')}</select></label><div class="stack" id="edition-details23">${row('Gesamtauflage','total',f.total)}${row('Davon signiert','signedCount21',f.signedCount)}${row('Davon nummeriert','numberedCount21',f.numberedCount)}${row('Exemplarnummer','editionNumber',f.number)}<small>Signierte und nummerierte Teilauflagen dürfen sich überschneiden. Bei eigener Nummer oder nummerierter Teilauflage gilt die Art „Nummeriert“.</small></div><label class="row"><input type="checkbox" name="signed" ${f.signed?'checked':''}> Eigenes Exemplar signiert</label><small role="alert"></small><button class="primary" type="submit">Speichern</button><button type="button">Abbrechen</button></form>`;
+ const form=modal.querySelector('form'),fields=form.querySelector('#edition-details23');
+ const update=()=>{fields.hidden=form.elements.kind.value==='none';for(const el of fields.querySelectorAll('input'))el.disabled=fields.hidden};
+ form.elements.kind.onchange=update;update();
+ form.querySelector('button[type=button]').onclick=()=>modal.close();
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const values=Object.fromEntries(new FormData(form)),kind=values.kind;
+  let n={...x,editionKindManual:kind};
+  if(kind!=='none'){
+   const {total,signedCount21,numberedCount21,editionNumber}=values;
+   if([total,signedCount21,numberedCount21,editionNumber].some(v=>v&&!positiveEdition34(v))||!validCounts21({total,number:editionNumber,numbered:true,signedCount:signedCount21,numberedCount:numberedCount21})){
+    form.querySelector('[role=alert]').textContent='Teilauflagen und Exemplarnummer prüfen. Bitte nur positive ganze Zahlen.';return;
+   }
+   if(numberedCount21||editionNumber)n.editionKindManual='numbered';else if(total&&kind==='limited')n.editionKindManual='quantity';
+   Object.assign(n,{editionTotal:total,editionTotalManual:true,signedCount21,numberedCount21,editionNumber});
+  }
+  if(f.signed!==!!values.signed)n.releaseFeaturesManual=releaseFeatures34(x).filter(v=>v!=='signed').concat(values.signed?['signed']:[]);
+  const i=state.entries.items.indexOf(x);if(i<0){toast('Eintrag geändert. Bitte erneut öffnen.');return}
+  state.entries.items[i]=n;if(!save()){state.entries.items[i]=x;return}
+  const top=main.scrollTop;modal.close();render();main.scrollTop=top;
+ };
+ modal.showModal();
+}
+function weightCard23(x){
+ const g=weightG39(x.measuredWeightG),label=x.weightScope==='discs'&&g!==null?'Nur Vinyl (Altwert)':'Gewicht';
+ return `<section class="panel record-module35 weight-card23" ${tileAttrs('weight','Gewicht','data-layout-header-only')}><div class="weight-line23"><button class="weight-main23" type="button" data-layout-handle data-field20="measuredWeightG" data-label20="Gesamtgewicht">${icon('weight-scale')}<strong>${label}</strong><span>${esc(g===null?'–':weightLabel39(g))}</span></button>${button('i','weight-info23','info23','aria-label="Hinweis zum Gewicht"')}</div></section>`;
+}
+const beforeAct23=act;
+act=async function(a){
+ const p=current();
+ if(a==='weight-info23'){showModal('<div class="stack"><h3>Gewicht</h3><p>Wiege die gesamte Veröffentlichung inklusive Hülle, Schutzhülle und Beilagen, so wie du sie lagerst.</p>'+button('Schließen','modal-close','secondary')+'</div>');return}
+ if(a.startsWith('fields23:')&&p?.type==='detail'){
+  const k=a.split(':')[1],x=entry(p.id,p.entry);if(!x)return;
+  if(k==='edition')return editionEditor23(x);
+  const top=main.scrollTop;
+  if(k==='wish')p.wishAll23=!p.wishAll23;
+  else if(EDIT_SECTIONS23.includes(k)){const all=!p.allFields23?.[k];p.allFields23={...p.allFields23,[k]:all};if(all)p.recordOpen35={...p.recordOpen35,[k]:true};}
+  render();main.scrollTop=top;return;
+ }
+ return beforeAct23(a);
+};
+// VL-018. Native date input is the touch target of the row itself; no intermediate dialog.
+function dateRow23(x,k,label,v){
+ let iso='';try{iso=normalizeDate33(displayDate33(x[k]),k==='releaseDate')}catch{}
+ return `<div class="record-meta-row date-row23 b20-field" data-field20="${k}" ${v?'':'data-empty23'}><span>${esc(label)}</span><strong>${esc(v||'Ergänzen')}</strong><input type="date" aria-label="${esc(label)}" data-date23="${k}" data-record23="${esc(x.id)}" value="${iso.length===10?iso:''}"></div>`;
+}
+document.addEventListener('click',e=>{if(e.target.matches('input[data-date23]')&&typeof e.target.showPicker==='function'){try{e.target.showPicker()}catch{}}});
+document.addEventListener('change',e=>{
+ const el=e.target,k=el.dataset.date23;if(!k)return;
+ const p=current(),x=entry(p?.id,el.dataset.record23);if(!x||!['acquired','releaseDate'].includes(k))return;
+ const rows=state.entries[p.id],i=rows.indexOf(x),old=el.defaultValue;
+ try{
+  const v=normalizeDate33(el.value,k==='releaseDate'),n={...x,[k]:v};
+  if(k==='releaseDate')n.releaseDateManual=true;
+  rows[i]=n;if(!save()){rows[i]=x;el.value=old;return}
+  el.defaultValue=v;const row=el.closest('.date-row23');
+  row.toggleAttribute('data-empty23',!v);row.querySelector('strong').textContent=displayDate33(v)||'Ergänzen';
+ }catch(err){el.value=old;toast(err.message)}
+});
+// VL-091. Read the stored record only; use the existing thumbnail helper.
+function searchCover23(t){
+ if(!['items','wish'].includes(t.m))return '';
+ const x=entry(t.m,t.key);
+ const full=x?.photo&&allowedPhoto(x.photo)?x.photo:'',url=full&&x.coverThumbFor===full&&remoteCover(x.coverThumb)?x.coverThumb:full;
+ return '<span class="search-cover23">'+icon('disc')+(url?'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(url)+'" alt="" draggable="false">':'')+'</span>';
+}
+// VL-089. Keep modal geometry within the visible viewport, including the keyboard.
+function viewportDialog23(){
+ if(!modal.open)return;
+ const vv=window.visualViewport;
+ modal.style.setProperty('--vv-height23',(vv?.height||innerHeight)+'px');
+ modal.style.setProperty('--vv-top23',(vv?.offsetTop||0)+'px');
+ modal.style.setProperty('--vv-left23',(vv?.offsetLeft||0)+'px');
+ modal.style.setProperty('--vv-width23',(vv?.width||innerWidth)+'px');
+ if(modal.classList.contains('editing22')){
+  const focused=document.activeElement,actions=modal.querySelector('.actions22');
+  if(focused&&modal.contains(focused)&&focused.matches('input,textarea,select')){
+   const rect=focused.getBoundingClientRect(),m=modal.getBoundingClientRect(),bottom=Math.min(m.bottom,actions?.getBoundingClientRect().top??m.bottom);
+   if(rect.bottom>bottom-6)modal.scrollTop+=rect.bottom-bottom+12;else if(rect.top<m.top+8)modal.scrollTop-=m.top+12-rect.top;
+  }
+ }
+}
+document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.closest('.search-cover23'))e.target.remove()},true);
+const openBefore23=modal.showModal.bind(modal);
+modal.showModal=function(){
+ const buttons=[...modal.querySelectorAll('button')],submit=buttons.find(b=>/^(Speichern|Übernehmen|Zuordnen|Hörvorgang speichern)$/.test(b.textContent.trim()));
+ let cancel=buttons.find(b=>b.textContent.trim()==='Abbrechen');
+ if(submit&&!cancel){cancel=document.createElement('button');cancel.type='button';cancel.textContent='Abbrechen';cancel.className='secondary';cancel.onclick=()=>modal.close();submit.after(cancel)}
+ if(cancel&&submit)cancel.autofocus=true;
+ // Reuse the common action normalization; retain existing submit handlers.
+ openBefore23();
+ if(modal.querySelector('#shops21')&&cancel)cancel.focus({preventScroll:true});
+ viewportDialog23();requestAnimationFrame(viewportDialog23);
+};
+window.visualViewport?.addEventListener('resize',viewportDialog23);
+window.visualViewport?.addEventListener('scroll',viewportDialog23);
+window.addEventListener('resize',viewportDialog23);
+modal.addEventListener('focusin',()=>requestAnimationFrame(viewportDialog23));
 
 const startup=minimumStartupDisplay();if(document.getElementById('startup-splash'))document.getElementById('shell').setAttribute('inert','');try{render(true);startup.promise.then(()=>finishStartupSplash());}catch(e){startup.cancel();finishStartupSplash(true);throw e;}
 
