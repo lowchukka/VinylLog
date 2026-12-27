@@ -1,4 +1,4 @@
-<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com https://accounts.spotify.com https://api.spotify.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-beta.23"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
+<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com https://accounts.spotify.com https://api.spotify.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-beta.24"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
 :root[data-theme="light"] {
   --log-background: #F2F2F7;
   --log-card: #FFFFFF;
@@ -1055,4 +1055,55 @@ dialog.editing22 #edition-details23[hidden]{display:none}
 #shell #main .search-cover23>svg{width:24px;height:24px}
 #shell #main .search-cover23>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #shell #main .b20-buy:has(>button.b20-field:not([data-empty23]))>.date-row23:not([data-empty23]){border-left:1px solid var(--log-divider)}
+/* Beta 24 common card/overlay geometry. Preserve existing surfaces and accent. */
+#shell #main .fields23:is(:active,[aria-pressed=true]),#shell #main .info23:active{background:transparent!important;box-shadow:none!important}
+#shell #main .fields23{touch-action:manipulation}
+#shell #main .section-head35[aria-disabled=true]{cursor:default}
+#shell #main .section-head35[aria-disabled=true] svg:first-child{width:23px;height:23px;color:var(--accent)}
+#shell #main .record-module35 .date-row23{display:flex;flex-direction:row;align-items:center;text-align:left;width:100%;padding:10px 0}
+#shell #main .record-module35 .date-row23 strong{font-size:inherit;font-weight:400;text-align:right}
+#shell #main .record-module35 .section-body35 > [data-empty23]{display:none!important}
+#shell #main .record-module35 .section-body35 > .record-meta-row:last-of-type{border-bottom:0}
+#shell #main .extras-list24{display:grid;gap:0}
+#shell #main .extras-item24{background:transparent;text-align:left;min-height:44px;padding:8px 0;color:var(--log-text);border-radius:0;border-bottom:1px solid var(--log-divider);font-size:14px}
+#shell #main .extras-item24:last-child{border-bottom:0}
+#shell #main .weight-line23{height:60px;min-height:60px;padding:0 12px 0 14px;gap:12px}
+#shell #main .weight-main23{gap:12px;min-height:60px}
+#shell #main .weight-main23 strong{font-size:15px;font-weight:650}
+#shell #main .weight-main23 span{font-size:14px;font-weight:400}
+#shell #main .info23{touch-action:none;-webkit-touch-callout:none;user-select:none}
+#modal .signed24{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;white-space:nowrap;width:100%}
+#modal .signed24 input[type=checkbox]{width:22px;height:22px;min-width:22px;max-width:22px;min-height:22px;flex:none;margin:0;accent-color:var(--accent)}
+#modal .fields-dialog24 .record-meta-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;min-height:44px;text-align:left;width:100%;border-radius:0;border-bottom:1px solid var(--log-divider);background:transparent;color:var(--log-text)}
+#modal .fields-dialog24 .record-meta-row span{color:var(--log-text-secondary);font-size:14px}
+#modal .fields-dialog24 .record-meta-row strong{min-width:0;text-align:right;overflow-wrap:anywhere;font-weight:400}
+#modal .fields-dialog24 .record-meta-row:last-child{border-bottom:0}
+#modal .fields-body24{gap:0}
+#shell #main .date-value24,#modal .date-value24{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;min-width:0!important;padding:0!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;border:0!important}
+#shell #main .date-launch24,#modal .date-launch24{background:var(--log-input-background,var(--log-background));border:1px solid var(--log-divider);color:var(--log-text);border-radius:10px;width:100%;min-height:44px;text-align:right;font-size:16px;padding:8px 12px}
+#modal.wheel-dialog24{overflow:auto;max-width:calc(100vw - 28px)}
+#modal .wheel24{gap:8px}
+#modal .wheel24 h3{margin:0}
+#modal .wheel-grid24{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.4fr) minmax(0,1fr);gap:5px;min-width:0;align-items:start}
+#modal .wheel-grid24[data-precision=month]{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+#modal .wheel-grid24[data-precision=year]{grid-template-columns:1fr}
+#modal .wheel-col24{min-width:0;position:relative;text-align:center}
+#modal .wheel-col24[hidden]{display:none}
+#modal .wheel-col24 small{display:block;color:var(--log-text-secondary);margin:0 0 4px}
+#modal .wheel-col24::before{content:'';position:absolute;left:0;right:0;top:calc(50% + 10px);height:36px;transform:translateY(-50%);background:var(--log-button-neutral);border-radius:8px;pointer-events:none}
+#modal .wheel-scroll24{position:relative;height:180px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scroll-snap-type:y mandatory;padding-block:72px;scrollbar-width:none;box-sizing:border-box}
+#modal .wheel-scroll24::-webkit-scrollbar{display:none}
+#modal .wheel-scroll24 button{position:relative;display:block;width:100%;height:36px;min-height:36px;padding:0 1px;margin:0;scroll-snap-align:center;text-align:center;background:transparent;color:var(--log-text-secondary);font-size:15px;white-space:nowrap}
+#modal .wheel-scroll24 button[aria-selected=true]{font-weight:650;color:var(--log-text)}
+#modal .date-clear24{background:transparent;color:var(--log-text-secondary);font-size:13px;min-height:32px}
+#modal .wheel24 .actions22 button svg{width:22px;height:22px}
+#shell #main .library-search24{margin-block:0}
+#shell #main .b6-record-controls{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+#shell #main .b6-record-controls>[data-layout-id=search]{grid-column:1/-1;width:100%}
+#shell #main .b6-record-controls>.filter-panel43:not(:has(#filter)){grid-column:auto}
+#shell #main .b6-record-controls .b6-select-shell{width:100%;padding-inline:0}
+:is(#shell #main,#modal,.vl-return-preview) a.source24:is([href^="https://"],[href^="http://"]){display:inline!important;background:transparent!important;color:var(--log-text-secondary)!important;padding:0!important;min-height:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:inherit!important;font-weight:400!important;text-decoration:none!important;line-height:inherit!important;white-space:normal!important}
+:is(#shell #main,#modal,.vl-return-preview) a.source24::after{content:none!important}
+
+#shell #main .api-source24{display:block;color:var(--log-text-secondary);text-align:center;font-size:12px;padding:4px 0}
 </style><script>try{if(JSON.parse(localStorage.getItem('vinyllog.splash.v1'))?.enabled===false)document.documentElement.setAttribute('data-splash-disabled','');}catch(e){}</script></head><body><div id="startup-splash" role="status" aria-label="VinylLog wird geladen"><div class="startup-brand"><svg class="startup-logo" width="144" height="144" viewBox="0 0 192 192" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle cx="95.5" cy="95.5" r="57.5" fill="none" stroke="#e8e8ea" stroke-width="5.5"/><g stroke="#e8e8ea" stroke-width="5" stroke-linecap="round" fill="none"><path d="M60.50 85.5 V105.5"/><path d="M72.17 76 V115"/><path d="M83.84 64.5 V126.5"/><path d="M95.51 74 V117"/><path d="M107.18 82 V109"/><path d="M118.85 71.5 V119.5"/><path d="M130.52 85.5 V105.5"/></g></svg><div class="startup-name">VinylLog</div></div></div><div id="shell"><main id="main" aria-label="Inhalt"></main></div><nav id="nav" aria-label="Hauptnavigation"></nav><div class="toast" role="status" id="toast" hidden></div><dialog class="modal" id="modal"></dialog><script src="./app.js" defer onerror="document.getElementById('startup-splash')?.remove();document.getElementById('main').textContent='Programmdateien konnten nicht geladen werden. Bitte App erneut öffnen.'"></script><noscript><style>#startup-splash{display:none}</style>JavaScript erforderlich.</noscript></body></html>

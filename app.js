@@ -25,7 +25,7 @@ function validReleaseVL(release){
 const paths={globe:'<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>','pizza-slice':'<path d="M3 21 9 2c5 1 10 5 13 10L3 21zM8 6c4 1 8 4 10 8"/><circle cx="11" cy="10" r="1"/><circle cx="8" cy="15" r="1"/>','portion-plate':'<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9M6 12a6 6 0 0 0 6 6"/>','weight-scale':'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10a5 5 0 0 1 10 0M12 10l3-3M8 16h8"/>','measuring-cup':'<path d="M4 3h12l-2 18H6L4 3zM16 6h3a3 3 0 0 1 0 6h-4M7 7h5M8 11h4M8 15h4"/>','density-arrows':'<rect x="2" y="5" width="7" height="7" rx="1"/><path d="M15 5h7v7h-7zM3 17h17l-3-3M21 21H4l3-3"/>','thermometer':'<path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0zM12 8v9M18 5h3m-3 4h3"/><circle cx="12" cy="18" r="1.5"/>','percent-sign':'<path d="M5 19 19 5"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/>','ratio-mix':'<path d="M3 4h7v7H3zM14 4h7v7h-7zM7 14v4h10v-4M12 18v4"/>','water-drop':'<path d="M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0c0-4-3-7-7-13zM8 15a4 4 0 0 0 4 4"/>','loss-trend':'<path d="M3 3v18h18M5 7l5 4 4-2 7 8M16 17h5v-5"/>','euro-coin':'<circle cx="12" cy="12" r="10"/><path d="M16 7a5 5 0 1 0 0 10M6 10h8M6 14h7"/>','countdown-tool':'<path d="M8 3h8M12 3v3M18 6l2-2"/><circle cx="12" cy="14" r="8"/><path d="M12 9v5l-3 2"/>','stopwatch-tool':'<path d="M8 2h8M12 2v4M19 6l2-2"/><circle cx="12" cy="14" r="8"/><path d="M12 8v6l4-2"/>',wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-7.8 7.8a2.1 2.1 0 0 1-3-3l7.8-7.8a6 6 0 0 1 7.9-7.9z"/>',bulb:'<path d="M9 18h6m-5 4h4M8 15c0-2-3-3-3-7a7 7 0 0 1 14 0c0 4-3 5-3 7l-1 1H9z"/>',coffee:'<path d="M3 8h14v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM17 9h2a3 3 0 0 1 0 6h-2M2 22h19M7 2v3m5-3v3"/>','sd-card':'<path d="M8 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8zM9 3v5m4-5v5m4-5v5"/>',check:'<path d="m5 12 4 4L19 6"/>','rotate-reset':'<path d="M3 11a9 9 0 1 1 3 7M3 4v7h7"/>','send-back':'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M3 16V4a1 1 0 0 1 1-1h12"/>',duplicate:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1"/>',reverse:'<path d="M4 8h16l-4-4M20 16H4l4 4"/>','arrow-diagonal':'<path d="M4 20 20 4M10 4h10v10"/>','line-diagonal':'<path d="M4 20 20 4"/>','image-add':'<rect x="3" y="4" width="15" height="16" rx="2"/><circle cx="7.5" cy="9" r="1.5"/><path d="m4 17 4-4 3 3 3-4 4 5m2-14v6m-3-3h6"/>','note-add':'<path d="M13 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M7 8h5M7 12h5m5 1v8m-4-4h8"/>','link':'<path d="M10 13.5a4 4 0 0 0 5.7 0l4-4a4 4 0 0 0-5.7-5.7l-2.3 2.3m.6 4.4a4 4 0 0 0-5.7 0l-4 4a4 4 0 0 0 5.7 5.7l2.3-2.3"/>','zoom-in':'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M10 7v6M7 10h6"/>','zoom-out':'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6"/>','actual-size':'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 9 2-2v10m4-8 2-2v10"/>','board-origin':'<path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6M12 8v8M8 12h8"/>','bring-front':'<rect x="3" y="3" width="13" height="13" rx="2"/><path d="M8 19v1a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1h-1"/>','eye-off':'<path d="M3 3l18 18M10.6 10.7a2 2 0 0 0 2.7 2.7M9.9 5.2C10.6 5.1 11.3 5 12 5c5.5 0 9 7 9 7a14 14 0 0 1-2.1 2.9M6.5 6.5C4.3 8 3 12 3 12s3.5 7 9 7c1.5 0 2.8-.5 4-1.2"/>',pin:'<path d="m15 3 6 6-4 1-3 5-5-5 5-3zM9 15l-6 6"/>',trash:'<path d="M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7"/>',expand:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z"/>',book:'<path d="M12 6v15M3 4h5c2 0 4 2 4 3 0-1 2-3 4-3h5v15h-5c-2 0-4 1-4 2 0-1-2-2-4-2H3z"/>',wheat:'<path d="M3 21 20 4M8 16c-5 0-5-5-5-5s5 0 5 5ZM12 12c-5 0-5-5-5-5s5 0 5 5ZM16 8c-5 0-5-5-5-5s5 0 5 5ZM8 16c0 5 5 5 5 5s0-5-5-5ZM12 12c0 5 5 5 5 5s0-5-5-5ZM16 8c0 5 5 5 5 5s0-5-5-5Z"/>',calculator:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h1m6 0h1m-8 4h1m6 0h1"/>',clipboard:'<rect x="5" y="5" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M9 12h6m-6 4h6"/>',pot:'<path d="M4 10h16v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M6 7h12M10 4h4"/>',box:'<path d="M3 7 12 2l9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7 4l9 5"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18m-14 4h2m4 0h2m-8 4h2"/>',cart:'<path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m10 2-1 3-2 1-3-1-2 4 2 2v2l-2 2 2 4 3-1 2 1 1 3h4l1-3 2-1 3 1 2-4-2-2v-2l2-2-2-4-3 1-2-1-1-3z"/>',plus:'<path d="M12 5v14M5 12h14"/>',chevron:'<path d="m9 18 6-6-6-6"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',back:'<path d="m12 19-7-7 7-7M5 12h15"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',shield:'<path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6zM8 12l3 3 5-6"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/>',search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',edit:'<path d="m4 16 13-13 4 4L8 20l-5 1z"/>',layers:'<path d="m12 3 10 5-10 5-10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/>'};
 const icon=(name)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths.layers}</svg>`;
 
-const profiles={vinyl:{name:'VinylLog',first:'Platten',accent:'#987044',modules:[['items','Plattensammlung','Alben & Singles','disc','main','recipe'],['ideas','Entdeckungen','Musik entdecken','edit','main','idea'],['groups','Sammlungen','Platten gruppieren','layers','main','idea'],['boards','Pinnwände','Ideen & Notizen','pin','library','board'],['wish','Wunschliste','Anschaffungen','heart','library','wish'],['inventory','Equipment','Geräte & Zubehör','archive','library','recipe'],['scan','Barcode & Suche','Pressungen finden','barcode','library','special'],['overview','Bestand','Alben & Formate','disc','tools','special'],['history','Hörhistorie','Hörvorgänge','headphones','tools','special'],['genre','Genres','Genre-Verteilung','pie','tools','special'],['ratingsB2','Bewertungen','Persönliche Musikbewertungen','award','tools','special'],['stats','Sammlungswert','Discogs-Marktwert','euro-coin','tools','special'],['colorCapture','Farberfassung','Fehlende Farbangaben','inventory-color','tools','special'],['totalCapture','Gesamtauflagen','Erfassung der Gesamtauflagen','layers','tools','special'],['numberCapture','Exemplarnummern','Erfassung der Exemplarnummern','hash','tools','special'],['weightCapture','Gewichtserfassung','Gemessene Gewichte','weight-scale','tools','special'],['shops21','Kauforte','Online und vor Ort','euro-coin','tools','special'],['purchaseCosts','Anschaffungskosten','Gesamteinkaufspreis','euro-coin','tools','special'],['smart43','Intelligente Sammlungen','Dynamische Regeln','layers','main','special'],['artists43','Diskografien','Nach Interpreten','disc','main','special'],['unplayed43','Nicht protokolliert','Keine erfassten Hörvorgänge','calendar','tools','special'],['rediscover43','Wiederentdecken','Lange nicht protokolliert','calendar','tools','special'],['random43','Zufallsauswahl','Aus der gesamten Sammlung','disc','main','special'],['calendar45','Hörkalender','Hörvorgänge nach Tagen','calendar','tools','special'],['heatmap45','Hör-Heatmap','Aktivität im Jahresverlauf','calendar','tools','special'],['habits45','Hörgewohnheiten','Interpreten, Alben und Genres','pie','tools','special'],['recap45','Jahresrückblick','Dein protokolliertes Vinyl-Jahr','calendar','tools','special']]}};
+const profiles={vinyl:{name:'VinylLog',first:'Platten',accent:'#987044',modules:[['items','Plattensammlung','Alben & Singles','disc','main','recipe'],['ideas','Entdeckungen','Musik entdecken','edit','library','idea'],['groups','Sammlungen','Platten gruppieren','layers','library','idea'],['boards','Pinnwände','Ideen & Notizen','pin','library','board'],['wish','Wunschliste','Anschaffungen','heart','library','wish'],['inventory','Equipment','Geräte & Zubehör','archive','library','recipe'],['scan','Barcode & Suche','Pressungen finden','barcode','library','special'],['overview','Bestand','Alben & Formate','disc','tools','special'],['history','Hörhistorie','Hörvorgänge','headphones','tools','special'],['genre','Genres','Genre-Verteilung','pie','tools','special'],['ratingsB2','Bewertungen','Persönliche Musikbewertungen','award','tools','special'],['stats','Sammlungswert','Discogs-Marktwert','euro-coin','tools','special'],['colorCapture','Farberfassung','Fehlende Farbangaben','inventory-color','tools','special'],['totalCapture','Gesamtauflagen','Erfassung der Gesamtauflagen','layers','tools','special'],['numberCapture','Exemplarnummern','Erfassung der Exemplarnummern','hash','tools','special'],['weightCapture','Gewichtserfassung','Gemessene Gewichte','weight-scale','tools','special'],['shops21','Kauforte','Online und vor Ort','euro-coin','tools','special'],['purchaseCosts','Anschaffungskosten','Gesamteinkaufspreis','euro-coin','tools','special'],['smart43','Intelligente Sammlungen','Dynamische Regeln','layers','library','special'],['artists43','Diskografien','Nach Interpreten','disc','library','special'],['unplayed43','Nicht protokolliert','Keine erfassten Hörvorgänge','calendar','tools','special'],['rediscover43','Wiederentdecken','Lange nicht protokolliert','calendar','tools','special'],['random43','Zufallsauswahl','Aus der gesamten Sammlung','disc','library','special'],['calendar45','Hörkalender','Hörvorgänge nach Tagen','calendar','tools','special'],['heatmap45','Hör-Heatmap','Aktivität im Jahresverlauf','calendar','tools','special'],['habits45','Hörgewohnheiten','Interpreten, Alben und Genres','pie','tools','special'],['recap45','Jahresrückblick','Dein protokolliertes Vinyl-Jahr','calendar','tools','special']]}};
 'use strict';
 const $=s=>document.querySelector(s), main=$('#main'), nav=$('#nav'), modal=$('#modal');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -86,9 +86,9 @@ document.addEventListener('input',e=>{if(e.target.id==='search'){search=e.target
 document.addEventListener('change',async e=>{const el=e.target;if(el.id==='filter'){filter=el.value;results();}if(el.id==='theme'){state.theme=el.value;save();theme();}if(el.id==='accent'){state.accent=el.value;save();theme();}if(el.id==='import'&&el.files[0]){try{const file=el.files[0],before=state,revision=saveRevision34;if(file.size>15e6)throw Error('Datei zu groß');const raw=await file.text();if(state!==before||revision!==saveRevision34||current()?.id!=='backup')throw Error('Datenstand geändert. Datei erneut auswählen.');const header=JSON.parse(raw);if(header?.schema==='vinylLog.excelMigration.extract.v1'||header?.schema==='vinylLog.privateReview.v1')throw Error('Excel-Migration abgeschlossen. Vollständiges VinylLog-Backup auswählen.');const d=await verifyBackupBeta(raw);if(state!==before||revision!==saveRevision34)throw Error('Datenstand geändert.');if(syncBusy43()||masterFlight42)throw Error('Laufende Synchronisierung zuerst beenden.');if(confirm('Lokalen VinylLog-Datenstand ersetzen?\n'+state.entries.items.length+' → '+d.entries.items.length+' Sammlungseinträge; Equipment: '+state.entries.inventory.length+' → '+d.entries.inventory.length+'. Vorherige Sicherung empfohlen.')){const previous=state;state=d;if(save()){render();toast('Importiert');}else state=previous;}}catch(e){toast('Import abgelehnt: '+(e.message||'ungültiges Format'));}finally{el.value='';}}});
 matchMedia('(prefers-color-scheme:light)').addEventListener('change',theme);
 // VinylLog domain layer. User data remains local; API credential stored separately from app data, scoped by installation path.
-const APP_VERSION='0.1.0-beta.23';
-const VERSION='0.1.0-beta.23';
-const APP_DISPLAY_VERSION="0.1 Beta · Build 23";
+const APP_VERSION='0.1.0-beta.24';
+const VERSION='0.1.0-beta.24';
+const APP_DISPLAY_VERSION="0.1 Beta · Build 24";
 paths.disc='<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/><path d="M5 10a7 7 0 0 1 5-5m9 9a7 7 0 0 1-5 5"/>';
 paths.barcode='<path d="M3 5v14M6 5v14M10 5v14M12 5v14M16 5v14M19 5v14M21 5v14"/>';
 paths['chevron-right']='<path d="m9 18 6-6-6-6"/>';paths['chevron-left']='<path d="m15 18-6-6 6-6"/>';paths.image='<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 4 4 3-3 6 6"/>';
@@ -473,7 +473,7 @@ let apiNextAt=0,apiRetryAt=0;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function reserveApiSlot(epoch){const at=Math.max(Date.now(),apiNextAt);apiNextAt=at+API_GAP;if(at>Date.now())await sleep(at-Date.now());if(epoch!==credentialEpoch)throw Error('Verbindung geändert.');if(Date.now()<apiRetryAt){const e=Error('Discogs-Anfragelimit erreicht. Automatische Pause.');e.status=429;throw e;}}
 let valueFlight=null,valueStatus='',valueRetryAt=0,valueEpoch=-1;
-function collectionValueMarkup(live){return live?`<div class="price-triple">${['Minimum','Median','Maximum'].map((t,i)=>`<div class="stat"><small>${t}</small><strong>${esc(live.values[i]||'–')}</strong></div>`).join('')}</div><small class="value-attribution value-source-line">Data provided by <a href="https://www.discogs.com/user/${encodeURIComponent(live.user)}/collection" target="_blank" rel="noopener noreferrer">Discogs</a> · Stand ${esc(dateText(live.at))}</small>`:'<p class="muted">Noch nicht abgerufen.</p>';}
+function collectionValueMarkup(live){return live?`<div class="price-triple">${['Minimum','Median','Maximum'].map((t,i)=>`<div class="stat"><small>${t}</small><strong>${esc(live.values[i]||'–')}</strong></div>`).join('')}</div><small class="value-attribution value-source-line"><a href="https://www.discogs.com/user/${encodeURIComponent(live.user)}/collection" target="_blank" rel="noopener noreferrer">Data provided by Discogs.</a> · Stand ${esc(dateText(live.at))}</small>`:'<p class="muted">Noch nicht abgerufen.</p>';}
 function paintCollectionValue(){const out=$('#collection-value-output'),status=$('#collection-value-status'),stamp=$('#collection-value-settings-stand'),btn=$('[data-act="collection-value"]');if(out)out.innerHTML=collectionValueMarkup(fresh(liveCollection)?liveCollection:null);if(status){status.textContent=valueStatus;status.hidden=!valueStatus;}if(stamp)stamp.textContent=fresh(liveCollection)?'Stand '+dateText(liveCollection.at):'Noch nicht abgerufen.';if(btn)btn.disabled=!!valueFlight;}
 function setValueStatus(v){valueStatus=v;const status=$('#collection-value-status');if(status){status.textContent=v;status.hidden=!v;}}
 function refreshCollectionValue(auto=false){if(valueFlight)return valueFlight;if(!discogsToken){if(!auto)setValueStatus('Zuerst Discogs verbinden.');return;}if(document.hidden&&auto||!navigator.onLine&&auto)return;if(auto&&(state.valueAuto===false||Date.now()<valueRetryAt||Date.now()<apiRetryAt||fresh(liveCollection)&&Date.now()-liveCollection.at<VALUE_INTERVAL))return;const epoch=credentialEpoch;valueEpoch=epoch;setValueStatus('Discogs-Sammlungswert wird geladen …');const work=async()=>{try{let user=discogsIdentity;if(!user){const who=await discogsRequest('/oauth/identity',{foreground:auto});if(typeof who.username!=='string'||!who.username)throw Error('Keine gültige Discogs-Identität');user=discogsIdentity=who.username;}if(epoch!==credentialEpoch)return;const d=await discogsRequest(`/users/${encodeURIComponent(user)}/collection/value`,{foreground:auto});if(epoch!==credentialEpoch)return;const vals=['minimum','median','maximum'].map(k=>typeof d[k]==='string'&&d[k].trim()?d[k]:typeof d[k]==='number'&&Number.isFinite(d[k])?String(d[k])+' (Währung unbekannt)':'');if(!vals.some(Boolean))throw Error('Discogs lieferte keine Sammlungswerte');liveCollection={values:vals,user,epoch,at:Date.now()};valueRetryAt=0;setValueStatus('');}catch(e){if(epoch===credentialEpoch){valueRetryAt=e.status==='paused'?0:Date.now()+SYNC_RETRY;setValueStatus(e.status==='paused'?'':e.message);}}};valueFlight=work().finally(()=>{valueFlight=null;if(epoch!==credentialEpoch){valueStatus='';valueRetryAt=0;}paintCollectionValue();});const btn=$('[data-act="collection-value"]');if(btn)btn.disabled=true;return valueFlight;}
@@ -1010,7 +1010,7 @@ function sharedMenu(el,rows,title='Kontextmenü',fromHold=false,deferModal=false
 context=function(el,fromHold=false,deferModal=false){if(!el)return;const id=el.dataset.module,ent=el.dataset.entry;if(id)return sharedMenu(el,[['Für Schnellzugriff auswählen','pin','pin:'+id],['Ausblenden','eye-off','hide:'+id]],modules[id]?.name,fromHold,deferModal);if(el.dataset.boardTile)return boardCore.tileMenu(el,fromHold,deferModal);if(ent)return sharedMenu(el,[['Öffnen','expand','detail:'+ent],['Bearbeiten','edit','edit:'+ent],['Favoriten','heart','fav:'+ent],...(activeModule()?.id==='wish'?[['Löschen','trash','wish-delete:'+ent,true]]:activeModule()?.id==='inventory'?[['Löschen','trash','inventory-delete:'+ent,true]]:[])],el.dataset.layoutLabel||'Eintrag',fromHold,deferModal);const rows=tileMenuRows(el);if(rows.length)return sharedMenu(el,rows,el.dataset.layoutLabel||'Kontextmenü',fromHold,deferModal);};
 const route=()=>tab+'|'+JSON.stringify(stack)+'|'+(current()?.type==='boards'?boardCore.route():'');
 const allowed=()=>!document.hidden&&!$('#startup-splash')&&!document.querySelector('dialog[open]')&&document.documentElement.dataset.keyboardOpen!=='true'&&!document.activeElement?.matches('input,textarea,select,[contenteditable]')&&!boardCore.locked()&&(!visualViewport||Math.abs(visualViewport.scale-1)<.01);
-const backTarget=()=>stack.length?route():null;
+const backTarget=()=>stack.length&&!(tab==='main'&&stack.length===1&&current()?.type==='list'&&current()?.id==='items'&&!current()?.scope&&!current()?.scope43&&!current()?.metric)?route():null;
 installPopupNavigation();
 // The KitchenLog touch kernel now resolves the actual tile and its owning region.
 createGestures({allowed,context:route,backTarget,back:()=>pop(),dragCommit:(...args)=>commitTileOrder(...args),holdCommit:(tile,deferModal=false)=>context(tile,deferModal,deferModal)});
@@ -1043,7 +1043,7 @@ const preSwipeSettingPage=settingPage;settingPage=function(p){
 };
 const preSwipeAct=act;act=async function(a){if(a.startsWith('settings-theme:')){const t=a.split(':')[1];if(Object.hasOwn(settingsThemeLabels,t)){const old=state.theme;state.theme=t;if(!save())state.theme=old;render();}return;}if(a==='swipe-toggle'){changeSwipePreference('enabled',!currentSwipePreferences().enabled);return;}if(a==='swipe-reset'){changeSwipePreference('reset');return;}return preSwipeAct(a);};
 
-tabSwipe=createTabSwipe({allowed:()=>allowed()&&!editDirty&&!boardCore.dirty()&&!document.body.classList.contains('layout-dragging')&&current()?.type!=='form',route,backTarget,tabs:()=>tabs().map(x=>x[0]),current:()=>tab,settings:currentSwipePreferences,go:navigate,weekSurface:()=>false,shiftWeek:()=>{},preview:(t,s)=>{if(t==='home')previewHome(s);else if(t==='settings')previewSettings(s);else s.innerHTML=title(tabs().find(x=>x[0]===t)[1])+moduleGrid(t);}});
+tabSwipe=createTabSwipe({allowed:()=>allowed()&&!editDirty&&!boardCore.dirty()&&!document.body.classList.contains('layout-dragging')&&current()?.type!=='form',route,backTarget,tabs:()=>tabs().map(x=>x[0]),current:()=>tab,settings:currentSwipePreferences,go:t=>navigate(t),weekSurface:()=>false,shiftWeek:()=>{},preview:(t,s)=>previewTab24(t,s)});
 // Long holds on non-draggable cards use a dedicated touch/pointer recognizer.
 let press=null;function cancelPress(){if(press)clearTimeout(press.timer);press=null;}
 document.addEventListener('pointerdown',ev=>{cancelPress();const el=ev.target.closest('[data-entry],[data-quick-home],[data-b5-scope],[data-b5-record],[data-b5-wish],[data-b5-module]');if(!el||el.hasAttribute('data-layout-id')||el.closest('[data-layout-id]')&&!el.closest('.b2-search-results,[data-layout-id=devices] [data-entry]')||!allowed()||ev.target.closest('.heart')||!ev.isPrimary||ev.button!==0)return;const p=press={el,x:ev.clientX,y:ev.clientY,id:ev.pointerId};p.timer=setTimeout(()=>{if(press===p&&allowed()){press=null;context(el,true);suppress=performance.now()+700;}},500);},{capture:true});
@@ -1147,7 +1147,7 @@ const saveBeforeNav34=save;save=function(){const ok=saveBeforeNav34();if(ok)save
 // A small, inert viewport snapshot is prepared when leaving a page, not during the first swipe frame.
 // Retain the actual list DOM separately so that unchanged lists never rebuild or decode again on return.
 function visibleListSnapshot(){const base=main.getBoundingClientRect(),items=[];const out=main.querySelector('#results');
- const add=el=>{const r=el.getBoundingClientRect();if(r.bottom<=base.top||r.top>=base.bottom||!r.height)return;const copy=el.cloneNode(true);if(el.matches('.b12-random-menu')||el.querySelector('.b12-menu-row')){const originals=[el,...el.querySelectorAll('*')],clones=[copy,...copy.querySelectorAll('*')];for(let i=0;i<originals.length;i++){const computed=getComputedStyle(originals[i]);for(const prop of computed){if(prop==='visibility'||prop.startsWith('animation')||prop.startsWith('transition'))continue;clones[i].style.setProperty(prop,computed.getPropertyValue(prop));}}}for(const n of [copy,...copy.querySelectorAll('*')]){n.removeAttribute('id');n.removeAttribute('data-act');n.removeAttribute('data-layout-id');n.removeAttribute('data-entry');n.removeAttribute('data-module');for(const a of [...n.attributes])if(/^on/i.test(a.name))n.removeAttribute(a.name);}for(const [i,n] of [...el.querySelectorAll('input,select,textarea')].entries()){const c=copy.querySelectorAll('input,select,textarea')[i];if(c){c.value=n.value;c.checked=n.checked;}}Object.assign(copy.style,{position:'absolute',left:(r.left-base.left)+'px',top:(r.top-base.top)+'px',width:r.width+'px',height:r.height+'px',margin:'0'});items.push(copy);};
+ const add=el=>{const r=el.getBoundingClientRect();if(r.bottom<=base.top||r.top>=base.bottom||!r.height)return;const copy=el.cloneNode(true);if(el.matches('.b12-random-menu,.b6-toolbar,.b5-record-search,.searchbar,.b2-search-wrap')||el.querySelector('.b12-menu-row,.b6-toolbar,.b2-search-wrap')){const originals=[el,...el.querySelectorAll('*')],clones=[copy,...copy.querySelectorAll('*')];for(let i=0;i<originals.length;i++){const computed=getComputedStyle(originals[i]);for(const prop of computed){if(prop==='visibility'||prop.startsWith('animation')||prop.startsWith('transition'))continue;clones[i].style.setProperty(prop,computed.getPropertyValue(prop));}}}for(const n of [copy,...copy.querySelectorAll('*')]){n.removeAttribute('id');n.removeAttribute('data-act');n.removeAttribute('data-layout-id');n.removeAttribute('data-entry');n.removeAttribute('data-module');for(const a of [...n.attributes])if(/^on/i.test(a.name))n.removeAttribute(a.name);}for(const [i,n] of [...el.querySelectorAll('input,select,textarea')].entries()){const c=copy.querySelectorAll('input,select,textarea')[i];if(c){c.value=n.value;c.checked=n.checked;}}Object.assign(copy.style,{position:'absolute',left:(r.left-base.left)+'px',top:(r.top-base.top)+'px',width:r.width+'px',height:r.height+'px',margin:'0'});items.push(copy);};
  const visit=el=>{if(el===out){for(const c of el.children)add(c);}else if(out&&el.contains(out)){for(const c of el.children)visit(c);}else add(el);};for(const el of main.children)visit(el);return items;}
 function captureListPosition(){const r=current();if(r&&r.type!=='boards'&&r.type!=='scan'&&r.type!=='form'){const saved={top:main.scrollTop,search,filter,coverGrid,snapshot:visibleListSnapshot(),revision:saveRevision34,stateRef:state,width:main.clientWidth,rail:alphaRail.innerHTML,railHidden:alphaRail.hidden};listPosition.set(r,saved);pendingRetain34=r;}}
 let returnLayer=null,returnMainStyle=null,returnRoute34=null,returnWidth34=0,returnActive=false,returnFrame34=0,returnDx34=0,returnTimer34=0,returnSettling34=false;
@@ -1235,16 +1235,16 @@ function sectionOpen35(p,k){return p.recordOpen35?.[k]??recordPreferences35()[k]
 function recordSection35(p,k,body){
  if(recordPreferences35()[k]==='hidden')return '';
  if(k==='weight')return weightCard23(entry('items',p.entry));
- if(!body&&k!=='edition')return '';
- const [label,ic]=RECORD_LABELS35[k],open=sectionOpen35(p,k),editable=EDIT_SECTIONS23.includes(k);
+ const [label,ic]=RECORD_LABELS35[k],editable=EDIT_SECTIONS23.includes(k);
  if(k==='musicRating')return `<section class="panel record-module35 b6-rating-card" ${tileAttrs(k,label,'data-layout-header-only')}><div class="section-head35" data-layout-handle>${icon(ic)}<strong>${label}</strong></div><div class="section-body35 stack">${body}</div></section>`;
- const all=editable&&p.allFields23?.[k];
- return `<section class="panel record-module35 ${all?'all-fields23':''}" ${tileAttrs(k,label,'data-layout-header-only')}><div class="header23"><button type="button" class="section-head35" data-layout-handle data-act="record-section:${k}" aria-expanded="${open}" aria-controls="record-body35-${k}">${icon(ic)}<strong>${label}</strong>${icon(open?'chevron-up':'chevron-down')}</button>${editable?sectionEditButton23(k,all):''}</div><div class="section-body35 stack" id="record-body35-${k}" ${open?'':'hidden'}>${body}</div></section>`;
+ const known=knownSection24(k,body),open=known&&sectionOpen35(p,k);
+ if(!known&&!editable&&k!=='history')return '';
+ return `<section class="panel record-module35" ${tileAttrs(k,label,'data-layout-header-only')}><div class="header23"><button type="button" class="section-head35" data-layout-handle ${known?'data-act="record-section:'+k+'" aria-expanded="'+open+'" aria-controls="record-body35-'+k+'"':'aria-disabled="true"'}>${icon(ic)}<strong>${label}</strong>${known?icon(open?'chevron-up':'chevron-down'):''}</button>${editable?sectionEditButton23(k,false):''}</div><div class="section-body35 stack" id="record-body35-${k}" ${open?'':'hidden'}>${body}</div></section>`;
 }
 function recordRows35(pairs){return pairs.filter(([,v])=>v!==undefined&&v!==null&&String(v).trim()&&v!=='0').map(([l,v])=>`<div class="record-meta-row"><span>${esc(l)}</span><strong>${esc(v)}</strong></div>`).join('');}
 function listeningTiles35(x){if(recordPreferences35().listening==='hidden')return '';const last=validPlays43(x).slice().sort((a,b)=>Date.parse(a)-Date.parse(b)).at(-1),label={add:'Jetzt gehört',count:'Gehört',last:'Zuletzt gehört',spotify:'Spotify'},blocks={spotify:b15RecordSpotify(x),add:button(`<span class="record-listen-value35">${icon('plus')}</span><small>${label.add}</small>`,'play:'+x.id,'record-listen-tile35 primary',tileAttrs('add',label.add,'aria-label="Jetzt gehört"')),count:`<div class="record-listen-tile35" ${tileAttrs('count',label.count,'tabindex="0"')}><span class="record-listen-value35">${(x.plays||[]).length}</span><small>${label.count}</small></div>`,last:`<div class="record-listen-tile35" ${tileAttrs('last',label.last,'tabindex="0"')}><span class="record-listen-value35">${esc(last?displayDate33(last):'–')}</span><small>${label.last}</small></div>`};return `<section class="record-listen-module35" ${tileAttrs('listening','Hörbereich','data-layout-header-only')}><div class="record-listen-grid35" data-layout-region="recordListen">${savedTileOrder('recordListen').map(k=>blocks[k]).join('')}</div><button type="button" class="record-listen-grip35" data-layout-handle data-act="record-listen-layout" aria-label="Hörbereich: Layoutoptionen">${icon('grip-horizontal')}</button></section>`;}
 const detailBefore35=detail;
-detail=function(p){if(p.id!=='items')return detailBefore35(p);const x=entry('items',p.entry);if(!x)return pop();const hasRid=/^\d+$/.test(String(x.releaseId||''));const meta=cardFields20(x);const sections={purchase20:meta.purchase,musicRating:ratingMarkupB2(x,true),listening:listeningTiles35(x),pressing:pressingDetail(x),edition:editionSummary23(x),features:meta.pressing+releaseFeaturesDetail34(x),release:meta.release,extras:meta.extras,personal:meta.personal,weight:weightFields20(x),history:(x.plays||[]).slice().sort((a,b)=>Date.parse(b)-Date.parse(a)).map(v=>`<div class="record-meta-row"><span>${esc(dateText(v))}</span></div>`).join('')||'<p class="muted">Noch nicht gehört.</p>',notes:field20(x,'notes','Notizen'),identification:meta.identification};main.innerHTML=title('Schallplatte',button(icon('more-horizontal'),'edit:'+x.id,'iconbtn','aria-label="Alle Angaben bearbeiten"'))+`<section class="panel stack record-head35">${x.photo?button(`<img class="album-cover" src="${esc(x.photo)}" alt="Albumcover">`,'view:'+x.id,'cover-button'):`<div class="album-cover empty-cover">${icon('disc')}</div>`}<div class="row"><div class="grow"><h2 class="safe">${esc(x.name)}</h2><p class="muted">${esc(recordArtist(x)||'Unbekannter Interpret')}</p></div>${button(icon('heart'),'fav:'+x.id,'iconbtn',`aria-label="Favorit" aria-pressed="${!!x.favorite}"`)}</div></section><div class="stack record-modules35" data-layout-region="recordSections">${savedTileOrder('recordSections').map(k=>k==='listening'?sections[k]:recordSection35(p,k,sections[k])).join('')}</div>${hasRid?`<div class="record-source35"><small class="record-attribution">Data provided by <a class="discogs-link" href="https://www.discogs.com/release/${esc(x.releaseId)}" target="_blank" rel="noopener noreferrer">Discogs</a></small></div>`:''}${button('Eintrag löschen','delete-record:'+x.id,'danger section-gap')}`+back();};
+detail=function(p){if(p.id!=='items')return detailBefore35(p);const x=entry('items',p.entry);if(!x)return pop();const hasRid=/^\d+$/.test(String(x.releaseId||''));const meta=cardFields20(x);const sections={purchase20:meta.purchase,musicRating:ratingMarkupB2(x,true),listening:listeningTiles35(x),pressing:pressingDetail(x),edition:editionSummary23(x),features:meta.pressing+releaseFeaturesDetail34(x),release:meta.release,extras:meta.extras,personal:meta.personal,weight:weightFields20(x),history:(x.plays||[]).slice().sort((a,b)=>Date.parse(b)-Date.parse(a)).map(v=>`<div class="record-meta-row"><span>${esc(dateText(v))}</span></div>`).join('')||'',notes:field20(x,'notes','Notizen'),identification:meta.identification};main.innerHTML=title('Schallplatte',button(icon('more-horizontal'),'edit:'+x.id,'iconbtn','aria-label="Alle Angaben bearbeiten"'))+`<section class="panel stack record-head35">${x.photo?button(`<img class="album-cover" src="${esc(x.photo)}" alt="Albumcover">`,'view:'+x.id,'cover-button'):`<div class="album-cover empty-cover">${icon('disc')}</div>`}<div class="row"><div class="grow"><h2 class="safe">${esc(x.name)}</h2><p class="muted">${esc(recordArtist(x)||'Unbekannter Interpret')}</p></div>${button(icon('heart'),'fav:'+x.id,'iconbtn',`aria-label="Favorit" aria-pressed="${!!x.favorite}"`)}</div></section><div class="stack record-modules35" data-layout-region="recordSections">${savedTileOrder('recordSections').map(k=>k==='listening'?sections[k]:recordSection35(p,k,sections[k])).join('')}</div>${hasRid?`<div class="record-source35"><small class="record-attribution"><a class="discogs-link" href="https://www.discogs.com/release/${esc(x.releaseId)}" target="_blank" rel="noopener noreferrer">Data provided by Discogs.</a></small></div>`:''}${button('Eintrag löschen','delete-record:'+x.id,'danger section-gap')}`+back();};
 function recordLayoutSettings35(){const prefs=recordPreferences35(),options=[['open','Standardmäßig geöffnet'],['closed','Standardmäßig geschlossen'],['hidden','Ausgeblendet']];main.innerHTML=title('Plattenkartei')+`<section class="panel stack record-settings35">${savedTileOrder('recordSections').map(k=>`<label class="record-pref35"><span class="row">${icon(RECORD_LABELS35[k][1])}<strong>${RECORD_LABELS35[k][0]}</strong></span><select data-record-pref="${k}" aria-label="${RECORD_LABELS35[k][0]}">${(k==='listening'?[['open','Sichtbar'],['hidden','Ausgeblendet']]:options).map(([v,l])=>`<option value="${v}" ${(k==='listening'&&prefs[k]==='closed'?'open':prefs[k])===v?'selected':''}>${l}</option>`).join('')}</select></label>`).join('')}${button('Karteilayout zurücksetzen','record-layout-reset','secondary')}</section>`;}
 const settingBefore35=settingPage;settingPage=function(p){if(p.id==='recordLayout')return recordLayoutSettings35();settingBefore35(p);if(p.id==='appearance'){const panel=main.querySelector('.logapp-appearance');if(panel)panel.insertAdjacentHTML('beforeend',`<div class="appearance-divider"></div>${button('<span class="grow">Plattenkartei</span>'+icon('chevron-right'),'settings:recordLayout','setting-row')}`);}};
 document.addEventListener('change',ev=>{const el=ev.target,k=el.dataset.recordPref;if(!RECORD_SECTIONS35.includes(k))return;const prefs=recordPreferences35();if(['open','closed','hidden'].includes(el.value)&&savePreferences35({...prefs,[k]:el.value}))return;el.value=prefs[k];});
@@ -1256,8 +1256,8 @@ function moduleCopy35(m){if(!CAPTURE35[m.id])return `<span class="module-copy"><
 const openBefore35=openModule;openModule=function(id){if(id==='limited')return openBefore35('overview');if(!CAPTURE35[id])return openBefore35(id);if(moduleHiddenForOpen51(id)||!canLeave())return;tab='tools';stack=[{type:'list',id:'items',metric:CAPTURE35[id][1]}];resetList();render(true);};
 function inventoryOpen35(name){return current()?.inventoryOpen35?.[name]??(name==='Sammlung');}
 function inventoryHeader35(s){const ic={'Sammlung':'layers','Vinylformate':'disc','Pressungsmerkmale':'inventory-color','Limited Editions':'award','Vinylgewicht':'weight-scale'}[s.name]||'disc';return `<button type="button" class="section-head35 inventory-head35" data-layout-handle data-act="inventory-section:${esc(s.name)}" aria-expanded="${inventoryOpen35(s.name)}">${icon(ic)}<strong>${esc(s.name)}</strong>${icon(inventoryOpen35(s.name)?'chevron-up':'chevron-down')}</button>`;}
-const actBefore35=act;act=async function(a){const [op,k]=a.split(':'),p=current();if(op==='record-section'&&p?.type==='detail'&&p.id==='items'&&RECORD_SECTIONS35.includes(k)){const body=$('#record-body35-'+k),head=main.querySelector(`[data-act="record-section:${k}"]`);if(!body||!head)return;const open=body.hidden;if(!open&&p.allFields23?.[k]){p.allFields23[k]=false;const top=main.scrollTop;p.recordOpen35={...p.recordOpen35,[k]:false};render();main.scrollTop=top;return;}p.recordOpen35={...p.recordOpen35,[k]:open};body.hidden=!open;head.setAttribute('aria-expanded',String(open));head.lastElementChild.outerHTML=icon(open?'chevron-up':'chevron-down');return;}
- if(op==='inventory-section'&&p?.type==='overview'){const section=main.querySelector(`[data-layout-id="${CSS.escape(k)}"]`),body=section?.querySelector('.inventory-grid'),head=section?.querySelector('.inventory-head35');if(!body||!head)return;const open=body.hidden;p.inventoryOpen35={...p.inventoryOpen35,[k]:open};body.hidden=!open;head.setAttribute('aria-expanded',String(open));head.lastElementChild.outerHTML=icon(open?'chevron-up':'chevron-down');return;}
+const actBefore35=act;act=async function(a){const [op,k]=a.split(':'),p=current();if(op==='record-section'&&p?.type==='detail'&&p.id==='items'&&RECORD_SECTIONS35.includes(k)){const body=$('#record-body35-'+k),head=main.querySelector(`[data-act="record-section:${k}"]`);if(!body||!head||head.getAttribute('aria-disabled')==='true')return;const open=body.hidden;if(!open&&p.allFields23?.[k]){p.allFields23[k]=false;const top=main.scrollTop;p.recordOpen35={...p.recordOpen35,[k]:false};render();main.scrollTop=top;return;}p.recordOpen35={...p.recordOpen35,[k]:open};body.hidden=!open;head.setAttribute('aria-expanded',String(open));head.lastElementChild.outerHTML=icon(open?'chevron-up':'chevron-down');return;}
+ if(op==='inventory-section'&&p?.type==='overview'){const section=main.querySelector(`[data-layout-id="${CSS.escape(k)}"]`),body=section?.querySelector('.inventory-grid'),head=section?.querySelector('.inventory-head35');if(!body||!head||head.getAttribute('aria-disabled')==='true')return;const open=body.hidden;p.inventoryOpen35={...p.inventoryOpen35,[k]:open};body.hidden=!open;head.setAttribute('aria-expanded',String(open));head.lastElementChild.outerHTML=icon(open?'chevron-up':'chevron-down');return;}
  if(op==='record-hide'&&RECORD_SECTIONS35.includes(k)){if(savePreferences35({...recordPreferences35(),[k]:'hidden'}))render();return;}
  if(a==='record-listen-layout'){const el=main.querySelector('.record-listen-module35');if(el)context(el);return;}
  if(a==='record-layout-settings'){return push({type:'settings',id:'recordLayout'});}
@@ -1666,7 +1666,7 @@ document.addEventListener('change',async e=>{if(e.target.id==='beta-restore-type
 
 // Beta: stable IDs, dynamic collection / discography shortcuts, sorting and personal list actions.
 function extraTargetsBeta(s=state){const targets=[{key:'favorites-folder',label:'Favoriten',icon:'heart',color:categoryColorBeta('favorites'),group:'Sammlungen',scope:'favoriteFolder'},{key:'favorites-groups',label:'Sammlungsfavoriten',icon:'heart',color:categoryColorBeta('favorites'),group:'Sammlungen',scope:'favoriteGroups'}];for(const g of s.entries.groups||[])targets.push({key:'collection/'+g.id,label:g.name,icon:'layers',color:categoryColorBeta('groups'),group:'Eigene Sammlungen',photo:g.photo,scope:'collection',value:g.id});for(const [k,l] of RULES43)targets.push({key:'rule/'+k,label:l,icon:'layers',color:categoryColorBeta('rule/'+k),group:'Intelligente Sammlungen',scope:'rule',value:k});for(const f of s.savedFilters43||[])targets.push({key:'saved/'+f.id,label:f.name,icon:'layers',color:categoryColorBeta('smart43'),group:'Intelligente Sammlungen',scope:'saved',value:f.id});for(const [k,g] of artistGroups46(s.entries.items||[]))targets.push({key:'artist/'+k,label:g.label,icon:'disc',color:categoryColorBeta('artists43'),group:'Diskografien',scope:'artist',value:k});return targets.concat(b2AnalysisTargets());}
-const focusBeforeBeta=focusQuick51;focusQuick51=function(t){if(!t.scope)return focusBeforeBeta(t);if(!canLeave())return;tab='main';stack=[t.scope==='favoriteFolder'||t.scope==='favoriteGroups'?{type:'list',id:'groups',groupView:t.scope==='favoriteFolder'?'favorites':'starred'}:t.scope==='collection'?{type:'list',id:'items',scope:t.value}:{type:'list',id:'items',scope43:{kind:t.scope,value:t.value,label:t.label}}];resetList();render(true);};
+const focusBeforeBeta=focusQuick51;focusQuick51=function(t){if(!t.scope)return focusBeforeBeta(t);if(!canLeave())return;tab='library';stack=[t.scope==='favoriteFolder'||t.scope==='favoriteGroups'?{type:'list',id:'groups',groupView:t.scope==='favoriteFolder'?'favorites':'starred'}:t.scope==='collection'?{type:'list',id:'items',scope:t.value}:{type:'list',id:'items',scope43:{kind:t.scope,value:t.value,label:t.label}}];resetList();render(true);};
 function artistSortBeta(){return ['az','za','desc','asc'].includes(state.artistSortBeta)?state.artistSortBeta:'az';}
 function artistListBeta(q=''){clearAlphabet();const out=$('#artists-list43');if(!out)return;const sort=artistSortBeta(),rows=artistGroups46(state.entries.items).filter(([k,g])=>clean43(g.label).includes(clean43(q)));const alphabetical=sort==='az'||sort==='za';const row=([k,g])=>`<div class="artist-row-beta" data-artist-beta="${esc(k)}">${button(`<span class="grow"><strong>${esc(g.label)}</strong><small>${g.n===1?'Veröffentlichung':'Veröffentlichungen'}</small>${ratingAverageB2(scopeRows43({kind:'artist',value:k}))?`<small class="b2-list-rating">★ ${esc(ratingAverageB2(scopeRows43({kind:'artist',value:k})))}</small>`:''}</span><strong class="beta-number">${g.n}</strong>${icon('chevron-right')}`,'scope43:artist:'+encodeURIComponent(k),'scope-row43 artist-card46 grow')}${button(icon('more-horizontal'),'beta-artist-menu:'+encodeURIComponent(k),'iconbtn','aria-label="Diskografie-Aktionen"')}</div>`;if(!alphabetical){rows.sort((a,b)=>(sort==='desc'?b[1].n-a[1].n:a[1].n-b[1].n)||a[1].label.localeCompare(b[1].label,'de-AT'));out.innerHTML=rows.map(row).join('');}else{const groups=new Map();for(const r of rows){const letter=artistKey46(r[1].label);if(!groups.has(letter))groups.set(letter,[]);groups.get(letter).push(r);}const keys=[...groups.keys()].sort((a,b)=>a==='#'?1:b==='#'?-1:(sort==='za'?b.localeCompare(a):a.localeCompare(b)));out.innerHTML=keys.map(l=>`<div class="vl-alpha-heading" role="heading" aria-level="3" data-alpha-letter="${l}">${l}</div>${(sort==='za'?groups.get(l).reverse():groups.get(l)).map(row).join('')}`).join('');for(const h of out.querySelectorAll('[data-alpha-letter]'))alphabetSections.set(h.dataset.alphaLetter,h);alphaRail.innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'].map(k=>`<button type="button" data-letter="${k}" ${alphabetSections.has(k)?'':'disabled'}>${k}</button>`).join('');alphaRail.hidden=!rows.length;}if(!rows.length)out.innerHTML='<section class="panel empty">Keine passenden Interpreten.</section>';}
 artistList46=artistListBeta;
@@ -1793,18 +1793,18 @@ function b2Highlight(s,q){const raw=String(s??'');const tokens=String(q||'').tri
 // Rank once, cache the result set for incremental display; bound the initial DOM work.
 function b2SearchResults(input,out){
  const q=input.value.trim(),terms=searchText(q).split(/\s+/).filter(Boolean);if(!terms.length){out.hidden=true;out.innerHTML='';out.b7ResultSet=null;return;}
- const norm=terms.join(' '),index=b2SearchIndex();let cached=out.b7ResultSet;
- if(!cached||cached.q!==q||cached.index!==index){
+ const norm=terms.join(' '),index=b2SearchIndex(),scope=input.dataset.b2Scope==='collection24'?'Sammlung':'Appweit';let cached=out.b7ResultSet;
+ if(!cached||cached.q!==q||cached.index!==index||cached.scope!==scope){
   const collator=new Intl.Collator('de-AT',{sensitivity:'base',numeric:true}),matches=[];
-  for(const t of index){if(!b2MatchIndex(t,terms))continue;const l=t.normLabel??=searchText(t.label),rank=l===norm?0:l.startsWith(norm)?1:t.hay.includes(norm)?2:3;matches.push({t,rank});}
-  matches.sort((a,b)=>a.rank-b.rank||collator.compare(a.t.label,b.t.label));const seen=new Set(),rows=[];for(const {t} of matches){if(seen.has(t.action))continue;seen.add(t.action);rows.push(t);}
-  cached=out.b7ResultSet={q,index,rows,limit:48};out.scrollTop=0;
+  for(const t of index){if(scope==='Sammlung'&&t.m!=='items'||!b2MatchIndex(t,terms))continue;const l=t.normLabel??=searchText(t.label),rank=l===norm?0:l.startsWith(norm)?1:t.hay.includes(norm)?2:3;matches.push({t,rank});}
+  matches.sort((a,b)=>searchPriority24(a.t)-searchPriority24(b.t)||a.rank-b.rank||collator.compare(a.t.label,b.t.label));const seen=new Set(),rows=[];for(const {t} of matches){if(seen.has(t.action))continue;seen.add(t.action);rows.push(t);}
+  cached=out.b7ResultSet={q,index,scope,rows,limit:48};out.scrollTop=0;
  }
  const groups=new Map(),shown=cached.rows.slice(0,cached.limit),top=out.scrollTop;
  for(const t of shown){if(!groups.has(t.group))groups.set(t.group,[]);groups.get(t.group).push(t);}
- out.hidden=false;out.innerHTML=groups.size?`<small class="b2-search-count">${cached.rows.length} Treffer · Appweit${shown.length<cached.rows.length?' · '+shown.length+' angezeigt':''}</small>`+[...groups.entries()].map(([g,items])=>`<section class="global-result-group"><h3>${esc(g)}</h3>${items.map(t=>button(`${searchCover23(t)}<span class="grow"><strong>${b2Highlight(t.label,q)}</strong><small>${b2Highlight(t.desc,q)}</small></span>${icon('chevron-right')}`,t.action,'global-result')).join('')}</section>`).join('')+(shown.length<cached.rows.length?`<button type="button" class="secondary b7-more-results" data-b7-more>Weitere Treffer (${cached.rows.length-shown.length})</button>`:''):'<small>Keine appweiten Treffer.</small>';out.scrollTop=top;input.setAttribute('aria-expanded','true');
+ out.hidden=false;out.innerHTML=groups.size?`<small class="b2-search-count">${cached.rows.length} Treffer · ${scope}${shown.length<cached.rows.length?' · '+shown.length+' angezeigt':''}</small>`+[...groups.entries()].map(([g,items])=>`<section class="global-result-group"><h3>${esc(g)}</h3>${items.map(t=>button(`${searchCover23(t)}<span class="grow"><strong>${b2Highlight(t.label,q)}</strong><small>${b2Highlight(t.desc,q)}</small></span>${icon('chevron-right')}`,t.action,'global-result')).join('')}</section>`).join('')+(shown.length<cached.rows.length?`<button type="button" class="secondary b7-more-results" data-b7-more>Weitere Treffer (${cached.rows.length-shown.length})</button>`:''):'<small>Keine appweiten Treffer.</small>';out.scrollTop=top;input.setAttribute('aria-expanded','true');
 }
-function bindSearchB2(){for(const input of main.querySelectorAll('input[type="search"]')){if(input.dataset.b2Bound||['discogs-query','barcode'].includes(input.id)||input.closest('.scanner-panel,.b9-listen-capture'))continue;const local=input.id!=='global'&&input.id!=='b2-module-search';const wrap=input.closest('.vl-search-field')||input;if(!wrap||wrap.closest('[data-b2-search-wrap]'))continue;input.dataset.b2Bound='1';const holder=document.createElement('div');holder.className='b2-search-wrap';holder.dataset.b2SearchWrap='1';wrap.before(holder);holder.append(wrap);const out=input.id==='global'&&$('#global-results')?$('#global-results'):document.createElement('div');out.classList.add('b2-search-results','global-results');out.hidden=true;if(local){const ctl=document.createElement('div');ctl.className='b2-search-scope';ctl.innerHTML='<button type="button" data-b2-scope="local" aria-label="Suchbereich wechseln: derzeit Appweit" title="Suchbereich wechseln">Appweit ↔</button>';holder.append(ctl);ctl.hidden=false;holder.addEventListener('click',ev=>{const b=ev.target.closest('[data-b2-scope]');if(!b)return;input.dataset.b2Scope=b.dataset.b2Scope;b.dataset.b2Scope=input.dataset.b2Scope==='all'?'local':'all';b.textContent=input.dataset.b2Scope==='local'?'Hier ↔':'Appweit ↔';b.setAttribute('aria-label','Suchbereich wechseln: derzeit '+(input.dataset.b2Scope==='local'?'aktueller Bereich':'Appweit'));if(input.dataset.b2Scope==='all')b2SearchResults(input,out);else{out.hidden=true;input.dispatchEvent(new Event('input',{bubbles:true}));}});input.addEventListener('focus',()=>{ctl.hidden=false;if(input.dataset.b2Scope!=='local')b2SearchResults(input,out);});}holder.append(out);input.addEventListener('input',()=>{if(input.dataset.b2Scope!=='local')b2SearchResults(input,out);else out.hidden=true;},true);input.addEventListener('keydown',e=>{if(e.key==='Escape'){out.hidden=true;input.blur();}if(e.key==='Enter'&&input.dataset.b2Scope!=='local'&&!out.hidden){e.preventDefault();e.stopImmediatePropagation();out.querySelector('button')?.click();}},true);if(input.id==='global')input.addEventListener('focus',()=>b2SearchResults(input,out));}}
+function bindSearchB2(){for(const input of main.querySelectorAll('input[type="search"]')){if(input.dataset.b2Bound||['discogs-query','barcode'].includes(input.id)||input.closest('.scanner-panel,.b9-listen-capture'))continue;const collectionOnly=tab==='main'&&current()?.type==='list'&&current()?.id==='items'&&input.id==='search';if(collectionOnly){input.dataset.b2Bound='1';input.dataset.b2Scope='local';continue;}const local=input.id!=='global'&&input.id!=='b2-module-search'&&input.id!=='library-search24';const wrap=input.closest('.vl-search-field')||input;if(!wrap||wrap.closest('[data-b2-search-wrap]'))continue;input.dataset.b2Bound='1';const holder=document.createElement('div');holder.className='b2-search-wrap';holder.dataset.b2SearchWrap='1';wrap.before(holder);holder.append(wrap);const out=input.id==='global'&&$('#global-results')?$('#global-results'):document.createElement('div');out.classList.add('b2-search-results','global-results');out.hidden=true;if(local){const ctl=document.createElement('div');ctl.className='b2-search-scope';ctl.innerHTML='<button type="button" data-b2-scope="local" aria-label="Suchbereich wechseln: derzeit Appweit" title="Suchbereich wechseln">Appweit ↔</button>';holder.append(ctl);ctl.hidden=false;holder.addEventListener('click',ev=>{const b=ev.target.closest('[data-b2-scope]');if(!b)return;input.dataset.b2Scope=b.dataset.b2Scope;b.dataset.b2Scope=input.dataset.b2Scope==='all'?'local':'all';b.textContent=input.dataset.b2Scope==='local'?'Hier ↔':'Appweit ↔';b.setAttribute('aria-label','Suchbereich wechseln: derzeit '+(input.dataset.b2Scope==='local'?'aktueller Bereich':'Appweit'));if(input.dataset.b2Scope==='all')b2SearchResults(input,out);else{out.hidden=true;input.dispatchEvent(new Event('input',{bubbles:true}));}});input.addEventListener('focus',()=>{ctl.hidden=false;if(input.dataset.b2Scope!=='local')b2SearchResults(input,out);});}holder.append(out);input.addEventListener('input',()=>{if(input.dataset.b2Scope!=='local')b2SearchResults(input,out);else out.hidden=true;},true);input.addEventListener('keydown',e=>{if(e.key==='Escape'){out.hidden=true;input.blur();}if(e.key==='Enter'&&input.dataset.b2Scope!=='local'&&!out.hidden){e.preventDefault();e.stopImmediatePropagation();out.querySelector('button')?.click();}},true);if(input.id==='global')input.addEventListener('focus',()=>b2SearchResults(input,out));}}
 // Existing local search handlers still work when scope is explicitly switched.
 const b7LocalTimers=new WeakMap();document.addEventListener('input',e=>{const x=e.target;if(x.matches?.('input[data-b2-bound]')&&x.dataset.b2Scope==='local'&&e.isTrusted){clearTimeout(b7LocalTimers.get(x));b7LocalTimers.set(x,setTimeout(()=>{if(x.isConnected&&x.dataset.b2Scope==='local')x.dispatchEvent(new Event('input',{bubbles:true}));},90));e.stopImmediatePropagation();return;}if(x.matches?.('input[data-b2-bound]')&&x.dataset.b2Scope!=='local'){const out=x.closest('[data-b2-search-wrap]')?.querySelector('.b2-search-results');if(out){b2SearchResults(x,out);e.stopImmediatePropagation();}}},true);
 globalResults=function(q){const x=$('#global'),o=$('#global-results');if(x&&o)b2SearchResults(x,o);};
@@ -1917,7 +1917,7 @@ function b6WrapControls(region,entries,before=null){const valid=entries.filter(x
 function b6Search(id){return $('#'+id)?.closest('[data-b2-search-wrap]')||$('#'+id)?.closest('.vl-search-field')||$('#'+id);}
 function b6Select(id){const el=$('#'+id);return el?.closest('label')||el;}
 function b6WrapSelect(el){if(!el)return null;if(el.matches('select,input')){const wrap=document.createElement('div');wrap.className='b6-select-shell';el.before(wrap);wrap.append(el);return wrap;}return el;}
-function b6ListControls(){const p=current();if(p?.type==='list'&&p.id==='items'){
+function b6ListControls(){if(main.querySelector('.b6-toolbar[data-layout-region],.b6-control-region[data-layout-region]:not(.artist-search46)'))return;const p=current();if(p?.type==='list'&&p.id==='items'){
  const panel=main.querySelector('.filter-panel43'),sort=$('#record-sort'),search=main.querySelector('.b5-record-search')||b6Search('search');if(!panel||!sort||!search)return;const sortWrap=b6WrapSelect(sort);panel.after(sortWrap);const wrap=b6WrapControls('b6-items',[['search',search,'Suche'],['filter',panel,'Filter'],['sort',sortWrap,'Sortierung']]);wrap?.classList.add('b6-record-controls');
  }else if(p?.type==='list'&&p.id==='groups'&&p.groupView!=='favorites'){
  const fixed=main.querySelector('.fixed-favorite-group'),search=b6Search('search'),sort=b6Select('group-sort');if(!search||!sort)return;const fav=fixed?.querySelector('[data-act="group-favorites"]'),smart=fixed?.querySelector('.smart-folder44');const region=p.groupView==='starred'?'b6-group-favorites':'b6-groups';b6WrapControls(region,[['favorites',fav,'Favoriten'],['smart',smart,'Intelligente Sammlungen'],['search',search,'Suche'],['sort',sort,'Sortierung']],fixed||search);if(fixed)fixed.remove();
@@ -1990,7 +1990,7 @@ const importB9=safeImport;safeImport=function(raw){const s=importB9(raw);cleanNo
 function euroValueB9(v){const s=String(v??'').trim();if(!s)return '–';const m=s.match(/^(?:€\s*|EUR\s*)(\d{1,3}(?:,\d{3})*\.\d{2}|\d+\.\d{2})$/i);if(m)return new Intl.NumberFormat('de-AT',{style:'currency',currency:'EUR'}).format(Number(m[1].replace(/,/g,'')));const n=s.match(/^(\d{1,3}(?:\.\d{3})*,\d{2}|\d+,\d{2})\s*(?:€|EUR)$/i);if(n)return new Intl.NumberFormat('de-AT',{style:'currency',currency:'EUR'}).format(Number(n[1].replace(/\./g,'').replace(',','.')));return s;}
 const valueLabelsB9=['Minimum','Median','Maximum'];
 function valueModeB9(){return [0,1,2].includes(state.valueModeB9)?state.valueModeB9:1;}
-function valueContentB9(live,i=valueModeB9()){const vals=live?.values||[];return `<div class="b9-value-hero" data-mode="${i}"><small>${valueLabelsB9[i]}</small><strong class="b9-value-main">${esc(euroValueB9(vals[i]))}</strong></div><div class="b9-value-control" data-swipe-exclude><input type="range" id="b9-value-range" min="0" max="2" step="1" value="${i}" aria-label="Sammlungswert auswählen" aria-valuetext="${valueLabelsB9[i]}" data-swipe-exclude><div class="b9-value-options">${valueLabelsB9.map((label,j)=>button(`<small>${label}</small><strong>${esc(euroValueB9(vals[j]))}</strong>`,'b9-value:'+j,'b9-value-choice','aria-pressed="'+(i===j)+'" data-mode="'+j+'"')).join('')}</div></div>${live?`<div class="row b9-value-source"><small class="grow">Stand: ${esc(dateText(live.at))}</small><small>Data provided by <a href="https://www.discogs.com/user/${encodeURIComponent(live.user)}/collection" target="_blank" rel="noopener noreferrer" class="discogs-link">Discogs</a></small></div>`:'<small>Noch nicht abgerufen.</small>'}`;}
+function valueContentB9(live,i=valueModeB9()){const vals=live?.values||[];return `<div class="b9-value-hero" data-mode="${i}"><small>${valueLabelsB9[i]}</small><strong class="b9-value-main">${esc(euroValueB9(vals[i]))}</strong></div><div class="b9-value-control" data-swipe-exclude><input type="range" id="b9-value-range" min="0" max="2" step="1" value="${i}" aria-label="Sammlungswert auswählen" aria-valuetext="${valueLabelsB9[i]}" data-swipe-exclude><div class="b9-value-options">${valueLabelsB9.map((label,j)=>button(`<small>${label}</small><strong>${esc(euroValueB9(vals[j]))}</strong>`,'b9-value:'+j,'b9-value-choice','aria-pressed="'+(i===j)+'" data-mode="'+j+'"')).join('')}</div></div>${live?`<div class="row b9-value-source"><small class="grow">Stand: ${esc(dateText(live.at))}</small><small><a href="https://www.discogs.com/user/${encodeURIComponent(live.user)}/collection" target="_blank" rel="noopener noreferrer" class="discogs-link">Data provided by Discogs.</a></small></div>`:'<small>Noch nicht abgerufen.</small>'}`;}
 collectionValueMarkup=function(live){return valueContentB9(live);};
 function selectValueB9(i){if(![0,1,2].includes(i))return;const old=valueModeB9();if(i!==old&&!saveLocal43('valueModeB9',i))i=old;const out=$('#collection-value-output');if(!out)return;const live=fresh(liveCollection)?liveCollection:null,hero=out.querySelector('.b9-value-hero'),range=out.querySelector('#b9-value-range');if(!hero||!range)return;hero.dataset.mode=i;hero.querySelector('small').textContent=valueLabelsB9[i];hero.querySelector('strong').textContent=euroValueB9(live?.values?.[i]);range.value=String(i);range.setAttribute('aria-valuetext',valueLabelsB9[i]);for(const b of out.querySelectorAll('.b9-value-choice'))b.setAttribute('aria-pressed',String(Number(b.dataset.mode)===i));}
 document.addEventListener('change',e=>{if(e.target.id==='b9-value-range'&&!recoveryBeta)selectValueB9(Number(e.target.value));});
@@ -2069,7 +2069,7 @@ const b11Modules=vinylModulesPage;vinylModulesPage=function(){const t=document.c
 const b11Focus=focusQuick51;focusQuick51=function(t){if(!t.random11)return b11Focus(t);if(!canLeave())return;quickOpenModule51='random43';try{openModule('random43');if(current()?.id==='random43')push({type:'settings',id:'random43',randomKind12:t.random11});}finally{quickOpenModule51=null;}};
 function b11RandomSet(patch){const old=state.random11;state.random11={...old,...patch};if(!save()){state.random11=old;return false;}return true;}
 function b17DiscHref(x){const mid=b11ID(x?.masterId),rid=b11ID(x?.sourceReleaseId11)||b11ID(x?.releaseId);return mid||rid?'https://www.discogs.com/'+(mid?'master/'+mid:'release/'+rid):'';}
-function b11Link(x){const href=b17DiscHref(x);return href?`<a class="b11-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Discogs</a>`:'';}
+function b11Link(x){const href=b17DiscHref(x);return href?`<a class="b11-link source24" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Data provided by Discogs.</a>`:'';}
 function b11SavedList(){const el=$('#results');if(!el)return;const p=current(),f=p?.wishFilter11||'all',rows=state.entries.wish.filter(x=>f==='all'||(f==='fav'?x.favorite:x.category===f)).slice();if(p?.wishSort11==='name')rows.sort((a,b)=>String(a.name).localeCompare(String(b.name),'de-AT'));else if(p?.wishSort11==='artist')rows.sort((a,b)=>b11Artist(a).localeCompare(b11Artist(b),'de-AT'));else if(p?.wishSort11==='new')rows.sort((a,b)=>String(b.addedAt||'').localeCompare(String(a.addedAt||'')));else if(p?.wishSort11==='za')rows.sort((a,b)=>String(b.name).localeCompare(String(a.name),'de-AT'));el.innerHTML=rows.map(x=>`<article class="list-card recipe vinyl-card b13-wish-row" data-entry="${esc(x.id)}">${button(recordCover(x,false)+`<span class="copy"><strong class="title">${esc(x.name)}</strong><small>${esc(b11Artist(x))}</small><small>${esc(x.originalYear||'')}${x.price?' · '+esc(x.price)+' €':''}</small></span>`,'detail:'+x.id,'open')}${heart(x)}</article>`).join('')||'<div class="panel empty">Keine Wunschlisteneinträge</div>';activateRecordCovers(main);b5DecorateContexts();}
 let b11WishTimer=0,b11SearchRun=0,b11Hits=[],b11SearchBusy=false,b11WishPage=1,b11WishPages=1,b11WishQuery='';
 function b11PaintHits(){const out=$('#b11-wish-hits');if(!out)return;out.innerHTML=b11Hits.map((x,i)=>button(recordCover(x,false)+`<span class="grow"><strong>${esc(x.name)}</strong><small>${esc(x.artist)}</small>${b11Find(x)?'<small>Bereits gemerkt</small>':''}</span>${icon(b11Find(x)?'check':'plus')}`,'b11-wish-add:'+i,'setting-row b11-hit')).join('')+(b11WishPage<b11WishPages?button('Weitere Treffer','b11-wish-more','secondary'):'');activateRecordCovers(main);}
@@ -2227,12 +2227,12 @@ function field20(x,k,label,v=x[k],cls=''){
 function fields20(x,pairs){return pairs.map(a=>field20(x,...a)).join('')}
 function cardFields20(x){
  const f=(...a)=>field20(x,...a),rows=a=>fields20(x,a);
- const purchase='<div class="b20-buy">'+f('price','Kaufpreis',validAmount(x.price)?money(priceNum(x.price)):'')+f('acquired','Kaufdatum',displayDate33(x.acquired))+'</div>'+f('acquisitionSource','Kaufort',x.acquisitionSource);
+ const purchase=f('price','Kaufpreis',validAmount(x.price)?money(priceNum(x.price)):'')+f('acquired','Kaufdatum',displayDate33(x.acquired))+f('acquisitionSource','Kaufort',x.acquisitionSource);
  const personal=rows([['acquiredCondition','Erworben als'],['media','Zustand Vinyl'],['sleeve','Zustand Cover'],['acquisitionKind','Anschaffungsart'],['location','Standort'],['collection','Sammlung / Gruppe'],['tags','Tags']]);
  const release=rows([['artist','Interpret',recordArtist(x)],['name','Album'],['originalYear','Originaljahr'],['category','Genre'],['style11','Stilrichtung']]);
  const pack=x.packagingManual||[...new Set([...(Array.isArray(x.packagingAuto)?x.packagingAuto:[]),...additionalMetadata39({formats:recordMedia(x)}).packagingAuto])].join(' · ');
  const pressing=rows([['year','Pressungsjahr'],['releaseDate','Veröffentlichungsdatum',displayDate33(x.releaseDate)],['label','Label'],['country','Land'],['format','Format',x.format||recordFormatDisplay(x)],['pressingPlant23','Presswerk'],['mastering23','Mastering']])+f('packagingManual','Verpackung',pack);
- const extras=rows([['extrasExpected','Beilagen']]);
+ const extras=extrasList24(x);
  const identification=rows([['catalog','Katalognummer'],['matrixRunout','Matrix / Runout',x.matrixRunout||x.matrixRunoutAuto],['barcode','Barcode']])+recordRows35([['Discogs Release-ID',x.releaseId],['In Discogs hinzugefügt',displayDate33(x.addedAt)],['Metadaten geprüft',x.pressingCheckedAt?dateText(x.pressingCheckedAt):'']]);
  return {purchase,personal,release,pressing,extras,identification};
 }
@@ -2264,7 +2264,7 @@ function edit20(btn){
  if(k==='weightScope')control='<select id="value20">'+[['','Unbekannt'],['complete','Inkl. Verpackung'],['discs','Nur Vinylscheiben']].map(([a,b])=>'<option value="'+a+'" '+(a===v?'selected':'')+'>'+b+'</option>').join('')+'</select>';
  if(date)control=dateControl22(k,v,'value20');
  modal.innerHTML='<form class="stack" id="edit20"><label>'+esc(label)+(weight?' (g)':'')+control+'</label>'+'<small role="alert"></small><button class="primary" type="submit">Speichern</button><button type="button" id="cancel20">Abbrechen</button></form>';
- const form=modal.querySelector('form'),input=form.querySelector('#value20');if(k==='acquisitionSource')shopEditor21(form,input,x);
+ const form=modal.querySelector('form'),input=form.querySelector('#value20');input.setAttribute('enterkeyhint','done');if(k==='acquisitionSource')shopEditor21(form,input,x);
  form.querySelector('#cancel20').onclick=()=>modal.close();
  form.onsubmit=e=>{
   e.preventDefault();
@@ -2412,8 +2412,7 @@ function shopsPage21(p){
 // VL-018. Preserve partial release dates without inventing a day.
 function dateControl22(k,v,id=''){
  let iso='';try{iso=normalizeDate33(displayDate33(v),true)}catch{}
- const partial=k==='releaseDate',kind=partial&&iso.length===4?'year':partial&&iso.length===7?'month':'date';
- return `<span class="date22">${partial?'<select aria-label="Genauigkeit" data-precision22>'+[['date','Datum'],['month','Monat und Jahr'],['year','Jahr']].map(([key,l])=>'<option value="'+key+'" '+(kind===key?'selected':'')+'>'+l+'</option>').join('')+'</select>':''}<input ${id?'id="'+id+'"':''} name="${k}" type="${kind==='year'?'text':kind}" ${kind==='year'?'inputmode="numeric" maxlength="4"':''} value="${esc(iso)}"></span>`;
+ return `<span class="date22"><input ${id?'id="'+id+'"':''} name="${k}" type="text" data-wheel-value24 ${k==='releaseDate'?'data-partial24':''} value="${esc(iso)}"></span>`;
 }
 document.addEventListener('change',e=>{
  if(!e.target.matches('[data-precision22]'))return;
@@ -2450,11 +2449,11 @@ modal.showModal=function(){
 paths['list-checks']='<path d="m3 6 2 2 3-4m-5 12 2 2 3-4M11 7h10M11 17h10"/>';
 const EDIT_SECTIONS23=['purchase20','release','features','extras','personal','notes','identification','edition'];
 function sectionEditButton23(k,all){
- return button(icon('list-checks'),'fields23:'+k,'fields23','aria-label="'+esc(k==='edition'?'Limitierung bearbeiten':all?'Nur bekannte Angaben anzeigen':'Alle Angaben zu '+(RECORD_LABELS35[k]?.[0]||'Veröffentlichung')+' anzeigen')+'" aria-pressed="'+!!all+'"');
+ return button(icon('list-checks'),'fields23:'+k,'fields23','aria-label="'+esc(k==='edition'?'Limitierung bearbeiten':'Alle Angaben zu '+(RECORD_LABELS35[k]?.[0]||'Veröffentlichung')+' bearbeiten')+'" aria-pressed="'+!!all+'"');
 }
 function editionSummary23(x){
  const f=editionFacts34(x);
- if(!f.limited)return '';
+ if(!f.limited)return f.signed?recordRows35([['Eigenes Exemplar','Signiert']]):'';
  const fmt=v=>v?Number(v).toLocaleString('de-AT'):'';
  const denominator=f.numberedCount||f.total;
  const summary=f.numbered&&f.number&&denominator?String(f.number)+' / '+fmt(denominator):f.quantity&&f.total?fmt(f.total):'Limited Edition';
@@ -2463,7 +2462,7 @@ function editionSummary23(x){
 }
 function editionEditor23(x){
  const f=editionFacts34(x),row=(label,k,v)=>`<label>${label}<input name="${k}" inputmode="numeric" pattern="[0-9]*" maxlength="9" value="${esc(v||'')}" placeholder="Unbekannt"></label>`;
- modal.innerHTML=`<form class="stack" id="edition23"><h3>Limitierung</h3><label>Limitierungsart<select name="kind">${EDITION_TYPES34.map(([v,l])=>`<option value="${v}" ${v===f.kind?'selected':''}>${l}</option>`).join('')}</select></label><div class="stack" id="edition-details23">${row('Gesamtauflage','total',f.total)}${row('Davon signiert','signedCount21',f.signedCount)}${row('Davon nummeriert','numberedCount21',f.numberedCount)}${row('Exemplarnummer','editionNumber',f.number)}<small>Signierte und nummerierte Teilauflagen dürfen sich überschneiden. Bei eigener Nummer oder nummerierter Teilauflage gilt die Art „Nummeriert“.</small></div><label class="row"><input type="checkbox" name="signed" ${f.signed?'checked':''}> Eigenes Exemplar signiert</label><small role="alert"></small><button class="primary" type="submit">Speichern</button><button type="button">Abbrechen</button></form>`;
+ modal.innerHTML=`<form class="stack" id="edition23"><h3>Limitierung</h3><label>Limitierungsart<select name="kind">${EDITION_TYPES34.map(([v,l])=>`<option value="${v}" ${v===f.kind?'selected':''}>${l}</option>`).join('')}</select></label><div class="stack" id="edition-details23">${row('Gesamtauflage','total',f.total)}${row('Davon signiert','signedCount21',f.signedCount)}${row('Davon nummeriert','numberedCount21',f.numberedCount)}${row('Exemplarnummer','editionNumber',f.number)}<small>Signierte und nummerierte Teilauflagen dürfen sich überschneiden. Bei eigener Nummer oder nummerierter Teilauflage gilt die Art „Nummeriert“.</small></div><label class="signed24"><span>Signiert</span><input type="checkbox" name="signed" ${f.signed?'checked':''}></label><small role="alert"></small><button class="primary" type="submit">Speichern</button><button type="button">Abbrechen</button></form>`;
  const form=modal.querySelector('form'),fields=form.querySelector('#edition-details23');
  const update=()=>{fields.hidden=form.elements.kind.value==='none';for(const el of fields.querySelectorAll('input'))el.disabled=fields.hidden};
  form.elements.kind.onchange=update;update();
@@ -2489,7 +2488,7 @@ function editionEditor23(x){
 }
 function weightCard23(x){
  const g=weightG39(x.measuredWeightG),label=x.weightScope==='discs'&&g!==null?'Nur Vinyl (Altwert)':'Gewicht';
- return `<section class="panel record-module35 weight-card23" ${tileAttrs('weight','Gewicht','data-layout-header-only')}><div class="weight-line23"><button class="weight-main23" type="button" data-layout-handle data-field20="measuredWeightG" data-label20="Gesamtgewicht">${icon('weight-scale')}<strong>${label}</strong><span>${esc(g===null?'–':weightLabel39(g))}</span></button>${button('i','weight-info23','info23','aria-label="Hinweis zum Gewicht"')}</div></section>`;
+ return `<section class="panel record-module35 weight-card23" ${tileAttrs('weight','Gewicht','data-layout-header-only')}><div class="weight-line23"><button class="weight-main23" type="button" data-layout-handle data-field20="measuredWeightG" data-label20="Gesamtgewicht">${icon('weight-scale')}<strong>${label}</strong><span>${esc(g===null?'–':weightLabel39(g))}</span></button><button type="button" class="info23" data-weight-info24 data-swipe-exclude aria-label="Hinweis zum Gewicht (lange drücken)">i</button></div></section>`;
 }
 const beforeAct23=act;
 act=async function(a){
@@ -2499,30 +2498,14 @@ act=async function(a){
   const k=a.split(':')[1],x=entry(p.id,p.entry);if(!x)return;
   if(k==='edition')return editionEditor23(x);
   const top=main.scrollTop;
-  if(k==='wish')p.wishAll23=!p.wishAll23;
-  else if(EDIT_SECTIONS23.includes(k)){const all=!p.allFields23?.[k];p.allFields23={...p.allFields23,[k]:all};if(all)p.recordOpen35={...p.recordOpen35,[k]:true};}
-  render();main.scrollTop=top;return;
+  return sectionFields24(p,k,x);
  }
  return beforeAct23(a);
 };
 // VL-018. Native date input is the touch target of the row itself; no intermediate dialog.
 function dateRow23(x,k,label,v){
- let iso='';try{iso=normalizeDate33(displayDate33(x[k]),k==='releaseDate')}catch{}
- return `<div class="record-meta-row date-row23 b20-field" data-field20="${k}" ${v?'':'data-empty23'}><span>${esc(label)}</span><strong>${esc(v||'Ergänzen')}</strong><input type="date" aria-label="${esc(label)}" data-date23="${k}" data-record23="${esc(x.id)}" value="${iso.length===10?iso:''}"></div>`;
+ return `<button type="button" class="record-meta-row date-row23 b20-field" data-field20="${k}" data-date24="${k}" data-label20="${esc(label)}" ${v?'':'data-empty23'}><span>${esc(label)}</span><strong>${esc(v||'Ergänzen')}</strong></button>`;
 }
-document.addEventListener('click',e=>{if(e.target.matches('input[data-date23]')&&typeof e.target.showPicker==='function'){try{e.target.showPicker()}catch{}}});
-document.addEventListener('change',e=>{
- const el=e.target,k=el.dataset.date23;if(!k)return;
- const p=current(),x=entry(p?.id,el.dataset.record23);if(!x||!['acquired','releaseDate'].includes(k))return;
- const rows=state.entries[p.id],i=rows.indexOf(x),old=el.defaultValue;
- try{
-  const v=normalizeDate33(el.value,k==='releaseDate'),n={...x,[k]:v};
-  if(k==='releaseDate')n.releaseDateManual=true;
-  rows[i]=n;if(!save()){rows[i]=x;el.value=old;return}
-  el.defaultValue=v;const row=el.closest('.date-row23');
-  row.toggleAttribute('data-empty23',!v);row.querySelector('strong').textContent=displayDate33(v)||'Ergänzen';
- }catch(err){el.value=old;toast(err.message)}
-});
 // VL-091. Read the stored record only; use the existing thumbnail helper.
 function searchCover23(t){
  if(!['items','wish'].includes(t.m))return '';
@@ -2562,6 +2545,228 @@ window.visualViewport?.addEventListener('resize',viewportDialog23);
 window.visualViewport?.addEventListener('scroll',viewportDialog23);
 window.addEventListener('resize',viewportDialog23);
 modal.addEventListener('focusin',()=>requestAnimationFrame(viewportDialog23));
+
+// Beta 24 – common card editing, date wheels, navigation and source attribution.
+function knownSection24(k,html){
+ if(!html)return false;
+ const t=document.createElement('template');t.innerHTML=html;
+ t.content.querySelectorAll('[data-empty23]').forEach(n=>n.remove());
+ return !!t.content.textContent.trim()||!!t.content.querySelector('img,svg,input,button');
+}
+function extrasList24(x){
+ const list=String(x.extrasExpected||'').split(/\n|\s*·\s*/).map(s=>s.trim()).filter(Boolean);
+ return list.length?'<div class="extras-list24">'+list.map(s=>'<button type="button" class="extras-item24" data-field20="extrasExpected" data-label20="Beilagen">'+esc(s)+'</button>').join('')+'</div>':field20(x,'extrasExpected','Beilagen');
+}
+function sectionFields24(p,k,x){
+ const m=p.id==='items'?cardFields20(x):null;
+ const body=k==='wish'?wishFields20(x):k==='purchase20'?m?.purchase:k==='release'?m?.release:k==='features'?m?.pressing+releaseFeaturesDetail34(x):k==='extras'?field20(x,'extrasExpected','Beilagen'):k==='personal'?m?.personal:k==='notes'?field20(x,'notes','Notizen'):k==='identification'?m?.identification:'';
+ if(!body)return;
+ modal.innerHTML='<div class="stack fields-dialog24"><h3>'+esc(RECORD_LABELS35[k]?.[0]||'Veröffentlichung')+'</h3><div class="stack fields-body24">'+body+'</div>'+button('Schließen','modal-close','secondary')+'</div>';
+ modal.showModal();
+}
+modal.addEventListener('click',e=>{
+ const field=e.target.closest('.fields-dialog24 [data-field20]');
+ if(field&&!field.dataset.date24){e.preventDefault();e.stopPropagation();modal.close();edit20(field);}
+},true);
+// Choice of edition and pressing attributes does not clear unrelated record data.
+function weightHint24(){if(!modal.open)showModal('<div class="stack"><h3>Gewicht</h3><p>Wiege die gesamte Veröffentlichung inklusive Hülle, Schutzhülle und Beilagen, so wie du sie lagerst.</p>'+button('Schließen','modal-close','secondary')+'</div>');}
+let hold24=null;
+function cancelWeight24(){if(hold24){clearTimeout(hold24.timer);hold24=null;}}
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-weight-info24]');if(!el||e.button!==0)return;cancelWeight24();hold24={el,x:e.clientX,y:e.clientY,timer:setTimeout(()=>{if(hold24?.el===el&&el.isConnected){cancelWeight24();weightHint24();}},550)}},true);
+document.addEventListener('pointermove',e=>{if(hold24&&Math.hypot(e.clientX-hold24.x,e.clientY-hold24.y)>9)cancelWeight24()},true);
+for(const ev of ['pointerup','pointercancel','scroll','visibilitychange'])document.addEventListener(ev,cancelWeight24,true);
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-weight-info24]'))e.preventDefault()},true);
+document.addEventListener('keydown',e=>{if(e.target.matches('[data-weight-info24]')&&(e.key==='ContextMenu'||e.shiftKey&&e.key==='F10')){e.preventDefault();weightHint24();}},true);
+// Date-only wheel. Existing date/time values remain real form controls and retain event contracts.
+const months24=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const z24=v=>String(v).padStart(2,'0');
+function today24(){const d=new Date();return d.getFullYear()+'-'+z24(d.getMonth()+1)+'-'+z24(d.getDate());}
+function isoDate24(v){try{return normalizeDate33(displayDate33(v),true)}catch{return ''}}
+function dateValueLabel24(el){return el.value?(el.type==='datetime-local'?displayDate33(el.value,true):displayDate33(el.value)):'Datum auswählen'}
+function enhanceDates24(root){
+ for(const el of root.querySelectorAll('input[type=date],input[type=datetime-local],input[type=month],input[data-wheel-value24]')){
+  if(el.dataset.enhanced24||el.closest('.wheel24'))continue;
+  el.dataset.enhanced24='1';el.classList.add('date-value24');el.tabIndex=-1;
+  const btn=document.createElement('button');btn.type='button';btn.className='date-launch24';btn.textContent=dateValueLabel24(el);btn.setAttribute('aria-label',(el.getAttribute('aria-label')||el.closest('label')?.firstChild?.textContent?.trim()||'Datum')+': '+btn.textContent);el.after(btn);
+  btn.onclick=()=>openDateWheel24({
+   value:el.value,partial:el.hasAttribute('data-partial24')||el.type==='month',withTime:el.type==='datetime-local',min:el.min,max:el.max,required:el.required,
+   title:el.getAttribute('aria-label')||el.closest('label')?.firstChild?.textContent?.trim()||'Datum',
+   accept:v=>{el.value=v;btn.textContent=dateValueLabel24(el);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}
+  });
+  const sync=()=>{btn.textContent=dateValueLabel24(el)};el.addEventListener('input',sync);el.addEventListener('change',sync);
+ }
+}
+let dateSession24=null;
+function openDateWheel24(opts){
+ if(dateSession24)return;
+ const existing=modal.open,oldClass=modal.className,oldScroll=modal.scrollTop,oldFocus=document.activeElement,fragment=document.createDocumentFragment();
+ if(existing)while(modal.firstChild)fragment.append(modal.firstChild);
+ const raw=String(opts.value||''),iso=isoDate24(raw.slice(0,10)),base=(iso||today24()).split('-');
+ let y=+base[0],m=+base[1]||1,d=+base[2]||1,precision=opts.partial&&iso.length===4?'year':opts.partial&&iso.length===7?'month':'date';
+ let time=raw.includes('T')?raw.slice(11,16):'12:00';
+ const dayCount=()=>new Date(Date.UTC(y,m,0)).getUTCDate();
+ const dateMax=opts.max?.slice(0,10)||'',dateMin=opts.min?.slice(0,10)||'';
+ modal.innerHTML='<form class="stack wheel24"><h3>'+esc(opts.title||'Datum')+'</h3>'+(opts.partial?'<label>Genauigkeit<select name="precision"><option value="date">Tag, Monat und Jahr</option><option value="month">Monat und Jahr</option><option value="year">Jahr</option></select></label>':'')+'<div class="wheel-grid24" data-swipe-exclude><div class="wheel-col24"><small>Tag</small><div class="wheel-scroll24" data-wheel24="d" role="listbox" aria-label="Tag"></div></div><div class="wheel-col24"><small>Monat</small><div class="wheel-scroll24" data-wheel24="m" role="listbox" aria-label="Monat"></div></div><div class="wheel-col24"><small>Jahr</small><div class="wheel-scroll24" data-wheel24="y" role="listbox" aria-label="Jahr"></div></div></div>'+(opts.withTime?'<label>Uhrzeit<input type="time" name="time" required value="'+esc(time)+'"></label>':'')+'<small role="alert"></small>'+(!opts.required&&raw?'<button type="button" class="date-clear24">Datum entfernen</button>':'')+'<div class="actions22"><button type="button" class="secondary wheel-cancel24">Abbrechen</button><button type="submit" class="primary" aria-label="Datum übernehmen">'+icon('check')+'</button></div></form>';
+ const f=modal.querySelector('form'),timers=new Map();
+ function finish(value,commit){
+  if(!dateSession24)return;dateSession24=null;
+  for(const t of timers.values())clearTimeout(t);
+  modal.removeEventListener('cancel',cancelNative);
+  modal.className=oldClass;
+  if(existing){modal.replaceChildren(fragment);modal.scrollTop=oldScroll;viewportDialog23();}
+  else modal.close();
+  if(commit)opts.accept(value);
+  else {opts.cancel?.();if(existing&&oldFocus?.isConnected)oldFocus.focus({preventScroll:true});}
+ }
+ function cancelNative(e){e.preventDefault();finish('',false);}
+ dateSession24={finish};
+ modal.addEventListener('cancel',cancelNative);
+ function setValue(k,v){
+  const before=k==='y'?y:k==='m'?m:d;if(before===v)return;
+  if(k==='y')y=v;if(k==='m')m=v;if(k==='d')d=v;
+  if(k!=='d'){const max=dayCount();d=Math.min(d,max);build('d');}
+  highlight(k);
+ }
+ function highlight(k){const c=f.querySelector('[data-wheel24="'+k+'"]'),v=k==='y'?y:k==='m'?m:d;for(const b of c.children)b.setAttribute('aria-selected',String(+b.dataset.value===v))}
+ function build(k){
+  const c=f.querySelector('[data-wheel24="'+k+'"]'),a=k==='d'?1:k==='m'?1:Math.min(1900,y,dateMin?+dateMin.slice(0,4):1900),b=k==='d'?dayCount():k==='m'?12:Math.max(new Date().getFullYear()+10,y,dateMax?+dateMax.slice(0,4):0),val=k==='y'?y:k==='m'?m:d;
+  c.innerHTML=Array.from({length:b-a+1},(_,i)=>'<button type="button" role="option" data-value="'+(a+i)+'" aria-selected="'+(a+i===val)+'">'+esc(k==='m'?months24[a+i-1]:a+i)+'</button>').join('');
+  const row=()=>c.firstElementChild?.getBoundingClientRect().height||36;
+  const sync=()=>{if(!c.isConnected||c.closest('[hidden]'))return;const idx=Math.max(0,Math.min(c.children.length-1,Math.round(c.scrollTop/row())));setValue(k,+c.children[idx].dataset.value);};
+  c.onscroll=()=>{clearTimeout(timers.get(k));timers.set(k,setTimeout(sync,80))};
+  c.onclick=e=>{const x=e.target.closest('button[data-value]');if(x){c.scrollTop=(+x.dataset.value-a)*row();setValue(k,+x.dataset.value);}};
+  c.onkeydown=e=>{if(!['ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const n=Math.max(a,Math.min(b,(k==='y'?y:k==='m'?m:d)+(e.key==='ArrowDown'?1:-1)));c.scrollTop=(n-a)*row();setValue(k,n);c.children[n-a]?.focus({preventScroll:true});};
+  c.scrollTop=(val-a)*row();
+ }
+ function draw(){f.querySelector('[data-wheel24=d]').parentElement.hidden=precision!=='date';f.querySelector('[data-wheel24=m]').parentElement.hidden=precision==='year';f.querySelector('.wheel-grid24').dataset.precision=precision;['d','m','y'].forEach(build);}
+ if(f.elements.precision){f.elements.precision.value=precision;f.elements.precision.onchange=()=>{precision=f.elements.precision.value;draw();}}
+ f.querySelector('.wheel-cancel24').onclick=()=>finish('',false);
+ f.querySelector('.date-clear24')?.addEventListener('click',()=>finish('',true));
+ f.onsubmit=e=>{
+  e.preventDefault();
+  // Flush pending wheel scroll positions at confirmation.
+  for(const k of ['y','m','d']){const c=f.querySelector('[data-wheel24="'+k+'"]');if(c.parentElement.hidden||!c.children.length)continue;const h=c.firstElementChild.getBoundingClientRect().height||36;const idx=Math.max(0,Math.min(c.children.length-1,Math.round(c.scrollTop/h)));setValue(k,+c.children[idx].dataset.value);}
+  const v=String(y).padStart(4,'0')+(precision!=='year'?'-'+z24(m):'')+(precision==='date'?'-'+z24(Math.min(d,dayCount())):'')+(opts.withTime?'T'+f.elements.time.value:'');
+  if((dateMin&&v.slice(0,10)<dateMin)||(dateMax&&v.slice(0,10)>dateMax)){f.querySelector('[role=alert]').textContent='Datum liegt außerhalb des erlaubten Zeitraums.';return;}
+  finish(v,true);
+ };
+ if(!existing)modal.showModal();
+ modal.classList.add('editing22','wheel-dialog24');viewportDialog23();draw();requestAnimationFrame(draw);
+}
+// Direct date row writes only after the user confirms. Partial release dates remain partial.
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-date24]');if(!btn||!(main.contains(btn)||modal.contains(btn)))return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const p=current(),k=btn.dataset.date24,x=entry(p?.id,p?.entry);if(!x)return;
+ openDateWheel24({title:btn.dataset.label20,value:x[k],partial:k==='releaseDate',accept:v=>{
+  const rows=state.entries[p.id],i=rows.indexOf(x);if(i<0||current()!==p){toast('Eintrag geändert. Bitte erneut öffnen.');return;}
+  const n={...x,[k]:v};if(k==='releaseDate')n.releaseDateManual=true;
+  rows[i]=n;if(!save()){rows[i]=x;return;}
+  if(modal.open)modal.close();const top=main.scrollTop;render();main.scrollTop=top;
+ }});
+},true);
+// Batch date has only the wheel, not an intermediate editor.
+batchDate22=function(){return new Promise(resolve=>openDateWheel24({title:'Kaufdatum',required:true,accept:resolve,cancel:()=>resolve(null)}));};
+const openModal24=modal.showModal.bind(modal);
+modal.showModal=function(){enhanceDates24(modal);const r=openModal24();for(const el of modal.querySelectorAll('input:not([type=checkbox]):not([type=hidden]):not(.date-value24)'))el.setAttribute('enterkeyhint','done');return r;};
+// One-field Enter commits with original validation; do not save on arbitrary blur.
+modal.addEventListener('keydown',e=>{
+ if(e.key!=='Enter'||e.isComposing||!e.target.matches('#edit20 input:not([type=checkbox]):not(.date-value24)'))return;
+ const form=e.target.closest('form');if(!form||form.querySelector('#shops21'))return;
+ e.preventDefault();form.requestSubmit();
+});
+new MutationObserver(rs=>{if(rs.some(r=>r.addedNodes.length)){enhanceDates24(main);if(modal.open&&!dateSession24)enhanceDates24(modal);sourceLinks24(main);if(modal.open)sourceLinks24(modal);}}).observe(document.body,{childList:true,subtree:true});
+// Navigation: preserve route stacks and scroll snapshots independently for the five tabs.
+const tabFrames24=new Map();
+let lastRenderedTab24=tab,navFocus24=false,navRestore24=null,libraryScope24='all',libraryQuery24='';
+function rootRecords24(){return {type:'list',id:'items',root24:true};}
+function rememberTab24(){
+ if(recoveryBeta||lastRenderedTab24!==tab)return;
+ const r=current();
+ if(r&&r.type!=='form'&&r.type!=='boards'&&r.type!=='scan'){captureListPosition();pendingRetain34=null;}
+ const saved={stack:stack.slice(),top:main.scrollTop,search,filter,coverGrid,snapshot:visibleListSnapshot(),stateRef:state};
+ if(tab==='library'&&!r){libraryQuery24=main.querySelector('#library-search24')?.value??libraryQuery24;libraryScope24=main.querySelector('#library-search24')?.dataset.b2Scope||libraryScope24;}
+ tabFrames24.set(tab,saved);
+}
+function getFrame24(t){const f=tabFrames24.get(t);return f?.stateRef===state?f:null;}
+const oldNavigate24=navigate;
+navigate=function(t){
+ if(!tabs().some(([id])=>id===t)||recoveryBeta)return oldNavigate24(t);
+ if(!canLeave())return;
+ if(t===tab&&(current()||t!=='main')){const top=main.scrollTop;render();main.scrollTop=top;return;}
+ const f=getFrame24(t);rememberTab24();tab=t;
+ stack=f?f.stack.slice():t==='main'?[rootRecords24()]:[];
+ resetList();if(f){search=f.search;filter=f.filter;coverGrid=f.coverGrid;navRestore24=f;}
+ else if(t==='main')navFocus24=true;
+ render(true);
+};
+const oldOpen24=openModule;
+openModule=function(id){rememberTab24();return oldOpen24(id);};
+const oldQuick24=focusQuick51;
+focusQuick51=function(t){rememberTab24();return oldQuick24(t);};
+const oldPop24=pop;
+pop=function(){if(tab==='main'&&stack.length===1&&current()?.type==='list'&&current()?.id==='items'&&!current()?.scope&&!current()?.metric&&!current()?.scope43)return;return oldPop24();};
+function searchPriority24(t){return t.m==='items'?0:t.m==='wish'?1:t.group==='Diskografien'?2:t.m==='groups'||['Sammlungen','Intelligente Sammlungen'].includes(t.group)?3:4;}
+function bindLibrary24(){
+ if(tab!=='library'||current()||main.querySelector('#library-search24'))return;
+ const h=main.querySelector('header');if(!h)return;
+ h.insertAdjacentHTML('afterend','<div class="library-search24">'+searchField('library-search24','Suchen','Library durchsuchen',libraryQuery24)+'</div>');
+ const input=$('#library-search24');input.dataset.b2Scope=libraryScope24;bindSearchB2();const holder=input.closest('.b2-search-wrap'),out=holder.querySelector('.b2-search-results');
+ const ctrl=document.createElement('div');ctrl.className='b2-search-scope';ctrl.innerHTML='<button type="button" aria-label="Suchbereich wechseln"></button>';
+ holder.insertBefore(ctrl,out);const b=ctrl.firstElementChild;
+ function sync(){input.dataset.b2Scope=libraryScope24;b.textContent=(libraryScope24==='collection24'?'Sammlung':'Appweit')+' ↔';b.setAttribute('aria-label','Suchbereich: '+(libraryScope24==='collection24'?'Sammlung':'Appweit')+'; wechseln');b2SearchResults(input,out);}
+ b.onclick=()=>{libraryScope24=libraryScope24==='collection24'?'all':'collection24';sync();};
+ input.addEventListener('input',()=>{libraryQuery24=input.value},true);
+ input.addEventListener('focus',()=>sync());
+ // Global capture listener stops input propagation; capture current value independently on navigation.
+ sync();
+}
+function previewTab24(t,s){
+ const saved=getFrame24(t);
+ if(saved?.snapshot?.length){const holder=document.createElement('div');holder.style.cssText='position:absolute;inset:0;overflow:hidden';for(const n of saved.snapshot)holder.append(n.cloneNode(true));s.append(holder);return;}
+ if(t==='main'){
+  const rows=state.entries.items.slice(0,8);
+  s.innerHTML=title('Platten',button(icon('plus'),'new','primary'))+'<div class="stack b6-toolbar b6-record-controls"><div class="b5-record-search" data-layout-id="search">'+searchField('search','Suchen','Sammlung durchsuchen')+'</div><button class="secondary">Filter '+icon('chevron-down')+'</button><select><option>Zuletzt importiert</option></select></div><div class="stack" id="results">'+rows.map(x=>recordCard(x)).join('')+'</div>';
+ }else if(t==='home')previewHome(s);else if(t==='settings')previewSettings(s);
+ else s.innerHTML=title(tabs().find(x=>x[0]===t)[1])+(t==='library'?'<div class="b2-search-wrap"><div class="vl-search-field">'+searchField('library-search24','Suchen')+'</div></div>':'')+moduleGrid(t);
+}
+// Use text attribution as a whole; no duplicate period, no gray pill.
+function sourceLink24(href){return '<a class="source24" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">Data provided by Discogs.</a>';}
+function sourceLinks24(root){
+ for(const [selector,hit] of [['#b11-wish-hits','.b11-hit'],['#api-results','[data-act]']]){
+  const el=root.querySelector(selector);if(!el)continue;
+  if(el.querySelector(hit)&&!el.querySelector('.api-source24')){
+   const note=document.createElement('small');note.className='api-source24';note.innerHTML=sourceLink24('https://www.discogs.com/');el.append(note);
+  }
+ }
+
+ for(const a of root.querySelectorAll('a[href]')){
+  if(a.matches('.b17-discogs-button,.b14-spotify-button')||!/^https:\/\/(?:www\.)?discogs\.com\//.test(a.href))continue;
+  if(a.textContent.trim()==='Data provided by Discogs.'){a.classList.add('source24');continue;}
+  const prev=a.previousSibling,next=a.nextSibling;
+  if(prev?.nodeType===3&&/Data provided by\s*$/i.test(prev.textContent)){
+   prev.textContent=prev.textContent.replace(/Data provided by\s*$/i,'');
+   a.textContent='Data provided by Discogs.';a.classList.add('source24');
+   if(next?.nodeType===3)next.textContent=next.textContent.replace(/^\s*\.\s*/,' ');
+  }else if(a.closest('.b9-offer-link,.b11-link,.record-attribution,.value-attribution')){a.textContent='Data provided by Discogs.';a.classList.add('source24');}
+ }
+}
+const actBefore24=act;
+act=async function(a){
+ if(/^(global:|b2-search-target:|b2-board:|module:|quick:|tab:)/.test(a))rememberTab24();
+ return actBefore24(a);
+};
+const renderBefore24=render;
+render=function(reset=false){
+ if(tab==='main'&&!current()&&!recoveryBeta){stack=[rootRecords24()];reset=true;}
+ const result=renderBefore24(reset);
+ lastRenderedTab24=tab;
+ if(recoveryBeta)return result;
+ bindLibrary24();enhanceDates24(main);sourceLinks24(main);
+ if(navRestore24){main.scrollTop=navRestore24.top;navRestore24=null;}
+ if(navFocus24){navFocus24=false;const input=main.querySelector('#search');if(input)input.focus({preventScroll:true});}
+ return result;
+};
 
 const startup=minimumStartupDisplay();if(document.getElementById('startup-splash'))document.getElementById('shell').setAttribute('inert','');try{render(true);startup.promise.then(()=>finishStartupSplash());}catch(e){startup.cancel();finishStartupSplash(true);throw e;}
 
