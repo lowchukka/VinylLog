@@ -86,9 +86,9 @@ document.addEventListener('input',e=>{if(e.target.id==='search'){search=e.target
 document.addEventListener('change',async e=>{const el=e.target;if(el.id==='filter'){filter=el.value;results();}if(el.id==='theme'){state.theme=el.value;save();theme();}if(el.id==='accent'){state.accent=el.value;save();theme();}if(el.id==='import'&&el.files[0]){try{const file=el.files[0],before=state,revision=saveRevision34;if(file.size>15e6)throw Error('Datei zu groß');const raw=await file.text();if(state!==before||revision!==saveRevision34||current()?.id!=='backup')throw Error('Datenstand geändert. Datei erneut auswählen.');const header=JSON.parse(raw);if(header?.schema==='vinylLog.excelMigration.extract.v1'||header?.schema==='vinylLog.privateReview.v1')throw Error('Excel-Migration abgeschlossen. Vollständiges VinylLog-Backup auswählen.');const d=await verifyBackupBeta(raw);if(state!==before||revision!==saveRevision34)throw Error('Datenstand geändert.');if(syncBusy43()||masterFlight42)throw Error('Laufende Synchronisierung zuerst beenden.');if(confirm('Lokalen VinylLog-Datenstand ersetzen?\n'+state.entries.items.length+' → '+d.entries.items.length+' Sammlungseinträge; Equipment: '+state.entries.inventory.length+' → '+d.entries.inventory.length+'. Vorherige Sicherung empfohlen.')){const previous=state;state=d;if(save()){render();toast('Importiert');}else state=previous;}}catch(e){toast('Import abgelehnt: '+(e.message||'ungültiges Format'));}finally{el.value='';}}});
 matchMedia('(prefers-color-scheme:light)').addEventListener('change',theme);
 // VinylLog domain layer. User data remains local; API credential stored separately from app data, scoped by installation path.
-const APP_VERSION='0.1.0-beta.25';
-const VERSION='0.1.0-beta.25';
-const APP_DISPLAY_VERSION="0.1 Beta · Build 25";
+const APP_VERSION='0.1.0-beta.26';
+const VERSION='0.1.0-beta.26';
+const APP_DISPLAY_VERSION="0.1 Beta · Build 26";
 paths.disc='<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/><path d="M5 10a7 7 0 0 1 5-5m9 9a7 7 0 0 1-5 5"/>';
 paths.barcode='<path d="M3 5v14M6 5v14M10 5v14M12 5v14M16 5v14M19 5v14M21 5v14"/>';
 paths['chevron-right']='<path d="m9 18 6-6-6-6"/>';paths['chevron-left']='<path d="m15 18-6-6 6-6"/>';paths.image='<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 4 4 3-3 6 6"/>';
@@ -627,7 +627,7 @@ const SWIPE_EASING='cubic-bezier(.25,.65,.25,1)';
 function createTabSwipe(api){
  let gesture=null,slide=null,suppressClickUntil=0,snapshotSheet=null;
  const root=document.documentElement,surface=document.querySelector('#shell'),main=surface.querySelector('main'),nav=document.querySelector('#nav');
- const cleanSlide=()=>{const old=slide;slide=null;if(old){old.animations.forEach(a=>{a.onfinish=null;a.cancel();});old.layer.remove();if(old.liveTransform)surface.style.setProperty('transform',old.liveTransform,old.livePriority);else surface.style.removeProperty('transform');}root.classList.remove('kl-tab-push');};
+ const cleanSlide=()=>{const old=slide;slide=null;if(old){old.navMarker?.remove();nav.classList.remove('nav-anim26');old.navItems?.forEach(e=>e.style.removeProperty('--nav-progress26'));old.animations.forEach(a=>{a.onfinish=null;a.cancel();});old.layer.remove();if(old.liveTransform)surface.style.setProperty('transform',old.liveTransform,old.livePriority);else surface.style.removeProperty('transform');}root.classList.remove('kl-tab-push');};
  const cancel=()=>{if(gesture?.axis||slide?.phase==='drag'||slide?.phase==='settle')suppressClickUntil=performance.now()+500;gesture=null;cleanSlide();};
  const supported=()=>typeof CSSStyleSheet==='function'&&typeof CSSStyleSheet.prototype.replaceSync==='function'&&!!surface.attachShadow&&!!surface.animate&&'adoptedStyleSheets' in ShadowRoot.prototype;
  const interactive=()=>swipeDuration(api.settings().settings.speed)>0&&supported()&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -649,10 +649,12 @@ function createTabSwipe(api){
   return host;
  }
  function makeLayer(geometry){const layer=document.createElement('div');layer.className='tab-push-layer';layer.setAttribute('aria-hidden','true');layer.inert=true;Object.assign(layer.style,{top:geometry.top+'px',width:geometry.width+'px',height:geometry.height+'px'});return layer;}
- function begin(direction){const next=cyclicSwipeTab(api.tabs(),api.current(),direction),g=bounds();if(!next||g.width<1||g.height<1)return false;const layer=makeLayer(g);try{const incoming=snapshot(g.top,next);layer.append(incoming);document.body.append(layer);slide={layer,animations:[],phase:'drag',direction,next,width:g.width,progress:0,outgoing:surface,incoming,liveTransform:surface.style.getPropertyValue('transform'),livePriority:surface.style.getPropertyPriority('transform')};root.classList.add('kl-tab-push');move(0);return true;}catch(err){cleanSlide();layer.remove();return false;}}
+ function begin(direction){const next=cyclicSwipeTab(api.tabs(),api.current(),direction),g=bounds();if(!next||g.width<1||g.height<1)return false;const layer=makeLayer(g);try{const incoming=snapshot(g.top,next);layer.append(incoming);document.body.append(layer);slide={layer,animations:[],phase:'drag',direction,next,width:g.width,progress:0,outgoing:surface,incoming,liveTransform:surface.style.getPropertyValue('transform'),livePriority:surface.style.getPropertyPriority('transform')};root.classList.add('kl-tab-push');beginNav26(slide);move(0);return true;}catch(err){cleanSlide();layer.remove();return false;}}
  const position=(panel,x)=>{panel.style.transform=`translate3d(${x}px,0,0)`;};
- function move(dx){const p=swipePositions(slide.direction,slide.width,dx);slide.progress=p.progress;position(slide.outgoing,p.out);position(slide.incoming,p.incoming);}
- function settle(commit){const s=slide;if(!s)return;const target=commit?1:0,duration=swipeSettleDuration(api.settings().settings.speed,s.progress,commit),finish=()=>{if(slide!==s)return;const next=s.next;cleanSlide();if(commit&&api.allowed())api.go(next);};if(!duration){finish();return;}s.phase='settle';try{const options={duration,easing:SWIPE_EASING,fill:'both'};for(const [panel,end] of [[s.outgoing,-s.direction*s.width*target],[s.incoming,s.direction*s.width*(1-target)]])s.animations.push(panel.animate([{transform:panel.style.transform},{transform:`translate3d(${end}px,0,0)`}],options));s.animations[1].onfinish=finish;}catch{finish();}}
+ function beginNav26(s){const buttons=[...nav.querySelectorAll('button[data-act^="tab:"]')],from=buttons.find(b=>b.dataset.act==='tab:'+api.current()),to=buttons.find(b=>b.dataset.act==='tab:'+s.next);if(!from||!to)return;const base=nav.getBoundingClientRect(),a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),marker=document.createElement('span');marker.className='nav-marker26';marker.setAttribute('aria-hidden','true');Object.assign(marker.style,{left:(a.left-base.left)+'px',top:(a.top-base.top)+'px',width:a.width+'px',height:a.height+'px'});nav.prepend(marker);nav.classList.add('nav-anim26');s.navMarker=marker;s.navItems=[from,to];s.navDelta=b.left-a.left;}
+ function navProgress26(s,p){if(!s.navMarker)return;position(s.navMarker,s.navDelta*p);s.navItems[0].style.setProperty('--nav-progress26',1-p);s.navItems[1].style.setProperty('--nav-progress26',p);}
+ function move(dx){const p=swipePositions(slide.direction,slide.width,dx);slide.progress=p.progress;position(slide.outgoing,p.out);position(slide.incoming,p.incoming);navProgress26(slide,p.progress);}
+ function settle(commit){const s=slide;if(!s)return;const target=commit?1:0,duration=swipeSettleDuration(api.settings().settings.speed,s.progress,commit),finish=()=>{if(slide!==s)return;const next=s.next;cleanSlide();if(commit&&api.allowed())api.go(next);};if(!duration){finish();return;}s.phase='settle';try{const options={duration,easing:SWIPE_EASING,fill:'both'};for(const [panel,end] of [[s.outgoing,-s.direction*s.width*target],[s.incoming,s.direction*s.width*(1-target)]])s.animations.push(panel.animate([{transform:panel.style.transform},{transform:`translate3d(${end}px,0,0)`}],options));if(s.navMarker){s.animations.push(s.navMarker.animate([{transform:s.navMarker.style.transform},{transform:`translate3d(${s.navDelta*target}px,0,0)`}],options));for(const [i,b] of s.navItems.entries())s.animations.push(b.animate([{color:getComputedStyle(b).color},{color:i===target?'var(--log-text)':'var(--log-text-secondary)'}],options));}s.animations[1].onfinish=finish;}catch{finish();}}
  // Late recognition uses the same live transition; no outgoing snapshot even in fallback.
  function fallback(next,direction){if(!next||!api.allowed())return;if(!interactive()||!begin(direction)){api.go(next);return;}settle(true);}
  const excluded='dialog,#startup-splash,#tool-timer-bar,#photo-crop,#photo-viewer,.recipe-photo-button,.collection-board-viewport,.board-inline-editor,input,textarea,select,[contenteditable],a,[data-swipe-exclude]';
@@ -1018,7 +1020,7 @@ function previewHome(main){main.innerHTML=homeMarkup();}
 // Alpha 18: KitchenLog 1.0.0 settings grouping, rows, switches and footer.
 const settingsThemeLabels={light:'Hell',gray:'Grau',dark:'Dunkel',system:'System'};
 function syncStorageFooter(){const el=$('#settings-sync');if(el){el.textContent=storageStatus;el.dataset.status=storageStatus==='Lokal gespeichert'?'saved':'error';}}
-function vinylSettingsRow(label,sub,id){if(id==='update')return button('<span class="grow"><strong>App aktualisieren</strong><small id="update-status" role="status" aria-live="polite">'+esc(sub)+'</small></span>'+icon('rotate-reset'),'real-update','settings-row');return button(`<span class="grow"><strong>${esc(label)}</strong><small>${esc(sub)}</small></span><span class="settings-chevron" aria-hidden="true">›</span>`,'settings:'+id,'settings-row');}
+function vinylSettingsRow(label,sub,id){if(id==='update')return button('<span class="grow"><strong>App aktualisieren</strong><small id="update-status" role="status" aria-live="polite">'+esc(sub)+'</small></span>'+icon('app-update26'),'real-update','settings-row');return button(`<span class="grow"><strong>${esc(label)}</strong><small>${esc(sub)}</small></span><span class="settings-chevron" aria-hidden="true">›</span>`,'settings:'+id,'settings-row');}
 function vinylSettingsMarkup(preview=false){const appearance=settingsThemeLabels[state.theme]+' · '+vinylPalettes[paletteKey()].name+' · '+(paletteStyle()==='pastel'?'Pastell':'Normal');const group=(label,entries)=>`<section class="settings-group" aria-label="${label}"><h3>${label}</h3><div class="settings-list">${entries.map(e=>vinylSettingsRow(...e)).join('')}</div></section>`;return title('Settings')+`<div class="settings-groups">${group('App',[['Discogs','Import und Synchronisierung','discogs']])}${group('System',[['Darstellung',appearance,'appearance'],['Modulverwaltung','Sichtbare Module auswählen','modules'],['Datensicherung & Import','JSON, Wiederherstellung','backup'],['App aktualisieren','Installierte Version '+APP_VERSION,'update']])}</div><p class="muted settings-footer">VinylLog ${APP_VERSION} · PWA<br><span ${preview?'':'id="settings-sync" role="status" aria-live="polite"'} data-status="${storageStatus==='Lokal gespeichert'?'saved':'error'}" class="settings-storage">${esc(storageStatus)}</span></p>`;}
 function previewSettings(main){main.innerHTML=vinylSettingsMarkup(true);}
 function vinylModulesPage(){return title('Settings')+`<div class="settings-groups settings-module-groups">${[['Platten','main'],['Library','library'],['Data','tools']].map(([label,group])=>`<section class="settings-group" aria-label="${label}"><h3>${label}</h3><div class="settings-list home-visibility-list">${state.order.filter(id=>modules[id]?.group===group).map(id=>{const m=modules[id],visible=!state.hidden.includes(id);return `<div class="settings-row home-visibility-row"><label class="module-switch-label" id="module-label-${esc(id)}" for="module-switch-${esc(id)}">${esc(m.name)}</label>${button(`<span class="home-switch-track" aria-hidden="true"><i></i></span>`,'hide:'+id,'module-switch',`id="module-switch-${esc(id)}" role="switch" aria-labelledby="module-label-${esc(id)}" aria-checked="${visible}" data-swipe-exclude`)}</div>`;}).join('')}</div></section>`).join('')}</div>`;}
@@ -1705,7 +1707,7 @@ function personalHistoryBeta(rows){const events=rows.flatMap(x=>(x.valueHistory|
 const statsBeforeBeta=statsPage;statsPage=function(){statsBeforeBeta();const rows=state.entries.items,d=manualValues46(rows),history=personalHistoryBeta(rows);main.insertAdjacentHTML('beforeend',`<section class="panel stack section-gap"><h3>Eigene Marktwertschätzungen</h3>${statRows39([['Bewertet',d.valued.length+' / '+rows.length],['Erfasster Wert',d.valued.length?euro46(d.sum):'–']])}${button('Bewertungen bearbeiten','beta-capture:value','secondary')}<small>Eigene Schätzungen, keine Discogs-Verkaufspreise. Verlauf nur für seit Beta ausdrücklich eingetragene Bewertungen; die Abdeckung kann sich ändern.</small>${history.length?`<details class="analysis-details46"><summary><strong>Persönlicher Wertverlauf</strong>${icon('chevron-down')}</summary><div class="stack analysis-body46">${historyChartBeta(history)}${history.slice(-90).reverse().map(v=>`<div class="record-meta-row"><span>${esc(v.label)} · ${v.n} bewertet</span><strong>${esc(euro46(v.sum))}</strong></div>`).join('')}</div></details>`:'<small>Noch keine persönlichen Verlaufsdaten.</small>'}</section>`);};
 function quantileBeta(sorted,q){if(!sorted.length)return null;const p=(sorted.length-1)*q,i=Math.floor(p);return Math.round(sorted[i]+(sorted[Math.min(i+1,sorted.length-1)]-sorted[i])*(p-i));}
 const purchaseBeforeBeta=purchasePage39;purchasePage39=function(){purchaseBeforeBeta();const rows=state.entries.items,all=rows.filter(x=>validAmount(x.price)),prices=all.map(x=>cents46(x.price)).sort((a,b)=>a-b),positive=prices.filter(v=>v>0),cost=prices.reduce((a,b)=>a+b,0),qty=all.reduce((a,x)=>a+recordFacts(x).qty,0),paired=all.filter(x=>recordFacts(x).qty>0&&!recordFacts(x).unknown),pairedCost=paired.reduce((a,x)=>a+cents46(x.price),0),pairedQty=paired.reduce((a,x)=>a+recordFacts(x).qty,0);const fmt=x=>{const f=recordFacts(x);return f.box?'Boxset':f.ep?'EP':f.single?'Single':f.isAlbum?'Album':recordFormatDisplay(x)||'Unbekannt';};const groups=(state.entries.groups||[]).map(g=>({label:g.name,n:groupMembers(g).filter(x=>validAmount(x.price)).reduce((a,x)=>a+cents46(x.price),0)}));main.insertAdjacentHTML('beforeend',`<section class="panel stack section-gap"><h3>Weitere Vinyl-Kennzahlen</h3>${statRows39([['Ø Vinyl-Kaufpreis ohne 0 €',positive.length?euro46(Math.round(cost/positive.length)):'–'],['Unteres Quartil',euro46(quantileBeta(prices,.25))],['Oberes Quartil',euro46(quantileBeta(prices,.75))],['Kosten je Vinylscheibe',pairedQty?euro46(Math.round(pairedCost/pairedQty)):'–']])}<small>Je Scheibe nur Exemplare mit erfasstem Preis und vollständiger Stückzahl (${paired.length} Veröffentlichungen).</small></section>${analysisSection46('Anschaffungskosten nach Format',bucket46(all,x=>[fmt(x)],x=>cents46(x.price)),euro46)}${analysisSection46('Anschaffungskosten nach Edition',bucket46(all,x=>[editionFacts34(x).numbered?'Nummeriert':editionFacts34(x).limited?'Limitiert':'Standard'],x=>cents46(x.price)),euro46)}${analysisSection46('Anschaffungskosten je Sammlung',groups,euro46,'Sammlungen können sich überschneiden; Summen nicht addierbar.')}`);};
-const detailBeta=detail;detail=function(p){detailBeta(p);const x=entry(p.id,p.entry);if(!x)return;if(p.id==='items'){const neighbors=p.neighborsBeta||[],n=neighbors.indexOf(p.entry);if(n>=0)main.querySelector('.record-head35')?.insertAdjacentHTML('beforebegin',`<small class="beta-neighbors b7-counter" aria-label="Platte ${n+1} von ${neighbors.length}">${n+1} / ${neighbors.length}</small>`);const market=`<section class="panel stack section-gap beta-personal-value"><h3>Discogs-Angebote</h3>${/^\d+$/.test(x.releaseId||'')?`<div id="beta-offer" role="status">${offerBeta(x.releaseId)}</div>${button('Discogs-Angebote live prüfen','beta-offer:'+x.releaseId,'secondary')}`:''}</section>`;main.insertAdjacentHTML('beforeend',market);}if(p.id==='wish'){main.insertAdjacentHTML('beforeend',`<section class="panel stack"><h3>Preisbeobachtung</h3>${statRows39([['Zielpreis',validAmount(x.targetPriceBeta)?money(priceNum(x.targetPriceBeta)):'–'],['Discogs Release-ID',x.watchReleaseBeta||'–']])}${button('Zielpreis & Pressung bearbeiten','beta-watch-edit:'+x.id,'secondary')}${/^\d+$/.test(x.watchReleaseBeta||'')?`<div id="beta-offer" role="status">${offerBeta(x.watchReleaseBeta,x.targetPriceBeta)}</div>${button('Aktuelles Angebot prüfen','beta-offer:'+x.watchReleaseBeta,'secondary')}`:''}<small>Live-Abfrage bei geöffneter App, keine Hintergrundüberwachung.</small></section>`);}if(p.id==='inventory')main.insertAdjacentHTML('beforeend',`<section class="panel stack"><h3>Gerätedaten</h3>${recordRows35([['Gerätetyp',x.deviceTypeBeta],['Seriennummer',x.serialBeta],['Kaufdatum',x.purchaseBeta],['Händler',x.dealerBeta],['Garantie bis',x.warrantyBeta],['Wartung',x.maintenanceBeta],['Tonabnehmer / Nadel',x.stylusBeta],['Spezifikationen',x.specBeta],['Zubehör',x.accessoriesBeta]])}${button('Gerätedaten bearbeiten','beta-equipment:'+x.id,'secondary')}</section>`);};
+const detailBeta=detail;detail=function(p){detailBeta(p);const x=entry(p.id,p.entry);if(!x)return;if(p.id==='items'){const neighbors=p.neighborsBeta||[],n=neighbors.indexOf(p.entry);if(n>=0)main.querySelector('.record-head35')?.insertAdjacentHTML('beforebegin',`<small class="beta-neighbors b7-counter" aria-label="Platte ${n+1} von ${neighbors.length}">${n+1} / ${neighbors.length}</small>`);const market=`<section class="panel stack section-gap beta-personal-value"><h3>Discogs-Angebote</h3>${/^\d+$/.test(x.releaseId||'')?`<div id="beta-offer" role="status">${offerBeta(x.releaseId)}</div>${button('Angebote suchen','beta-offer:'+x.releaseId,'secondary')}`:''}</section>`;main.insertAdjacentHTML('beforeend',market);}if(p.id==='wish'){main.insertAdjacentHTML('beforeend',`<section class="panel stack"><h3>Preisbeobachtung</h3>${statRows39([['Zielpreis',validAmount(x.targetPriceBeta)?money(priceNum(x.targetPriceBeta)):'–'],['Discogs Release-ID',x.watchReleaseBeta||'–']])}${button('Zielpreis & Pressung bearbeiten','beta-watch-edit:'+x.id,'secondary')}${/^\d+$/.test(x.watchReleaseBeta||'')?`<div id="beta-offer" role="status">${offerBeta(x.watchReleaseBeta,x.targetPriceBeta)}</div>${button('Aktuelles Angebot prüfen','beta-offer:'+x.watchReleaseBeta,'secondary')}`:''}<small>Live-Abfrage bei geöffneter App, keine Hintergrundüberwachung.</small></section>`);}if(p.id==='inventory')main.insertAdjacentHTML('beforeend',`<section class="panel stack"><h3>Gerätedaten</h3>${recordRows35([['Gerätetyp',x.deviceTypeBeta],['Seriennummer',x.serialBeta],['Kaufdatum',x.purchaseBeta],['Händler',x.dealerBeta],['Garantie bis',x.warrantyBeta],['Wartung',x.maintenanceBeta],['Tonabnehmer / Nadel',x.stylusBeta],['Spezifikationen',x.specBeta],['Zubehör',x.accessoriesBeta]])}${button('Gerätedaten bearbeiten','beta-equipment:'+x.id,'secondary')}</section>`);};
 function offerBeta(rid,target){const v=liveStats.get(String(rid));if(!fresh(v))return '<small>Kein aktueller Abruf.</small>';const label=validAmount(v.low)?formatAmount(v.low,v.currency):'–';return `<small>Discogs · niedrigstes Angebot: ${esc(label)} · Stand ${esc(dateText(v.at))}${v.currency==='EUR'&&validAmount(target)&&validAmount(v.low)?(priceNum(v.low)<=priceNum(target)?' · Zielpreis erreicht':' · Über Zielpreis'):''}. Kein Verkaufspreis.</small>`;}
 async function checkOfferBeta(rid){const out=$('#beta-offer'),epoch=credentialEpoch;if(!out||!/^\d+$/.test(rid)||!discogsToken)return toast('Discogs verbinden und gültige Release-ID angeben');out.textContent='Aktuelles Angebot wird geladen …';try{const d=await discogsRequest('/marketplace/stats/'+rid+'?curr_abbr=EUR',{foreground:true});if(epoch!==credentialEpoch||!out.isConnected)return;liveStats.set(rid,{low:d.lowest_price?.value,currency:d.lowest_price?.currency||'EUR',count:d.num_for_sale,epoch,at:Date.now()});const p=current(),x=entry(p.id,p.entry);out.innerHTML=offerBeta(rid,x?.targetPriceBeta);}catch(e){if(out.isConnected)out.textContent=e.message;}}
 function editFieldsBeta(x,fields,titleText){const old={...x};modal.innerHTML=`<form class="stack" id="beta-fields"><h3>${esc(titleText)}</h3>${fields.map(([k,l])=>`<label>${esc(l)}<input name="${k}" value="${esc(x[k]||'')}"></label>`).join('')}<button class="primary" type="submit">Speichern</button>${button('Abbrechen','modal-close','secondary')}</form>`;modal.showModal();$('#beta-fields').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target),values=Object.fromEntries(fields.map(([k])=>[k,String(fd.get(k)||'').trim()]));if(values.targetPriceBeta&&!validAmount(values.targetPriceBeta)||values.watchReleaseBeta&&!/^\d+$/.test(values.watchReleaseBeta))return toast('Preis oder Release-ID ungültig');Object.assign(x,values);if(!save()){for(const k of Object.keys(values))if(Object.hasOwn(old,k))x[k]=old[k];else delete x[k];return;}modal.close();render();});}
@@ -2155,7 +2157,7 @@ function b14DiscStatus(){const msg=b14DiscStatusText();return `<small class="b14
 function b14PaintDiscStatus(){const msg=b14DiscStatusText();for(const el of main.querySelectorAll('.b14-disc-status')){el.textContent=msg;el.title=msg;}}
 function b14SpotifyIcon(){return '<svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor" stroke="none"/><path d="M5.8 9.1c4.5-1.4 9.3-.9 13 1.5M7 12.7c3.6-1 7.5-.6 10.4 1.1M8.2 15.9c2.8-.7 5.6-.4 7.8.8" fill="none" stroke="var(--log-button-neutral)" stroke-width="1.65" stroke-linecap="round"/></svg>';}
 // Discogs brand mark from Simple Icons (https://plainicons.com/icons/simple-icons/discogs).
-function b17DiscIcon(){return '<svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1.742 11.982c0-5.668 4.61-10.278 10.276-10.278c1.824 0 3.537.48 5.025 1.317l.814-1.488A11.9 11.9 0 0 0 12.19.003h-.195C5.41.013.072 5.31 0 11.885V12a11.98 11.98 0 0 0 3.775 8.72l1.185-1.28a10.25 10.25 0 0 1-3.218-7.459zm18.62-8.577l-1.154 1.24a10.25 10.25 0 0 1 3.088 7.337c0 5.666-4.61 10.276-10.276 10.276c-1.783 0-3.46-.456-4.922-1.258l-.854 1.522A11.95 11.95 0 0 0 12 23.998c6.626 0 12.001-5.373 12.001-12a11.98 11.98 0 0 0-3.638-8.593m-18.4 8.577a10.03 10.03 0 0 0 3.146 7.295l1.18-1.276a8.3 8.3 0 0 1-2.586-6.019c0-4.586 3.73-8.315 8.315-8.315c1.483 0 2.875.391 4.082 1.075l.835-1.526a10 10 0 0 0-4.917-1.289C6.475 1.925 1.963 6.437 1.963 11.982m18.37 0c0 4.586-3.73 8.315-8.315 8.315a8.3 8.3 0 0 1-3.962-1.005l-.852 1.516a10 10 0 0 0 4.814 1.229c5.543 0 10.055-4.512 10.055-10.055c0-2.808-1.157-5.347-3.016-7.173l-1.183 1.274a8.28 8.28 0 0 1 2.46 5.899m-1.948 0a6.37 6.37 0 0 1-6.365 6.364a6.3 6.3 0 0 1-3.006-.756l-.848 1.507a8.04 8.04 0 0 0 3.854.977c4.464 0 8.095-3.63 8.095-8.094a8.07 8.07 0 0 0-2.39-5.738l-1.179 1.267a6.36 6.36 0 0 1 1.839 4.473m-14.459 0c0 2.301.967 4.382 2.515 5.858l1.173-1.27a6.34 6.34 0 0 1-1.96-4.588a6.37 6.37 0 0 1 6.364-6.364a6.3 6.3 0 0 1 3.144.835l.83-1.517a8.06 8.06 0 0 0-3.974-1.048c-4.461 0-8.092 3.63-8.092 8.094m12.53 0a4.44 4.44 0 0 1-4.438 4.437a4.4 4.4 0 0 1-2.061-.509l-.835 1.488a6.1 6.1 0 0 0 2.896.727a6.15 6.15 0 0 0 6.143-6.143a6.12 6.12 0 0 0-1.768-4.308l-1.162 1.25a4.43 4.43 0 0 1 1.224 3.058m-10.581 0a6.12 6.12 0 0 0 1.888 4.425l1.157-1.25l.014.014a4.42 4.42 0 0 1-1.355-3.187a4.436 4.436 0 0 1 4.437-4.437a4.4 4.4 0 0 1 2.217.598l.82-1.498a6.1 6.1 0 0 0-3.037-.806c-3.384-.005-6.141 2.753-6.141 6.141m6.68 0a.538.538 0 0 1-1.074 0a.537.537 0 1 1 1.075 0m-3.94 0a3.4 3.4 0 1 1 6.801 0a3.4 3.4 0 0 1-6.8 0m.149 0a3.256 3.256 0 0 0 3.252 3.252a3.255 3.255 0 0 0 3.254-3.252a3.253 3.253 0 1 0-6.506 0"/></svg>';}
+function b17DiscIcon(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="12" r="2"/><path d="M5 19l4-4M15 9l4-4"/></svg>';}
 function b17DiscButton(x){const href=b17DiscHref(x),cls='secondary b5-random-button b17-discogs-button';return href?`<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="Auf Discogs öffnen">${b17DiscIcon()}</a>`:`<button disabled class="${cls}" aria-label="Auf Discogs öffnen">${b17DiscIcon()}</button>`;}
 function b18SpotifyButton(x){return x?.name&&b13SpArtist(x)?`<a class="secondary b5-random-button b14-spotify-button" href="${esc(b13SpFallback(x))}" data-spotify13="${esc(JSON.stringify({name:x.name,artist:b13SpArtist(x),originalYear:x.originalYear||x.year||''}))}" target="_blank" rel="noopener noreferrer" aria-label="Auf Spotify öffnen">${b14SpotifyIcon()}</a>`:`<button disabled class="secondary b5-random-button b14-spotify-button" aria-label="Auf Spotify öffnen">${b14SpotifyIcon()}</button>`;}
 function b18OwnActions(x,busy){return b17DiscButton(x)+b18SpotifyButton(x)+button(icon('refresh-cw'),'random43-pick','primary b5-random-button b14-random-button',`aria-label="Zufällige Platte auswählen" ${busy?'disabled aria-busy="true"':''}`);}
@@ -2697,7 +2699,7 @@ navigate=function(t){
  const f=getFrame24(t);rememberTab24();tab=t;
  stack=f?f.stack.slice():t==='main'?[rootRecords24()]:[];
  resetList();if(f){search=f.search;filter=f.filter;coverGrid=f.coverGrid;navRestore24=f;}
- else if(t==='main')navFocus24=true;
+ else if(t==='main')navFocus24=false;
  render(true);
 };
 const oldOpen24=openModule;
@@ -2902,15 +2904,177 @@ const scrollMarker25=document.createElement('span');scrollMarker25.id='scroll-ma
 let scrollTimer25=0;
 function showScroll25(){
  const r=main.getBoundingClientRect(),total=main.scrollHeight,visible=main.clientHeight;if(total<=visible+2||r.height<20||recoveryBeta||returnActive34()){scrollMarker25.classList.remove('active');return;}
- const rail=document.querySelector('#vl-alpha-rail:not([hidden])'),right=rail&&rail.getBoundingClientRect().width>0?rail.getBoundingClientRect().left-3:r.right-3;
- const h=Math.min(r.height-4,Math.max(20,(r.height-4)*visible/total)),y=r.top+2+(r.height-4-h)*main.scrollTop/(total-visible);
- Object.assign(scrollMarker25.style,{left:(right-3)+'px',top:y+'px',height:h+'px'});scrollMarker25.classList.add('active');clearTimeout(scrollTimer25);scrollTimer25=setTimeout(()=>scrollMarker25.classList.remove('active'),850);
+ const right=Math.min(r.right,document.documentElement.clientWidth)-2;
+ const h=Math.min(80,r.height-4,Math.max(22,(r.height-4)*visible/total)),y=r.top+2+(r.height-4-h)*main.scrollTop/(total-visible);
+ Object.assign(scrollMarker25.style,{left:(right-3)+'px',top:y+'px',height:h+'px'});scrollMarker25.classList.add('active');clearTimeout(scrollTimer25);scrollTimer25=setTimeout(()=>scrollMarker25.classList.remove('active'),1500);
 }
 main.addEventListener('scroll',showScroll25,{passive:true});
 window.addEventListener('resize',()=>scrollMarker25.classList.remove('active'));
 const render25=render;render=function(reset=false){
  const r=render25(reset);if(!recoveryBeta){arrange25();const k=viewKey25();if(k==='view:wish'){const sel=$('#b11-wish-filter');if(sel&&!sel.querySelector('[value=open25]')){sel.insertAdjacentHTML('beforeend','<option value="open25">Offen</option><option value="done25">Gekauft</option>');sel.value=current()?.wishFilter11||'all';}}}return r;
 };
+
+// Beta 26: preserve existing records, presentation and navigation; shared refinements.
+Object.assign(paths,{
+ 'app-update26':'<path d="M7 17H5a4 4 0 0 1-.4-8A7 7 0 0 1 18 7a5 5 0 0 1 1 10h-2M12 9v12m-4-4 4 4 4-4"/>',
+ 'trend26':'<path d="M3 3v18h18M5 15l4-5 4 3 6-7"/>',
+ 'receipt26':'<path d="M5 3l2 2 2-2 2 2 2-2 2 2 2-2 2 2v16l-2-2-2 2-2-2-2 2-2-2-2 2-2-2V3M8 9h8m-8 4h8m-8 4h4"/>',
+ 'pin-map26':'<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/>',
+ 'stock26':'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4M7 14h10m-10 4h6"/>',
+ 'turntable26':'<rect x="2.5" y="4" width="19" height="16" rx="2"/><circle cx="9.5" cy="12" r="4.7"/><circle cx="9.5" cy="12" r="1"/><path d="m18 7-3 6 1 4"/>',
+ 'discography26':'<circle cx="9" cy="14" r="7"/><circle cx="9" cy="14" r="2"/><path d="M12 3a8 8 0 0 1 9 10"/>',
+ 'shuffle26':'<path d="M3 6h3c4 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 4-4 5-6m3-4c1-1 2-2 4-2h3m-4-4 4 4-4 4"/>',
+ 'bookmark26':'<path d="M6 3h12v18l-6-4-6 4z"/>',
+ 'wallet26':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 8h18m-6 4h6v4h-6z"/>',
+ 'fingerprint26':'<path d="M4 13V9a8 8 0 0 1 16 0v5M7 17V9a5 5 0 0 1 10 0v8M10 20V9a2 2 0 0 1 4 0v11M4 16v2m16-2v2"/>',
+ 'person26':'<circle cx="12" cy="7" r="4"/><path d="M3 21v-2a7 7 0 0 1 7-7h4a7 7 0 0 1 7 7v2z"/>',
+ 'notebook26':'<rect x="6" y="3" width="14" height="18" rx="2"/><path d="M4 7h4m-4 5h4m-4 5h4m3-9h6m-6 4h6m-6 4h4"/>',
+ 'tag26':'<path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1"/>',
+ 'star26':'<path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',
+ 'clock26':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',
+ 'smart26':'<path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="var(--log-card)"/><circle cx="16" cy="12" r="2" fill="var(--log-card)"/><circle cx="10" cy="18" r="2" fill="var(--log-card)"/>',
+ 'heat26':'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+ 'recap26':'<path d="M5 3h10l4 4v14H5zM15 3v5h4M8 17l3-4 3 2 3-5"/>',
+ 'rediscover26':'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M10 7v6m-3-3h6"/>',
+ 'rating26':'<path d="M3 5h18M3 12h18M3 19h18M6 3v4m11 3v4m-8 3v4"/>',
+ 'capture26':'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM8 12l2 2 5-5m-7 9h8"/>',
+ 'edition26':'<path d="M6 3h12v10l-6 8-6-8zM9 8h6m-6 4h6"/>'
+});
+const moduleIcons26={stats:'trend26',purchaseCosts:'receipt26',shops21:'pin-map26',overview:'stock26',inventory:'turntable26',artists43:'discography26',random43:'shuffle26',wish:'bookmark26',ratingsB2:'star26',smart43:'smart26',unplayed43:'clock26',rediscover43:'rediscover26',heatmap45:'heat26',habits45:'rating26',recap45:'recap26',totalCapture:'edition26',weightCapture:'weight-scale',numberCapture:'hash'};
+for(const [id,ic] of Object.entries(moduleIcons26))if(modules[id])modules[id].icon=ic;
+for(const [k,ic] of Object.entries({purchase20:'wallet26',features:'fingerprint26',personal:'person26',notes:'notebook26',musicRating:'star26',liveOffer:'tag26',edition:'edition26'}))RECORD_LABELS35[k][1]=ic;
+const groups26=b2Groups;b2Groups=function(m){return groups26(m).map(([k,l,i])=>[k,l,({purchaseCosts:{prices:'receipt26',distribution:'pie',timeline:'calendar',metrics:'hash',capture:'capture26'},ratingsB2:{distribution:'pie',best:'star26',artists:'discography26',genres:'rating26',decades:'calendar',listening:'headphones',missing:'capture26'}}[m]||{})[k]||i]);};
+const quick26=quickTargets51;quickTargets51=function(s=state){return quick26(s).map(t=>({...t,icon:moduleIcons26[t.key]||moduleIcons26[t.module]||t.icon}));};
+
+// Seven compatible palette families; existing Studio/Archive values are unchanged.
+const palette26={
+ midnight:{name:'Midnight Blue',normal:['#536F9B','#477E88','#8192A6','#78968E','#827890'],pastel:['#ADBEDA','#94C4CA','#C0CDD7','#A9C6BA','#C5B7D1']},
+ forest:{name:'Forest & Brass',normal:['#57765F','#A58B5B','#899673','#8D8E83','#9B7761'],pastel:['#A7C6A7','#D3BE8F','#BFCBA4','#CAC9BE','#D2B29D']},
+ terracotta:{name:'Terracotta',normal:['#AA7661','#B29A65','#B9AE91','#828962','#728C97'],pastel:['#DCA998','#D8C498','#E0D3B4','#B8C09A','#ACCAD3']},
+ nordic:{name:'Nordic Slate',normal:['#72818D','#989FA4','#879C93','#8096B2','#A68C99'],pastel:['#B0C0CE','#D0D5D9','#BDD1C6','#B1C6E0','#D4B8C5']},
+ burgundy:{name:'Burgundy & Copper',normal:['#925B6C','#AA8062','#77647F','#B68E97','#53818A'],pastel:['#CF9CAF','#D4B198','#BDA9C8','#DFBECA','#99C1C9']}
+};
+Object.assign(vinylPalettes,palette26);
+for(const [id,p] of Object.entries(palette26))B4_CHART_COLORS[id]={normal:p.normal,pastel:p.pastel};
+function rgb26(h){return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16))}
+function hex26(a){return '#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('')}
+function lum26(h){return rgb26(h).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0)}
+const oldCat26=categoryColorBeta;
+categoryColorBeta=function(key){
+ const base=oldCat26(key),p=palette26[paletteKey()];if(!p||!/^#[0-9a-f]{6}$/i.test(base))return base;
+ const id=categoryAliasB2(key),idx=[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0)%5,chosen=p[paletteStyle()][idx];
+ const light=document.documentElement.dataset.theme==='light';let col=rgb26(base).map((v,i)=>.55*v+.45*rgb26(chosen)[i]);let out=hex26(col);
+ // Keep icons legible in light/gray/dark without affecting status or media colors.
+ for(let i=0;i<18;i++){const bg=light?1:.018,r=(Math.max(lum26(out),bg)+.05)/(Math.min(lum26(out),bg)+.05);if(r>=3.2)break;col=col.map(v=>light?v*.92:v+(255-v)*.09);out=hex26(col)}
+ return out;
+};
+const theme26=theme;theme=function(){theme26();if(palette26[paletteKey()])document.documentElement.style.setProperty('--accent-on',lum26(state.accent)>.37?'#171719':'#ffffff');};
+const choosePalette26=choosePalette;choosePalette=function(id){if(!Object.hasOwn(vinylPalettes,id))return;const old=state.palette,ac=state.accent;state.palette=id;state.accent=colorsForPalette()[0];if(!save()){state.palette=old;state.accent=ac;return;}const y=main.scrollTop;render();main.scrollTop=y;};
+choosePaletteStyle=function(id){if(!['normal','pastel'].includes(id))return;const old=state.paletteStyle,ac=state.accent;state.paletteStyle=id;state.accent=colorsForPalette()[0];if(!save()){state.paletteStyle=old;state.accent=ac;return;}const y=main.scrollTop;render();main.scrollTop=y;};
+const appearance26=settingPage;settingPage=function(p){
+ appearance26(p);if(p.id!=='appearance')return;
+ const panel=main.querySelector('.logapp-appearance');if(!panel)return;
+ const titleEl=main.querySelector('header h1');if(titleEl)titleEl.textContent='Darstellung';
+ // Keep existing nodes and event listeners (including native input controls).
+ const kids=[...panel.children],blocks={},names=['Erscheinungsbild','Farbgestaltung','Ansichten','Startbildschirm','Wischgesten','Weitere Einstellungen'];
+ const section=(name)=>{const n=document.createElement('section');n.className='panel appearance-card26 stack';n.innerHTML='<h3>'+esc(name)+'</h3>';blocks[name]=n;return n};
+ names.forEach(section);let type=names[0];
+ for(const el of kids){
+  const txt=el.textContent.trim();
+  if(el.matches('h2,.appearance-divider'))continue;
+  if(el.matches('h3')&&/Farbgestaltung/i.test(txt)){type=names[1];continue}
+  if(el.matches('h3')&&/Hell \/ Grau/i.test(txt)){type=names[0];continue}
+  if(el.matches('h3')&&/Start|Splash/i.test(txt)){type=names[3];continue}
+  if(el.matches('h3')&&/Wisch/i.test(txt)){type=names[4];continue}
+  if(el.matches('[data-act^="settings:"]')&&/Dashboard|Plattenkartei|Bestand|Analyse/.test(txt)){blocks[names[2]].append(el);continue}
+  if(el.querySelector('#beta-random-recent')||el.id==='beta-random-recent'){blocks[names[5]].append(el);continue}
+  if(el.matches('.theme-options'))type=names[0];else if(el.matches('.palette-options,.palette-style-row'))type=names[1];
+  if(el.matches('.palette-options'))el.classList.add('palettes26');
+  if(el.matches('.theme-options'))for(const b of el.querySelectorAll('button')){const k=b.dataset.act?.split(':')[1];if(k)b.insertAdjacentHTML('afterbegin','<span aria-hidden="true" class="theme-preview26 '+esc(k)+'"><i></i><i></i></span>');}
+  blocks[type].append(el);
+ }
+ panel.classList.add('appearance-wrap26');panel.replaceChildren(...names.map(x=>blocks[x]).filter(x=>x.children.length>1));
+};
+
+// Collection: two header actions; compact, accurate count integrated in search row.
+function count26(){
+ const p=current(),count=$('#beta-result-count'),bar=main.querySelector('.b5-record-search');if(p?.type!=='list'||p.id!=='items'||!bar||!count)return;
+ const active=filter!=='Alle'||!!search.trim()||Object.values(cleanFilters43(p.filters43)).some(Boolean);
+ const alphabetical=['artist','artist-desc','title','title-desc'].includes(currentRecordSort());
+ let el=bar.querySelector('.result-count26');if(!el){el=document.createElement('small');el.className='result-count26';el.setAttribute('role','status');bar.append(el)}
+ const n=filteredRows43().length;el.hidden=!active&&alphabetical;el.textContent=active?n+(n===1?' Treffer':' Treffer'):n+(n===1?' Platte':' Platten');
+ count.querySelector('small')?.setAttribute('hidden','');count.hidden=!active;count.querySelector('[data-act="beta-clear-filters"]')?.toggleAttribute('hidden',!active);
+ const h=main.querySelector(':scope > header .b5-head-actions');
+ if(h&&tab==='main'&&!p.scope&&!p.scope43&&!p.metric&&typeof p.genreKey!=='string'){h.querySelector('[data-act="module:scan"]')?.remove();const add=h.querySelector('[data-act="new"]');if(add)h.append(add)}
+}
+const results26=results;results=function(){const r=results26();count26();return r};
+
+// Keep loaded thumbnails visible while a matching high-resolution cover decodes.
+const readyCovers26=new Set(),pendingCovers26=new Map();
+document.addEventListener('load',ev=>{const im=ev.target;if(im instanceof HTMLImageElement&&im.closest('.record-cover,.record-head35')&&im.naturalWidth){readyCovers26.add(im.src);if(readyCovers26.size>96)readyCovers26.delete(readyCovers26.values().next().value)}},true);
+function preloadCover26(url){if(pendingCovers26.has(url))return pendingCovers26.get(url);const pr=new Promise((resolve,reject)=>{const im=new Image();im.referrerPolicy='no-referrer';im.onload=()=>{const done=()=>{readyCovers26.add(url);if(readyCovers26.size>96)readyCovers26.delete(readyCovers26.values().next().value);resolve(url)};if(im.decode)im.decode().then(done,done);else done()};im.onerror=reject;im.src=url});pendingCovers26.set(url,pr);pr.then(()=>pendingCovers26.delete(url),()=>pendingCovers26.delete(url));return pr;}
+function detailCover26(){const p=current(),x=p?.type==='detail'&&['items','wish'].includes(p.id)?entry(p.id,p.entry):null,im=main.querySelector('.record-head35 img.album-cover');if(!x||!im||!remoteCover(x.photo)||!remoteCover(x.coverThumb)||x.coverThumbFor!==x.photo||x.coverThumb===x.photo||readyCovers26.has(x.photo)||!readyCovers26.has(x.coverThumb))return;
+ const full=x.photo,thumb=x.coverThumb;im.src=thumb;im.setAttribute('fetchpriority','high');preloadCover26(full).then(()=>{if(im.isConnected&&current()?.entry===x.id&&entry(p.id,x.id)?.photo===full)im.src=full},()=>{});
+ // Only two neighboring thumbnails, never metadata calls, and no work on data saver.
+ if(!navigator.connection?.saveData)for(const id of [p.neighborsBeta?.[p.neighborsBeta.indexOf(x.id)-1],p.neighborsBeta?.[p.neighborsBeta.indexOf(x.id)+1]]){const near=entry(p.id,id);const t=near?.coverThumb;if(remoteCover(t)&&near.coverThumbFor===near.photo&&!readyCovers26.has(t))preloadCover26(t).catch(()=>{})}
+}
+
+// Discogs marketplace: only real live data, attribution next to the returned data.
+const prevOffer26=offerBeta;offerBeta=function(rid,target){if(current()?.id==='wish'||target!==undefined)return prevOffer26(rid,target);const v=liveStats.get(String(rid)),ok=fresh(v);if(!ok)return '<small class="offer-idle26">Noch nicht abgerufen.</small>';
+ const low=validAmount(v.low)?formatAmount(v.low,v.currency):'–';return '<div class="b9-offer-values">'+[['Niedrigstes',low],['Median','–'],['Höchstes','–']].map(([l,x])=>'<div><small>'+l+'</small><strong>'+esc(x)+'</strong></div>').join('')+'</div><div class="offer-meta26"><small>Stand: '+esc(dateText(v.at))+'</small><a class="source24" href="https://www.discogs.com/sell/release/'+encodeURIComponent(rid)+'" target="_blank" rel="noopener noreferrer">Data provided by Discogs.</a></div>';
+};
+const checkOffer26=checkOfferBeta;checkOfferBeta=async function(rid){if(current()?.id!=='items')return checkOffer26(rid);const out=$('#beta-offer'),epoch=credentialEpoch;if(!out||!/^\d+$/.test(rid)||!discogsToken)return toast('Discogs verbinden und gültige Release-ID angeben');
+ const existing=out.innerHTML,btn=main.querySelector('[data-act="beta-offer:'+rid+'"]');if(btn?.disabled)return;if(btn)btn.disabled=true;
+ const status=document.createElement('small');status.className='offer-status26';status.textContent='Angebote werden gesucht …';out.append(status);
+ try{const d=await discogsRequest('/marketplace/stats/'+rid+'?curr_abbr=EUR',{foreground:true});if(epoch!==credentialEpoch||!out.isConnected)return;liveStats.set(rid,{low:d.lowest_price?.value,currency:d.lowest_price?.currency||'EUR',count:d.num_for_sale,epoch,at:Date.now()});out.innerHTML=offerBeta(rid);}
+ catch(e){if(out.isConnected){out.innerHTML=existing;const err=document.createElement('small');err.className='offer-status26';err.textContent=e.message;out.append(err)}}
+ finally{if(btn?.isConnected)btn.disabled=false}
+};
+
+// Equipment total preference affects only the purchase overview.
+const purchase26=purchasePage39;purchasePage39=function(){purchase26();const hero=main.querySelector('.b2-finance-hero');if(!hero)return;const included=state.includeEquipment26!==false,p=priceStats39(state.entries.items);const val=hero.querySelector('.total-cost39'),label=hero.querySelector(':scope>small');
+ if(!included){if(label)label.textContent='Vinyl-Investition';if(val)val.textContent=p.known?euro46(p.sum):'–';for(const el of hero.querySelectorAll(':scope > .record-meta-row,:scope > .b2-spend-bar'))el.remove();const stat=hero.querySelector('.record-meta-row');if(stat)stat.parentElement.remove()}
+ hero.append(Object.assign(document.createElement('div'),{className:'equipment-switch26',innerHTML:button('<span class="grow">Equipment einbeziehen</span><span class="home-switch-track" aria-hidden="true"><i></i></span>','equipment-total26','setting-row','role="switch" aria-checked="'+included+'" data-swipe-exclude')}));
+};
+
+// Purchase places: same statistics and drill-down, compact cards, shared ring and saved orders.
+const SHOP_REGIONS26={'shopBlocks26':['channels','filters','summary','chart','shops'],'shopChannels26':['online','local','unknown'],'shopStats26':['count','sum','avg','known']};
+const shopsIds26=(s=state)=>[...new Set(s.entries.items.map(x=>'place:'+encodeURIComponent(key21(x.acquisitionSource))))];
+const layout26=layoutDefaults;layoutDefaults=function(r){return SHOP_REGIONS26[r]||(r==='shopList26'?shopsIds26():layout26(r));};
+function restore26(s,old=s.tileLayouts){s.tileLayouts??={};for(const r of [...Object.keys(SHOP_REGIONS26),'shopList26'])if(Array.isArray(old?.[r]))s.tileLayouts[r]=mergeOrder(old[r],r==='shopList26'?shopsIds26(s):SHOP_REGIONS26[r]);if(typeof s.includeEquipment26!=='boolean')delete s.includeEquipment26;if(!Object.hasOwn(vinylPalettes,s.palette))s.palette='studio';return s;}
+restore26(state,initialStoredLayoutsB6);
+const import26=safeImport;safeImport=function(raw){return restore26(import26(raw),JSON.parse(raw)?.data?.tileLayouts)};
+function shopOrder26(region,defs){const map=new Map(defs.map(x=>[x[0],x[1]]));return savedTileOrder(region).filter(k=>map.has(k)).map(k=>map.get(k)).join('')}
+function shopCard26(id,label,content,cls=''){return '<section class="panel stack shop-block26 '+cls+'" '+tileAttrs(id,label)+'>'+content+'</section>'}
+const previousShops26=shopsPage21;shopsPage21=function(p){if(p.shop!==undefined)return previousShops26(p);
+ const all=state.entries.items,channels=[['all','Alle'],['online','Online'],['local','Vor Ort'],['unknown','Ohne Kaufort']],channel=p.channel||'all',rows=all.filter(x=>channel==='all'||channel21(x)===channel),d=stats21(rows),cash=v=>v==null?'–':money(v/100);
+ const select=(k,label,options)=>'<label>'+label+'<select data-sort21="'+k+'">'+options.map(([v,l])=>'<option value="'+v+'" '+((p[k]|| (k==='channel'?'all':'count'))===v?'selected':'')+'>'+l+'</option>').join('')+'</select></label>';
+ const groups=new Map();for(const x of rows){const k=key21(x.acquisitionSource);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)}
+ const shops=[...groups].map(([key,list])=>({key,id:'place:'+encodeURIComponent(key),name:clean21(list[0].acquisitionSource)||'Ohne Kaufort',...stats21(list)}));const sort=p.sort||'count';
+ const ordered=shops.slice().sort((a,b)=>(sort==='name'?0:sort==='manual'?savedTileOrder('shopList26').indexOf(a.id)-savedTileOrder('shopList26').indexOf(b.id):((b.known||sort==='count'?b[sort]:-1)-(a.known||sort==='count'?a[sort]:-1)))||a.name.localeCompare(b.name,'de-AT'));
+ const channelBox=shopCard26('channels','Kaufart','<h3>Kaufart</h3><div class="stack" data-layout-region="shopChannels26">'+shopOrder26('shopChannels26',channels.slice(1).map(([v,l])=>{const n=all.filter(x=>channel21(x)===v).length,pct=all.length?n/all.length*100:0;return [v,'<div class="shop-stat26" '+tileAttrs(v,l)+'><div class="row"><span class="grow">'+l+'</span><strong>'+n+' · '+Math.round(pct)+' %</strong></div><div class="shop-progress26"><i style="width:'+pct+'%;background:'+categoryColorBeta(['online','local','unknown'].indexOf(v)===0?'scan':v==='local'?'purchaseCosts':'overview')+'"></i></div></div>']}))+'</div>');
+ const filters=shopCard26('filters','Filter und Sortierung','<div class="chips21">'+select('channel','Kaufart',channels)+select('sort','Sortieren nach',[['count','Anzahl'],['name','Name'],['sum','Ausgaben'],['avg','Ø Kaufpreis'],['manual','Manuell']])+'</div>');
+ const summary=shopCard26('summary','Übersicht','<div class="shop-stat-grid26" data-layout-region="shopStats26">'+shopOrder26('shopStats26',[['count','Platten',String(d.count)],['sum','Ausgaben',d.known?cash(d.sum):'–'],['avg','Ø Kaufpreis',cash(d.avg)],['known','Mit Preis',String(d.known)]].map(([id,l,v])=>[id,'<div class="shop-stat26" '+tileAttrs(id,l)+'><small>'+l+'</small><strong>'+esc(v)+'</strong></div>']))+'</div>');
+ const chartOrder=shops.slice().sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'de-AT')),colors=chartColorsB4(),top=chartOrder.slice(0,5),more=chartOrder.slice(5);
+ const chartGroups=top.map((s,i)=>({id:s.id,label:s.name,n:s.count,color:s.key?colors[i]:'var(--log-text-secondary)',act:'shop-select26:'+encodeURIComponent(s.id)}));
+ if(more.length)chartGroups.push({id:'extra26',label:'Weitere Kauforte',n:more.reduce((a,s)=>a+s.count,0),color:'var(--log-text-secondary)',act:'shop-select26:extra26'});
+ const selected=chartGroups.find(g=>g.id===p.shopSelected26),ring=distributionRing(chartGroups,rows.length,selected?.id??null,selected?.label||'Kauforte',String(selected?.n??rows.length),selected?'Platten':'Platten','Kaufortverteilung','shop26');
+ const chart=shopCard26('chart','Kaufortverteilung','<h3>Kaufortverteilung</h3>'+ (ring||'<small>Keine passenden Käufe</small>')+chartGroups.map(g=>distributionLegendRow(g,rows.length,selected?.id===g.id)).join('')+(selected?.id==='extra26'?more.map(s=>button(esc(s.name)+' · '+s.count,'shop-open26:'+encodeURIComponent(s.id),'secondary')).join(''):selected?button('Platten anzeigen','shop-open26:'+encodeURIComponent(selected.id),'secondary'):''));
+ const cards=ordered.map((s,i)=>'<button class="shop21 shop-entry26" data-shop21="'+i+'" '+(sort==='manual'?tileAttrs(s.id,s.name):'')+'><span class="grow"><strong>'+esc(s.name)+' ('+s.count+')</strong><small>'+(s.known?esc(cash(s.sum))+' · Ø '+esc(cash(s.avg)):'Kein Preis erfasst')+'</small></span>'+icon('chevron-right')+'</button>').join('');
+ const shopList=shopCard26('shops','Kauforte','<h3>Kauforte</h3><div class="stack shop-list26" '+(sort==='manual'?'data-layout-region="shopList26"':'')+'>'+cards+(rows.length?'':'<p>Keine passenden Käufe</p>')+'</div>');
+ main.innerHTML=title('Kauforte')+'<div class="stack shop-layout26" data-layout-region="shopBlocks26">'+shopOrder26('shopBlocks26',[['channels',channelBox],['filters',filters],['summary',summary],['chart',chart],['shops',shopList]])+'</div>'+back();
+ main.querySelectorAll('[data-sort21]').forEach(x=>x.onchange=()=>{p[x.dataset.sort21]=x.value;p.shopSelected26=null;const y=main.scrollTop;render();main.scrollTop=y});
+ main.querySelectorAll('[data-shop21]').forEach(el=>el.onclick=()=>{const s=ordered[+el.dataset.shop21];push({...p,shop:s.key,shopName:s.name})});
+};
+const act26=act;act=async function(a){const p=current();if(a==='equipment-total26'&&p?.id==='purchaseCosts'){const prev=state.includeEquipment26;state.includeEquipment26=prev===false;if(!save()){state.includeEquipment26=prev;return;}const y=main.scrollTop;render();main.scrollTop=y;return}
+ if(a==='shop26-reset'||a.startsWith('shop-select26:')){if(p?.id==='shops21'){const id=a==='shop26-reset'?null:decodeURIComponent(a.slice('shop-select26:'.length));p.shopSelected26=p.shopSelected26===id?null:id;const y=main.scrollTop;render();main.scrollTop=y;}return}
+ if(a.startsWith('shop-open26:')&&p?.id==='shops21'){const id=decodeURIComponent(a.slice('shop-open26:'.length));const key=decodeURIComponent(id.slice('place:'.length));const x=state.entries.items.find(x=>key21(x.acquisitionSource)===key);if(x)push({...p,shop:key,shopName:clean21(x.acquisitionSource)||'Ohne Kaufort'});return}
+ return act26(a);
+};
+const context26=context;context=function(el,hold=false,defer=false){if(el?.parentElement?.dataset.layoutRegion?.startsWith('shop'))return null;return context26(el,hold,defer)};
+let lastScrollRoute26='';
+const render26=render;render=function(reset=false){const r=render26(reset);if(!recoveryBeta){count26();detailCover26();const key=tab+'/'+stack.map(p=>[p.id,p.entry,p.scope,p.shop,p.randomKind12].join(':')).join('/');if(key!==lastScrollRoute26){lastScrollRoute26=key;requestAnimationFrame(()=>showScroll25());}}
+ return r;};
 
 const startup=minimumStartupDisplay();if(document.getElementById('startup-splash'))document.getElementById('shell').setAttribute('inert','');try{render(true);startup.promise.then(()=>finishStartupSplash());}catch(e){startup.cancel();finishStartupSplash(true);throw e;}
 

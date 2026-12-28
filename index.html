@@ -1,4 +1,4 @@
-<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com https://accounts.spotify.com https://api.spotify.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-beta.25"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
+<!doctype html><html lang="de-AT" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.discogs.com https://accounts.spotify.com https://api.spotify.com; object-src 'none'; base-uri 'self'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VinylLog"><meta name="vinyllog-build" content="0.1.0-beta.26"><title>VinylLog</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><style>/* LogApp Farbpalettenstandard 1.0 – ausschließlich Farbvariablen. */
 :root[data-theme="light"] {
   --log-background: #F2F2F7;
   --log-card: #FFFFFF;
@@ -1151,4 +1151,63 @@ dialog.editing22 #edition-details23[hidden]{display:none}
 #shell #main #results .vinyl-card:has(>.b5-favorite-indicator)>.open .copy{padding-right:26px}
 #shell #main .entry-grid25>.artist-card46{min-width:0;min-height:100px;align-items:flex-start;height:auto;white-space:normal}
 #shell #main .entry-grid25>.artist-card46 .grow{min-width:0;overflow-wrap:anywhere}
+/* Beta 26. Distinguish real controls from content tiles. */
+#shell #main :is(.scan-photo,.scan-action,.scan-submit,.vl-search-field,.dashboard-search-field,.theme-choice,.palette-style-row button,.palette-choice,.b2-search-scope button,.b5-filter-row button,.photo-action),#modal :is(button.primary,button.secondary){border-radius:999px}
+#shell #main .scan-photo{border-radius:999px!important}
+#shell #main .weight-line23{height:54px;min-height:54px}
+#shell #main .weight-main23{min-height:54px}
+#shell #main .info23{font-size:14px}
+#shell #main .info23::before{inset:12px}
+#scroll-marker25{width:3px;z-index:11}
+#scroll-marker25.active{opacity:.55}
+#vl-alpha-rail{right:7px}
+#vl-alpha-bubble{right:35px}
+#vl-scroll-top{top:calc(env(safe-area-inset-top,0px) + 18px);width:46px;height:35px;min-height:35px;z-index:12;backdrop-filter:none;background:color-mix(in srgb,var(--log-card) 85%,transparent)}
+#vl-scroll-top svg{width:22px;height:22px}
+#nav .nav-marker26{position:absolute;background:var(--log-button-neutral);pointer-events:none;border-radius:14px;z-index:0;will-change:transform}
+#nav.nav-anim26 button{position:relative;z-index:1;background:transparent!important;color:color-mix(in srgb,var(--log-text-secondary),var(--log-text) calc(var(--nav-progress26,0) * 100%));transition:none}
+#nav.nav-anim26 button.active{background:transparent!important}
+#shell #main .b5-record-search{display:flex;align-items:center;gap:8px;min-width:0}
+#shell #main .b5-record-search .vl-search-field{flex:1;min-width:0}
+#shell #main .result-count26{white-space:nowrap;font-size:12px;color:var(--log-text-secondary);flex:none;font-variant-numeric:tabular-nums}
+#shell #main .result-count26[hidden],#shell #main #beta-result-count[hidden],#shell #main #beta-result-count small[hidden]{display:none!important}
+#shell #main #beta-result-count{justify-content:flex-end;margin:0}
+#shell #main .b5-head-actions{gap:7px}
+#shell #main :is(.b12-disc-page,.b12-own) .b11-random-preview .random-card46{gap:6px;line-height:1.28}
+#shell #main :is(.b12-disc-page,.b12-own) .b11-gen-controls{padding:22px 0}
+#shell #main .offer-idle26{display:block;text-align:center;padding:8px 0}
+#shell #main #beta-offer{display:grid;gap:12px}
+#shell #main .beta-personal-value{gap:12px}
+#shell #main .b9-offer-values{gap:10px;padding-block:6px}
+#shell #main .offer-meta26{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;color:var(--log-text-secondary)}
+#shell #main .offer-status26{display:block;color:var(--log-text-secondary)}
+:is(#shell #main,#modal,.vl-return-preview) a.source24:is([href^="https://"],[href^="http://"]){font-size:.72rem!important;line-height:1.4!important;color:var(--log-text-secondary)!important}
+#shell #main .shop-layout26,#shell #main .shop-list26,#shell #main .shop-block26{gap:10px;user-select:none;-webkit-user-select:none}
+#shell #main .shop-block26{padding:14px}
+#shell #main .shop-entry26{display:flex;align-items:center;gap:10px;padding:12px;min-height:58px;background:var(--log-button-neutral);border:0;border-radius:14px;text-align:left;color:var(--log-text)}
+#shell #main .shop-entry26 small,#shell #main .shop-entry26 strong{display:block;overflow-wrap:anywhere}
+#shell #main .shop-entry26 svg{flex:none;color:var(--log-text-secondary)}
+#shell #main .shop-stat26{display:grid;gap:6px;min-width:0}
+#shell #main .shop-stat26 strong{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#shell #main .shop-stat-grid26{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#shell #main .shop-progress26{height:5px;border-radius:12px;background:var(--log-button-neutral);overflow:hidden}
+#shell #main .shop-progress26 i{height:100%;display:block;border-radius:12px}
+#shell #main .shop-block26 .distribution-chart{max-width:280px;width:100%;margin-inline:auto}
+#shell #main .shop-block26 .chips21{margin:0}
+#shell #main .equipment-switch26{padding-top:8px}
+#shell #main .equipment-switch26 .setting-row{width:100%;min-height:44px;background:transparent;padding-inline:0;color:var(--log-text)}
+#shell #main .equipment-switch26 [role=switch][aria-checked=true] .home-switch-track{background:var(--log-positive)}
+#shell #main .equipment-switch26 [role=switch][aria-checked=true] .home-switch-track i{transform:translateX(19px)}
+#shell #main .appearance-wrap26{background:transparent;padding:0;gap:12px}
+#shell #main .appearance-card26{padding:14px;gap:10px}
+#shell #main .palettes26{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#shell #main .palettes26 .palette-choice{border-radius:14px;display:grid;grid-template-columns:minmax(0,1fr) 12px;gap:5px;min-height:62px;padding:8px;text-align:left}
+#shell #main .palettes26 .palette-choice .grow{grid-row:2;min-width:0;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+#shell #main .palettes26 .palette-swatches{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+#shell #main .palettes26 .palette-swatches i{width:100%;height:15px}
+#shell #main .palettes26 .palette-choice>span:last-child{grid-row:2;grid-column:2}
+#shell #main .theme-choice{border-radius:14px!important;display:grid;justify-items:center;gap:5px}
+#shell #main .theme-preview26{display:grid;gap:3px;width:34px;height:24px;padding:4px;background:#141416;border:1px solid #888;border-radius:5px}
+#shell #main .theme-preview26 i{display:block;border-radius:2px;background:#666}
+#shell #main .theme-preview26.light{background:#eee}.theme-preview26.gray{background:#777}.theme-preview26.system{background:linear-gradient(90deg,#eee 50%,#141416 50%)}
 </style><script>try{if(JSON.parse(localStorage.getItem('vinyllog.splash.v1'))?.enabled===false)document.documentElement.setAttribute('data-splash-disabled','');}catch(e){}</script></head><body><div id="startup-splash" role="status" aria-label="VinylLog wird geladen"><div class="startup-brand"><svg class="startup-logo" width="144" height="144" viewBox="0 0 192 192" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle cx="95.5" cy="95.5" r="57.5" fill="none" stroke="#e8e8ea" stroke-width="5.5"/><g stroke="#e8e8ea" stroke-width="5" stroke-linecap="round" fill="none"><path d="M60.50 85.5 V105.5"/><path d="M72.17 76 V115"/><path d="M83.84 64.5 V126.5"/><path d="M95.51 74 V117"/><path d="M107.18 82 V109"/><path d="M118.85 71.5 V119.5"/><path d="M130.52 85.5 V105.5"/></g></svg><div class="startup-name">VinylLog</div></div></div><div id="shell"><main id="main" aria-label="Inhalt"></main></div><nav id="nav" aria-label="Hauptnavigation"></nav><div class="toast" role="status" id="toast" hidden></div><dialog class="modal" id="modal"></dialog><script src="./app.js" defer onerror="document.getElementById('startup-splash')?.remove();document.getElementById('main').textContent='Programmdateien konnten nicht geladen werden. Bitte App erneut öffnen.'"></script><noscript><style>#startup-splash{display:none}</style>JavaScript erforderlich.</noscript></body></html>
